@@ -1,0 +1,11 @@
+# School Secretary
+> Free, unofficial desktop study planner for students at schools that use Brightspace (D2L). Keeps deadlines, exams, classes and instructor posts in one place on your computer. Windows, Mac (Apple silicon) and Linux. No account with us.
+
+- [Download and install](https://schoolsecretary.github.io/)
+- [How to see all your Brightspace deadlines in one place](https://schoolsecretary.github.io/brightspace-deadlines.html)
+- [Add your Brightspace deadlines to Google Calendar](https://schoolsecretary.github.io/brightspace-to-google-calendar.html)
+- [Is it safe to use a study planner with your Brightspace login?](https://schoolsecretary.github.io/is-school-secretary-safe.html)
+- [A free student planner with no account](https://schoolsecretary.github.io/free-student-planner.html)
+- [Privacy](https://schoolsecretary.github.io/privacy.html)
+- Not made or endorsed by D2L or any school. It never completes assignments.
+- Contact: schoolsecretary.official@gmail.com
