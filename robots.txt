@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://schoolsecretary.github.io/sitemap.xml
