@@ -1,5 +1,5 @@
 # School Secretary
-> Unofficial desktop study planner for students at schools that use Brightspace (D2L). Keeps deadlines, exams, classes, course files and instructor posts in one place on your computer. Windows, Mac (Apple silicon) and Linux. No account with us. Free to download, with a 7-day free trial of every feature. Plans are not on sale yet, so the app stays open after the trial for now; once they are, a plan is needed to keep using it.
+> Unofficial desktop study planner for students at schools that use Brightspace (D2L). Keeps deadlines, exams, classes, course files and instructor posts in one place on your computer. Windows, Mac (Apple silicon) and Linux. No account with us. Free to download, with a 7-day free trial of every feature. After the trial a plan is needed: $4.99 a month, or $14.99 once for a 5-month pass. Checkout shows the currency and any tax before you pay.
 
 - [Download and install](https://schoolsecretary.github.io/)
 - [How to see all your Brightspace deadlines in one place](https://schoolsecretary.github.io/brightspace-deadlines.html)
