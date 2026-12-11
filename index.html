@@ -29,6 +29,11 @@ h1 { display:flex; align-items:center; gap:14px; font-size: 2rem; line-height:1.
 h2 { font-size: 1.2rem; margin: 40px 0 10px; font-weight:600; letter-spacing:-0.01em; }
 p { margin: 0 0 12px; color: var(--ink-2); }
 .lead { font-size: 1.1rem; }
+.gets { list-style:none; margin: 16px 0 0; padding:0; display:grid; gap:8px; }
+.gets li { margin:0; padding-left: 26px; position:relative; color: var(--ink); }
+.gets li::before { content:""; position:absolute; left:4px; top:.55em; width:10px; height:10px; border-radius:50%; background: var(--accent); }
+.cta.alt { background: transparent; color: var(--accent-ink); border: 1.5px solid var(--accent); margin-top: 0; }
+@media (max-width:480px){ main { padding-top: 24px; } .cta { margin-top: 18px; } }
 .cta { display:block; width:100%; text-align:center; padding:18px 20px; margin: 24px 0 8px; border-radius:12px; background:var(--accent); color:var(--on-accent); font-size:1.2rem; font-weight:700; text-decoration:none; }
 button.cta { border:0; font:inherit; font-weight:700; font-size:1.2rem; cursor:pointer; }
 .cta:hover, .cta:focus-visible { filter: brightness(1.08); }
@@ -54,11 +59,19 @@ footer { margin-top: 40px; font-size:.9rem; color:var(--ink-2); border-top:1px s
   <h1><img src="icon-180.png" alt="" width="56" height="56" class="mark"> School Secretary</h1>
   <p class="lead">Know what is due, from any school that uses Brightspace. Deadlines, exams, classes, course files and instructor posts in one place on your computer.</p>
 
+  <ul class="gets">
+    <li>Every due date from Brightspace in one list, with what you've done.</li>
+    <li>Today's classes and your next exam, with the room.</li>
+    <li>A plan for tonight that fits the time you have.</li>
+    <li>Your day on your phone too, once it's set up on your laptop.</li>
+  </ul>
+
   <a class="cta" id="cta" href="#all-downloads">Download School Secretary</a>
+  <p class="note" id="phone" hidden>Install it on your laptop first. Then pair your phone from the app's Settings to see your day here.</p>
+  <button class="cta" id="copy" type="button" hidden>Copy link for your laptop</button>
+  <a class="cta alt" id="mail" href="#" hidden>Email the link to myself</a>
   <p class="other" id="other">Free to download · 7-day free trial · about 500 MB · Windows, Mac or Linux · No account with us · For people 16 and older.</p>
   <p class="other" id="trial">Every feature is free for 7 days, with no card. After the trial: $4.99 a month, or $14.99 once for a 5-month pass. Checkout shows the currency and any tax before you pay.</p>
-  <p class="note" id="phone" hidden>School Secretary runs on a computer, not a phone. Open this page on your laptop to download it.</p>
-  <button class="cta" id="copy" type="button" hidden>Copy link to open on your laptop</button>
 
   <p class="note"><strong>Unofficial.</strong> School Secretary is not made by D2L (the company behind Brightspace) and is not made, endorsed or approved by any school. It never completes assignments, labs or quiz answers. It explains the task and points you to your course materials. You still do the work.</p>
 
@@ -151,6 +164,11 @@ var RELEASES = "https://github.com/schoolsecretary/school-secretary/releases/lat
       if (!navigator.clipboard) return;
       navigator.clipboard.writeText(location.href).then(function () { c.textContent = "Link copied"; });
     };
+    // No clipboard (some in-app browsers): the mail button still gets the link to the laptop.
+    if (!navigator.clipboard) c.hidden = true;
+    var m = document.getElementById("mail");
+    m.href = "mailto:?subject=" + encodeURIComponent("School Secretary download") + "&body=" + encodeURIComponent(location.href.split("#")[0]);
+    m.hidden = false;
     return;
   }
   if (!os) return;
