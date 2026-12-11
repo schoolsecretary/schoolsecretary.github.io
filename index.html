@@ -36,6 +36,7 @@ a { color: var(--accent-ink); }
 a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .other { font-size: .95rem; }
 .small { font-size:.92rem; margin:10px 0 0; }
+code { font: .92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background:var(--accent-soft); padding:1px 5px; border-radius:6px; }
 .note { background:var(--accent-soft); border-radius:16px; padding:14px 16px; color:var(--ink); }
 .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin: 0 0 12px; }
 .card > strong { display:block; margin-bottom:6px; }
@@ -66,7 +67,7 @@ footer { margin-top: 40px; font-size:.9rem; color:var(--ink-2); border-top:1px s
     <ol>
       <li>Download the zip for your computer.</li>
       <li>Unzip it and open School Secretary.</li>
-      <li>Enter your school's Brightspace address, then sign in through your school's normal login page.</li>
+      <li>Paste your Brightspace calendar link, and your due dates show up in seconds. Or sign in with your school to also get grades and course files.</li>
     </ol>
   </div>
 
@@ -81,7 +82,6 @@ footer { margin-top: 40px; font-size:.9rem; color:var(--ink-2); border-top:1px s
       <li>Click <strong>Run anyway</strong>.</li>
     </ol>
     <p class="small">School Secretary opens in your browser. To close it, go to Settings and press <strong>Quit School Secretary</strong>. Open it again from the Start menu.</p>
-    <p class="small" id="win-closes"><strong>Did an older copy close by itself after you signed in?</strong> That was a bug in versions up to 1.1.48 on Windows, fixed in 1.1.49. Download again, unzip, and open the new SchoolSecretary. Your sign-in and courses stay on your computer.</p>
   </div>
   <div class="card" id="mac-steps">
     <strong>Mac</strong>
@@ -93,12 +93,19 @@ footer { margin-top: 40px; font-size:.9rem; color:var(--ink-2); border-top:1px s
     </ol>
     <p class="small">A Terminal window may stay open beside your browser. Leave it open: closing it closes School Secretary.</p>
   </div>
+  <div class="card" id="linux-steps">
+    <strong>Linux</strong>
+    <ol>
+      <li>Unzip the download, then open <strong>SchoolSecretary</strong> in the new SchoolSecretary folder.</li>
+      <li>If your file manager does not run it, open a terminal in that folder and type <code>./SchoolSecretary</code>.</li>
+    </ol>
+    <p class="small">A terminal window may stay open beside your browser. Leave it open: closing it closes School Secretary.</p>
+  </div>
 
   <h2 id="all-downloads">All downloads</h2>
   <div class="card">
     <p><a data-zip="SchoolSecretary-windows.zip" href="https://github.com/schoolsecretary/school-secretary/releases/latest/download/SchoolSecretary-windows.zip">Windows</a> · <a data-zip="SchoolSecretary-mac.zip" href="https://github.com/schoolsecretary/school-secretary/releases/latest/download/SchoolSecretary-mac.zip">Mac</a> · <a data-zip="SchoolSecretary-linux.zip" href="https://github.com/schoolsecretary/school-secretary/releases/latest/download/SchoolSecretary-linux.zip">Linux</a></p>
     <p style="margin:0">School Secretary tells you when a new version is out the next time you open it. With computer alerts on, including the one for moved due dates, the running app can also tell you once while its page is closed. On Windows, press <strong>Update now</strong> in the app. On Mac and Linux, press <strong>Download</strong>, unzip it and replace the old folder.</p>
-    <p class="small">No update notice, and your app is on 1.1.32 or older (or you installed before mid-November)? Download again. Your courses stay.</p>
     <p class="small"><a href="https://github.com/schoolsecretary/school-secretary/releases/latest/download/SHA256SUMS.txt" data-zip="SHA256SUMS.txt">Checksums (SHA-256)</a></p>
   </div>
 
@@ -116,7 +123,7 @@ footer { margin-top: 40px; font-size:.9rem; color:var(--ink-2); border-top:1px s
   <details><summary>Is it from my school or from D2L?</summary><p>No. It is unofficial. Some schools limit automated access or third-party tools, so check your school's acceptable-use and academic-integrity policies.</p></details>
   <details><summary>Which schools does it work with?</summary><p>Any school that uses Brightspace. You enter your school's Brightspace address when you first open it.</p></details>
   <details><summary>Where does my data go?</summary><p>It stays on your computer. You can remove it at any time with Wipe school data in Settings.</p></details>
-  <details><summary>The app closed by itself after I signed in (Windows)</summary><p>That was a bug in versions up to 1.1.48, fixed in 1.1.49. An older copy cannot update itself past it, so download again from this page, unzip it, and open the new SchoolSecretary. Your sign-in and courses stay on your computer.</p></details>
+  <details><summary>My copy is old, closes by itself or never offers an update</summary><p>Copies from before mid-November (1.1.48 or older) cannot update themselves. Download again from this page, unzip it, and open the new SchoolSecretary. Your sign-in and courses stay on your computer.</p></details>
   <details><summary>Why does my computer show a warning?</summary><p>The downloads are not code-signed yet. The steps above show how to open it.</p></details>
 
   <footer>
@@ -151,8 +158,10 @@ var RELEASES = "https://github.com/schoolsecretary/school-secretary/releases/lat
   cta.href = RELEASES + "SchoolSecretary-" + os + ".zip";
   cta.textContent = "Download for " + label;
   document.getElementById("other").innerHTML = 'Free to download · 7-day free trial · about 500 MB · No account with us · For people 16 and older. <a href="#all-downloads">Other computers</a>';
-  if (os === "windows") document.getElementById("mac-steps").hidden = true;
-  if (os === "mac") document.getElementById("win-steps").hidden = true;
+  // Show only the steps for this computer; "Other computers" still lists every download.
+  ["windows", "mac", "linux"].forEach(function (k) {
+    if (k !== os) document.getElementById({ windows: "win-steps", mac: "mac-steps", linux: "linux-steps" }[k]).hidden = true;
+  });
 })();
 </script>
 </body>
