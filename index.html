@@ -81,6 +81,7 @@ footer p { color: var(--muted); }
   .c3 { animation: showThree 9s step-end infinite; }
   .c2 { animation: showTwo 9s step-end infinite; }
   .shot-sum .od { animation: odOut 9s ease-in-out infinite; }
+  .row-a + .row { animation: firstRule 9s ease-in-out infinite; }
   .toast { animation: toast 9s ease-in-out infinite; }
 }
 @keyframes tickOn {
@@ -96,6 +97,7 @@ footer p { color: var(--muted); }
   50%, 86% { max-height: 0; opacity: 0; padding: 0; }
   94%, 100% { max-height: 64px; opacity: 1; padding: 9px 0; }
 }
+@keyframes firstRule { 0%, 44% { border-top-color: var(--line); } 50%, 86% { border-top-color: transparent; } 94%, 100% { border-top-color: var(--line); } }
 @keyframes odOut { 0%, 36% { max-width:8em; opacity:1; } 44%, 86% { max-width:0; opacity:0; } 94%, 100% { max-width:8em; opacity:1; } }
 @keyframes showThree { 0% { opacity:1; } 44% { opacity:0; } 86% { opacity:1; } }
 @keyframes showTwo { 0% { opacity:0; } 44% { opacity:1; } 86% { opacity:0; } }
@@ -258,8 +260,10 @@ var RELEASES = "https://github.com/schoolsecretary/school-secretary/releases/lat
     send.hidden = false;
     if (navigator.share) send.onclick = function (e) {
       e.preventDefault();
-      navigator.share({ title: "School Secretary", text: "Download School Secretary on my laptop", url: here })
-        .catch(function (err) { if (!err || err.name !== "AbortError") location.href = send.href; });
+      try {
+        navigator.share({ title: "School Secretary", text: "Download School Secretary on my laptop", url: here })
+          .catch(function (err) { if (!err || err.name !== "AbortError") location.href = send.href; });
+      } catch (_) { location.href = send.href; }
     };
     return;
   }
