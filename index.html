@@ -11,7 +11,11 @@
 <meta property="og:title" content="School Secretary: every deadline in one place, free">
 <meta property="og:description" content="Every deadline and exam from Brightspace, Canvas, Moodle, Blackboard or Sakai in one place on your computer. Free for good. Windows, Mac, Linux.">
 <meta property="og:url" content="https://schoolsecretary.github.io/">
-<meta property="og:image" content="https://schoolsecretary.github.io/icon-180.png">
+<meta property="og:image" content="https://schoolsecretary.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="School Secretary: every deadline and exam, in one list.">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "School Secretary", "applicationCategory": "EducationalApplication", "operatingSystem": "Windows, macOS (Apple silicon), Linux", "description": "Every deadline and exam from Brightspace, Canvas, Moodle, Blackboard or Sakai in one place on your computer. Free for good. Windows, Mac, Linux.", "url": "https://schoolsecretary.github.io/", "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro monthly", "price": "6.99", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro school year", "price": "39", "priceCurrency": "USD"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The free plan stays for good: today's and this week's deadlines, the exam list, calendar export and subscription, and one update from school a day. Every new install also gets every Pro feature free for 14 days, with no card, and the trial never turns into a paid plan by itself. Pro is $6.99 a month, or $39 once for a school year (8 months, never renews)."}}, {"@type": "Question", "name": "What does Pro add?", "acceptedAnswer": {"@type": "Answer", "text": "Every deadline for the term, updates every few hours, a study plan for each exam, chat that answers from your own courses, the weekly review, alerts on your computer and phone, Google Calendar sync and, for Brightspace, your course pages, files and instructor posts."}}, {"@type": "Question", "name": "How do I cancel?", "acceptedAnswer": {"@type": "Answer", "text": "The monthly plan can be cancelled any time in Settings, Plan, Cancel my plan. The school year ($39) is one payment and never renews, so there is nothing to cancel. Either way you keep the free plan."}}, {"@type": "Question", "name": "Which schools does it work with?", "acceptedAnswer": {"@type": "Answer", "text": "Any school that uses Brightspace: you sign in through your school's normal login page. Schools on Canvas, Moodle, Blackboard or Sakai: paste your course calendar link and School Secretary keeps your deadlines."}}, {"@type": "Question", "name": "How does it help with an assignment?", "acceptedAnswer": {"@type": "Answer", "text": "It explains what the task asks, plans when to work on it and points you to the right file in your course materials."}}, {"@type": "Question", "name": "Is it from my school, D2L or Instructure?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is unofficial. Some schools limit automated access or third-party tools, so check your school's acceptable-use and academic-integrity policies."}}, {"@type": "Question", "name": "Where does my data go?", "acceptedAnswer": {"@type": "Answer", "text": "It stays on your computer. You can remove it at any time with Wipe school data in Settings."}}, {"@type": "Question", "name": "Why does my computer show a warning?", "acceptedAnswer": {"@type": "Answer", "text": "The downloads are not code-signed yet. The steps above show how to open it."}}]}</script>
 <link rel="icon" href="icon-32.png" sizes="32x32">
@@ -61,39 +65,116 @@ footer { margin-top: 40px; font-size:.9rem; color:var(--ink-2); border-top:1px s
 .qr svg { width:128px; height:128px; flex:none; border-radius:8px; }
 .qr p { margin:0; }
 [hidden] { display:none !important; }
+:root { --muted:#5F6670; --line-strong:#8C867A; --due:#C2410C; --exam:#7C4DDB; --ease:cubic-bezier(.2,0,0,1); }
+@media (prefers-color-scheme: dark) { :root { --muted:#9EA3AB; --line-strong:#6B7078; --due:#F29B6B; --exam:#B79CFF; } }
+.hero-sub { margin-top:-6px; }
+.cta { transition: background-color 180ms var(--ease), color 180ms var(--ease), box-shadow 180ms var(--ease); }
+.cta:active { transform: scale(.985); }
+.cta.cta-done { background:transparent; color:var(--accent-ink); box-shadow: inset 0 0 0 2px var(--line-strong); font-size:1rem; padding:12px 16px; }
+.next { margin: 8px 0 12px; }
+.next.in { animation: ss-open 320ms var(--ease) both; }
+.next-k { font-size:1.05rem; font-weight:650; color:var(--ink); margin:4px 0 8px; outline:none; }
+.next .card { margin-bottom:8px; }
+.shot { margin: 28px 0 8px; background:var(--card); border:1px solid var(--line); border-radius:18px; overflow:hidden;
+  box-shadow: 0 2px 4px rgba(28,31,36,.04), 0 18px 40px rgba(28,31,36,.08); }
+.shot-bar { display:flex; align-items:center; gap:6px; padding:11px 14px; border-bottom:1px solid var(--line); }
+.shot-bar span { width:10px; height:10px; border-radius:50%; background:var(--line); }
+.shot-bar small { margin-left:auto; font-size:.75rem; color:var(--muted); }
+.shot-body { padding:12px 18px 10px; }
+.shot-k { display:flex; justify-content:space-between; margin:8px 0 2px; font-size:.78rem; font-weight:650; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.shot ul { list-style:none; margin:0 0 6px; padding:0; }
+.shot li { margin:0; animation: ss-rise 360ms var(--ease) both; animation-delay: calc(var(--i) * 70ms + 120ms); }
+.shot li + li .row { border-top:1px solid var(--line); }
+.row { display:grid; grid-template-columns:22px 1fr auto; gap:12px; align-items:center; width:100%; min-height:48px; padding:10px 0;
+  border:0; background:none; font:inherit; color:var(--ink); text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.row b { display:block; font-weight:600; transition: color 180ms var(--ease); }
+.row em { font-style:normal; font-size:.85rem; color:var(--muted); }
+.row time { font-size:.9rem; color:var(--due); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.exam .row time { color:var(--exam); }
+.tick { width:20px; height:20px; border-radius:50%; box-shadow: inset 0 0 0 2px var(--line-strong); display:grid; place-items:center; color:var(--on-accent);
+  transition: background-color 160ms var(--ease), box-shadow 160ms var(--ease); }
+.tick svg { width:12px; height:12px; opacity:0; transform:scale(.5); transition: opacity 120ms var(--ease), transform 200ms var(--ease); }
+.row[aria-pressed="true"] .tick { background:var(--yes); box-shadow:none; }
+.row[aria-pressed="true"] .tick svg { opacity:1; transform:none; }
+.row[aria-pressed="true"] b { color:var(--muted); text-decoration:line-through; }
+.row[aria-pressed="true"] time { color:var(--muted); }
+.row:hover .tick { box-shadow: inset 0 0 0 2px var(--accent); }
+.row[aria-pressed="true"]:hover .tick { box-shadow:none; }
+.tick.pulse { animation: ss-pulse 440ms var(--ease); }
+.steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin:0 0 12px; padding:0; list-style:none; counter-reset:step; }
+.steps li { margin:0; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px; counter-increment:step; }
+.steps li::before { content:counter(step); display:grid; place-items:center; width:26px; height:26px; margin-bottom:8px; border-radius:50%;
+  background:var(--accent-soft); color:var(--accent-ink); font-weight:700; font-size:.85rem; }
+.steps b { display:block; color:var(--ink); margin-bottom:2px; }
+.steps span { font-size:.92rem; }
+@media (max-width:560px) { .steps { grid-template-columns:1fr; } }
+@keyframes ss-rise { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+@keyframes ss-open { from { opacity:0; clip-path:inset(0 0 100% 0); } to { opacity:1; clip-path:inset(0); } }
+@keyframes ss-pulse { 0% { transform:scale(1); box-shadow:0 0 0 0 color-mix(in srgb, var(--yes) 50%, transparent); } 40% { transform:scale(1.12); }
+  100% { transform:scale(1); box-shadow:0 0 0 10px color-mix(in srgb, var(--yes) 0%, transparent); } }
+@media (prefers-reduced-motion: reduce) {
+  .shot li, .next.in, .tick.pulse { animation:none !important; }
+  .cta, .tick, .tick svg, .row b { transition:none !important; }
+  .cta:active { transform:none; }
+}
 </style>
 </head>
 <body>
 <main>
   <h1><img src="icon-180.png" alt="" width="56" height="56" class="mark"> School Secretary</h1>
-  <p class="lead">Know what is due, from any school that uses Brightspace, Canvas, Moodle, Blackboard or Sakai. Deadlines, exams and classes in one place on your computer, with a free plan that stays free.</p>
+  <p class="lead">Deadlines and exams from all your courses, in one list on your computer.</p>
+  <p class="other hero-sub">For schools on Brightspace, Canvas, Moodle, Blackboard and Sakai.</p>
 
+  <div id="download">
   <a class="cta" id="cta" href="#all-downloads">Download School Secretary</a>
   <p class="other" id="other">Free plan for good · 14-day Pro trial, no card · Windows, Mac (Apple silicon) or Linux · No account with us · For people 16 and older. About 500 MB.</p>
-  <p class="other" id="trial">Free for good, with every Pro feature free for the first 14 days. Pro is $6.99 a month, or $39 once for a school year (8 months, never renews). Checkout shows the currency and any tax before you pay.</p>
-  <p class="note" id="phone" hidden>School Secretary runs on a computer, not a phone. Send this page to your laptop and download it there.</p>
+  <p class="note" id="phone" hidden>School Secretary runs on a computer, not a phone or tablet. Send this page to your laptop and download it there.</p>
   <button class="cta" id="send" type="button" hidden>Send to my laptop</button>
   <p class="other" id="phone-more" hidden><a id="mail" href="mailto:?subject=School%20Secretary%20download&amp;body=Download%20School%20Secretary%20on%20my%20laptop%3A%20https%3A//ss-pro-keys.schoolsecretary.workers.dev/go/laptop">Email the link to myself</a> · <button class="linkbtn" id="copy" type="button">Copy link</button></p>
+  <p class="note" id="cros" hidden>School Secretary needs a Windows, Mac or Linux computer. Chromebooks are not supported yet.</p>
+  </div>
 
-  <p class="note"><strong>Unofficial.</strong> School Secretary is not made by D2L (Brightspace), Instructure (Canvas), Moodle, Anthology (Blackboard) or Apereo (Sakai), and is not made, endorsed or approved by any school.</p>
+  <div class="next" id="next" hidden>
+    <h2 class="next-k" id="next-h" tabindex="-1">Next: open it</h2>
+    <p class="small" id="next-why" hidden>The downloads are not code-signed yet, so your computer shows a warning the first time.</p>
+    <div id="next-steps"></div>
+    <p class="small">On Canvas, Moodle, Blackboard or Sakai? While it downloads, open Calendar on your course site and copy its subscribe or feed link. Setup asks for it.</p>
+    <p class="small">Didn't start? Use <a href="#all-downloads">All downloads</a>.</p>
+  </div>
+
+  <figure class="shot" aria-label="Example of the School Secretary Home screen. Tick a row to mark it done.">
+    <div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span><small>Example</small></div>
+    <div class="shot-body">
+      <p class="shot-k">Tonight <span id="shot-left">2 due</span></p>
+      <ul data-tonight>
+      <li style="--i:0"><button class="row" type="button" aria-pressed="false"><span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Problem set 7</b><em>Calculus</em></span><time>11:59 PM</time></button></li>
+      <li style="--i:1"><button class="row" type="button" aria-pressed="false"><span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Lab report 4</b><em>Chemistry</em></span><time>11:59 PM</time></button></li>
+      </ul>
+      <p class="shot-k">This week</p>
+      <ul>
+      <li style="--i:2"><button class="row" type="button" aria-pressed="false"><span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Quiz 5</b><em>Physics</em></span><time>Thu 9:00 AM</time></button></li>
+      <li style="--i:3" class="exam"><button class="row" type="button" aria-pressed="false"><span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Final exam</b><em>Economics</em></span><time>Sat 2:00 PM</time></button></li>
+      </ul>
+    </div>
+  </figure>
+
+  <h2 id="how">How it works</h2>
+  <ol class="steps">
+    <li><b>Download</b><span>About 500 MB. Unzip it and open it.</span></li>
+    <li><b>Pick your school</b><span>Brightspace: sign in as usual. Others: paste your course calendar link.</span></li>
+    <li><b>See what's due</b><span>Tonight, this week and every exam.</span></li>
+  </ol>
+  <p class="small"><strong>Unofficial.</strong> School Secretary is not made by D2L (Brightspace), Instructure (Canvas), Moodle, Anthology (Blackboard) or Apereo (Sakai), and is not made, endorsed or approved by any school.</p>
 
   <h2 id="plans">Free and Pro</h2>
   <p>The free plan never ends. Pro is $6.99 a month, or $39 once for a school year of 8 months (less than 8 months of the monthly plan). The school year never renews by itself.</p>
   <table class="plans"><thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Pro<br><span class="small">$6.99/month or $39/school year</span></th></tr></thead><tbody><tr><th scope="row">Today&#x27;s and this week&#x27;s deadlines</th><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Your exam list</th><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Calendar file and calendar subscription (Google, Apple, Outlook)</th><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Updates from school</th><td>Once a day</td><td>Every few hours, and Update now</td></tr><tr><th scope="row">Every deadline for the whole term</th><td><span aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">A study plan for each exam, and Right now for what to do next</th><td><span aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Chat that answers from your own courses</th><td><span aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">The weekly review, computer and phone alerts, and the link to your phone</th><td><span aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Course pages, class schedule, course files and instructor posts (Brightspace)</th><td><span aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Google Calendar sync and your own tasks</th><td><span aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr></tbody></table>
-  <p class="small">New installs get every Pro feature free for 14 days, with no card. When the trial ends you keep the free plan; nothing is charged unless you buy Pro yourself. Plans bought before the free plan existed keep working as they are.</p>
+  <p class="small">New installs get every Pro feature free for 14 days, with no card. When the trial ends you keep the free plan; nothing is charged unless you buy Pro yourself. Plans bought before the free plan existed keep working as they are. Checkout shows the currency and any tax before you pay.</p>
 
-  <h2 id="download">How to install</h2>
-  <div class="card">
-    <ol>
-      <li>Download the zip for your computer.</li>
-      <li>Unzip it and open School Secretary.</li>
-      <li>Pick your school. On Brightspace, sign in through your school's normal login page. On Canvas, Moodle, Blackboard or Sakai, paste your course calendar link.</li>
-    </ol>
-  </div>
-
+  <div id="first-open-wrap">
   <h2 id="first-open">Opening it the first time</h2>
   <p>The downloads are not code-signed yet, so your computer shows a warning the first time.</p>
-  <div class="card" id="win-steps">
+  <div class="card" id="windows-steps">
     <strong>Windows</strong>
     <ol>
       <li>If your browser says the file "isn't commonly downloaded", choose <strong>Keep</strong> (in Edge: <strong>…</strong> → <strong>Keep</strong> → <strong>Keep anyway</strong>).</li>
@@ -113,6 +194,7 @@ footer { margin-top: 40px; font-size:.9rem; color:var(--ink-2); border-top:1px s
     </ol>
     <p class="small">A Terminal window may stay open beside your browser. Leave it open: closing it closes School Secretary.</p>
   </div>
+  </div>
 
   <h2 id="all-downloads">All downloads</h2>
   <div class="card">
@@ -128,12 +210,12 @@ footer { margin-top: 40px; font-size:.9rem; color:var(--ink-2); border-top:1px s
   </div>
 
   <h2 id="privacy">Privacy</h2>
-  <p>School Secretary runs on your own computer. You sign in to your school yourself, in a normal browser window, and your course data stays on your computer. Settings has <strong>Wipe school data</strong> to remove the saved sign-in, the database and cached files. AI answers are optional and need your own AI account key, billed by your AI provider.</p>
-  <p>This page sets no cookies and has no trackers. Read the full <a href="privacy.html">Privacy page</a>. To ask what we hold about you, to correct it or to delete it, write to <a href="mailto:schoolsecretary.official@gmail.com">schoolsecretary.official@gmail.com</a>.</p>
-  <p><strong>Our links.</strong> Some of our own links to School Secretary (they start with ss-pro-keys.schoolsecretary.workers.dev/go/) add one to a daily count for that link, then send you straight to our downloads page. We store only the day, the name of the link and a number. We do not store your internet address, your device or a cookie, and we delete the counts after about 13 months. Like any website, our host may see your internet address and keep routine request logs for a short time; we do not use them to find out who you are.</p>
+  <p>School Secretary runs on your own computer. You sign in to your school yourself, in a normal browser window, and your course data stays on your computer. Settings has <strong>Wipe school data</strong> to remove the saved sign-in, the database and cached files. Pro and the free trial include AI answers in Chat, with fair-use limits and no key of your own. Nothing goes to AI until you turn it on, and then your question and the course details it needs go to our server and our AI provider.</p>
+  <p>This page sets no cookies and has no trackers. Some of our own links count visits per link, with no address and no cookie. The full <a href="privacy.html">Privacy page</a> explains both. To ask what we hold about you, to correct it or to delete it, write to <a href="mailto:schoolsecretary.official@gmail.com">schoolsecretary.official@gmail.com</a>.</p>
 
   <h2 id="guides">Guides</h2>
   <ul><li><a href="brightspace-deadlines.html">How to see all your Brightspace deadlines in one place</a></li><li><a href="canvas-deadlines.html">How to see all your Canvas deadlines in one place</a></li><li><a href="moodle-deadlines.html">How to see all your Moodle deadlines in one place</a></li><li><a href="blackboard-deadlines.html">How to see all your Blackboard deadlines in one place</a></li><li><a href="sakai-deadlines.html">How to see all your Sakai deadlines in one place</a></li><li><a href="final-exam-study-plan.html">Make a study plan for every final exam</a></li><li><a href="brightspace-to-google-calendar.html">Add your course deadlines to Google Calendar</a></li><li><a href="is-school-secretary-safe.html">Is it safe to use a study planner with your school login?</a></li><li><a href="free-student-planner.html">A free student planner with no account</a></li><li><a href="planificateur-etudiant.html">En français : un planificateur étudiant gratuit</a></li></ul>
+  <p class="other">By school: <a href="queens-onq-deadlines.html">Queen&#x27;s (onQ)</a> · <a href="u-of-t-quercus-deadlines.html">U of T (Quercus)</a> · <a href="waterloo-learn-deadlines.html">Waterloo (LEARN)</a> · <a href="mcmaster-avenue-to-learn-deadlines.html">McMaster (Avenue to Learn)</a> · <a href="western-owl-deadlines.html">Western (OWL Brightspace)</a> · <a href="york-eclass-deadlines.html">York (eClass)</a> · <a href="uottawa-virtual-campus-deadlines.html">uOttawa (Virtual Campus)</a> · <a href="carleton-brightspace-deadlines.html">Carleton (Brightspace)</a> · <a href="tmu-d2l-brightspace-deadlines.html">TMU (D2L Brightspace)</a> · <a href="guelph-courselink-deadlines.html">Guelph (CourseLink)</a> · <a href="mcgill-mycourses-deadlines.html">McGill (myCourses)</a> · <a href="ubc-canvas-deadlines.html">UBC (Canvas)</a> · <a href="ualberta-canvas-deadlines.html">UAlberta (Canvas)</a> · <a href="ucalgary-d2l-deadlines.html">UCalgary (D2L)</a> · <a href="concordia-moodle-deadlines.html">Concordia (Moodle)</a> · <a href="sfu-canvas-deadlines.html">SFU (Canvas)</a> · <a href="umanitoba-um-learn-deadlines.html">UManitoba (UM Learn)</a> · <a href="usask-canvas-deadlines.html">USask (Canvas)</a> · <a href="dalhousie-brightspace-deadlines.html">Dalhousie (Brightspace)</a> · <a href="laurier-mylearningspace-deadlines.html">Laurier (MyLearningSpace)</a> · <a href="uvic-brightspace-deadlines.html">UVic (Brightspace)</a> · <a href="uwindsor-brightspace-deadlines.html">UWindsor (Brightspace)</a></p>
 
   <h2 id="faq">Questions</h2>
   <details><summary>Is it free?</summary><p>Yes. The free plan stays for good: today&#x27;s and this week&#x27;s deadlines, the exam list, calendar export and subscription, and one update from school a day. Every new install also gets every Pro feature free for 14 days, with no card, and the trial never turns into a paid plan by itself. Pro is $6.99 a month, or $39 once for a school year (8 months, never renews).</p></details><details><summary>What does Pro add?</summary><p>Every deadline for the term, updates every few hours, a study plan for each exam, chat that answers from your own courses, the weekly review, alerts on your computer and phone, Google Calendar sync and, for Brightspace, your course pages, files and instructor posts.</p></details><details><summary>How do I cancel?</summary><p>The monthly plan can be cancelled any time in Settings, Plan, Cancel my plan. The school year ($39) is one payment and never renews, so there is nothing to cancel. Either way you keep the free plan.</p></details><details><summary>Which schools does it work with?</summary><p>Any school that uses Brightspace: you sign in through your school&#x27;s normal login page. Schools on Canvas, Moodle, Blackboard or Sakai: paste your course calendar link and School Secretary keeps your deadlines.</p></details><details><summary>How does it help with an assignment?</summary><p>It explains what the task asks, plans when to work on it and points you to the right file in your course materials.</p></details><details><summary>Is it from my school, D2L or Instructure?</summary><p>No. It is unofficial. Some schools limit automated access or third-party tools, so check your school&#x27;s acceptable-use and academic-integrity policies.</p></details><details><summary>Where does my data go?</summary><p>It stays on your computer. You can remove it at any time with Wipe school data in Settings.</p></details><details><summary>Why does my computer show a warning?</summary><p>The downloads are not code-signed yet. The steps above show how to open it.</p></details>
@@ -151,10 +233,31 @@ var LAPTOP = "https://ss-pro-keys.schoolsecretary.workers.dev/go/laptop";
 (function () {
   var links = document.querySelectorAll("[data-zip]");
   for (var i = 0; i < links.length; i++) links[i].href = RELEASES + links[i].getAttribute("data-zip");
+
+  // The example Home: tick a row to see it done, the way the app does.
+  var rows = document.querySelectorAll(".shot .row");
+  var left = document.getElementById("shot-left");
+  function count() {
+    var n = document.querySelectorAll('.shot [data-tonight] .row[aria-pressed="false"]').length;
+    left.textContent = n ? n + " due" : "All done";
+  }
+  for (var r = 0; r < rows.length; r++) rows[r].onclick = function () {
+    var on = this.getAttribute("aria-pressed") !== "true";
+    this.setAttribute("aria-pressed", on ? "true" : "false");
+    var t = this.querySelector(".tick");
+    t.classList.remove("pulse");
+    void t.offsetWidth;
+    if (on) t.classList.add("pulse");
+    count();
+  };
+
   var ua = navigator.userAgent || "";
   var phone = /Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var cta = document.getElementById("cta");
-  var os = phone ? "" : /Windows/i.test(ua) ? "windows" : /Macintosh|Mac OS X/i.test(ua) ? "mac" : /Linux|X11/i.test(ua) ? "linux" : "";
+  var cros = /CrOS/.test(ua);
+  // Android tablets and "desktop site" on phones say Linux; a touch-only screen still means not a computer.
+  if (!phone && !cros && /Linux|X11/i.test(ua) && typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches && !matchMedia("(any-pointer: fine)").matches) phone = true;
+  var os = phone || cros ? "" : /Windows/i.test(ua) ? "windows" : /Macintosh|Mac OS X/i.test(ua) ? "mac" : /Linux|X11/i.test(ua) ? "linux" : "";
   if (phone) {
     cta.hidden = true;
     document.getElementById("qr-card").hidden = true;
@@ -178,8 +281,13 @@ var LAPTOP = "https://ss-pro-keys.schoolsecretary.workers.dev/go/laptop";
     };
     return;
   }
+  if (cros) {
+    cta.hidden = true;
+    document.getElementById("cros").hidden = false;
+    return;
+  }
   if (!os) return;
-  var label = { windows: "Windows", mac: "Mac", linux: "Linux" }[os];
+  var label = { windows: "Windows", mac: "Mac (M1 or newer)", linux: "Linux" }[os];
   cta.href = RELEASES + "SchoolSecretary-" + os + ".zip";
   cta.textContent = "Download free for " + label;
   var other = document.getElementById("other");
@@ -189,7 +297,32 @@ var LAPTOP = "https://ss-pro-keys.schoolsecretary.workers.dev/go/laptop";
   other.appendChild(document.createTextNode(" "));
   other.appendChild(more);
   if (os === "windows") document.getElementById("mac-steps").hidden = true;
-  if (os === "mac") document.getElementById("win-steps").hidden = true;
+  if (os === "mac") document.getElementById("windows-steps").hidden = true;
+  if (os === "linux") document.getElementById("first-open-wrap").hidden = true;
+  // After the press, the next steps open right under the button, for this computer only.
+  var next = document.getElementById("next");
+  var pressed = 0;
+  cta.addEventListener("click", function (e) {
+    // A quick second press would start the same 500 MB download twice.
+    if (Date.now() - pressed < 3000 && e && e.preventDefault) { e.preventDefault(); return; }
+    pressed = Date.now();
+    if (!next.hidden) return;
+    var card = document.getElementById(os + "-steps");
+    if (card) {
+      document.getElementById("next-steps").appendChild(card);
+      document.getElementById("first-open-wrap").hidden = true;
+      document.getElementById("next-why").hidden = false;
+    } else {
+      var p = document.createElement("p");
+      p.textContent = "Unzip it and open School Secretary from the new folder.";
+      document.getElementById("next-steps").appendChild(p);
+    }
+    next.hidden = false;
+    next.classList.add("in");
+    cta.classList.add("cta-done");
+    cta.textContent = "Download again";
+    document.getElementById("next-h").focus();
+  });
 })();
 </script>
 </body>
