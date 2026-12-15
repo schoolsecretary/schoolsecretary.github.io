@@ -135,7 +135,7 @@ footer p { color: var(--muted); }
   <a class="cta" id="cta" href="#all-downloads">Download School Secretary</a>
   <p class="note" id="phone" hidden>School Secretary runs on a Windows, Mac or Linux computer. Send yourself the link and open it there.</p>
   <a class="cta" id="send" href="#" hidden>Send to my laptop</a>
-  <p class="fine" id="other">Free for 7 days, no card · Windows, Mac or Linux · about 500 MB · No account with us · For people 16 and older</p>
+  <p class="fine" id="other">Free for 7 days, no card · Windows, Mac or Linux · No account · 16+</p>
 
   <div class="shot-wrap">
     <div class="shot" role="img" aria-label="The School Secretary Home screen with sample courses: three things to do, the next exam on Friday, and a 2 hour 15 minute plan for tonight. One item is ticked off and the count drops from 3 to 2.">
@@ -156,6 +156,8 @@ footer p { color: var(--muted); }
     </div>
     <p class="shot-cap">The Home screen, shown with sample courses. Your due dates and plan reach your phone too.</p>
   </div>
+
+  <p class="note" id="while"><strong>While it downloads:</strong> open Calendar on your course site and copy its subscribe or feed link. Setup asks for it first.</p>
 
   <h2 id="install">Install in 3 steps</h2>
   <p>The download isn't code-signed yet, so your computer asks once whether to trust it. This is what you'll see.</p>
@@ -200,6 +202,7 @@ footer p { color: var(--muted); }
   <h2 id="all-downloads">All downloads</h2>
   <div class="card">
     <p><a data-zip="SchoolSecretary-windows.zip" href="https://github.com/schoolsecretary/school-secretary/releases/latest/download/SchoolSecretary-windows.zip">Windows</a> · <a data-zip="SchoolSecretary-mac.zip" href="https://github.com/schoolsecretary/school-secretary/releases/latest/download/SchoolSecretary-mac.zip">Mac (Apple silicon)</a> · <a data-zip="SchoolSecretary-linux.zip" href="https://github.com/schoolsecretary/school-secretary/releases/latest/download/SchoolSecretary-linux.zip">Linux</a></p>
+    <p class="fine" style="margin:0 0 8px">Each download is about 500 MB.</p>
     <p style="margin:0">The app tells you when a new version is out. On Windows, press <strong>Update now</strong> in the app. On Mac and Linux, download again, unzip it and replace the old folder.</p>
     <p class="fine" style="margin-top:8px"><a href="https://github.com/schoolsecretary/school-secretary/releases/latest/download/SHA256SUMS.txt" data-zip="SHA256SUMS.txt">Checksums (SHA-256)</a></p>
   </div>
@@ -252,6 +255,7 @@ var RELEASES = "https://github.com/schoolsecretary/school-secretary/releases/lat
   if (phone) {
     cta.hidden = true;
     document.getElementById("phone").hidden = false;
+    document.getElementById("while").hidden = true; // nothing downloads on a phone
     // The picture comes straight after the promise; the steps wait for the laptop.
     document.getElementById("phone").before(document.querySelector(".shot-wrap"));
     var here = location.href.split("#")[0];
@@ -275,7 +279,7 @@ var RELEASES = "https://github.com/schoolsecretary/school-secretary/releases/lat
   cta.addEventListener("click", function () {
     setTimeout(function () { document.getElementById("install").scrollIntoView({ behavior: "smooth", block: "start" }); }, 400);
   });
-  document.getElementById("other").innerHTML = 'Free for 7 days, no card · about 500 MB · No account with us · For people 16 and older · ' + (os === "mac" ? "Intel Macs aren't supported yet · " : "") + '<a href="#all-downloads">Other computers</a>';
+  document.getElementById("other").innerHTML = 'Free for 7 days, no card · No account · 16+ · ' + (os === "mac" ? "Intel Macs aren't supported yet · " : "") + '<a href="#all-downloads">Other computers</a>';
   showSteps(os);
 })();
 </script>
