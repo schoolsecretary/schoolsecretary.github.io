@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a study plan for every final exam | School Secretary</title>
+<meta name="description" content="School Secretary lists your exams for free and, with Pro, spreads your study over the days before each one. Try every Pro feature free first.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://schoolsecretary.github.io/final-exam-study-plan.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Make a study plan for every final exam | School Secretary">
+<meta property="og:description" content="School Secretary lists your exams for free and, with Pro, spreads your study over the days before each one. Try every Pro feature free first.">
+<meta property="og:url" content="https://schoolsecretary.github.io/final-exam-study-plan.html">
+<meta property="og:image" content="https://schoolsecretary.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="School Secretary: every deadline and exam, in one list.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the exam list free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your exam list is part of the free plan, for good."}}, {"@type": "Question", "name": "Is the study plan free?", "acceptedAnswer": {"@type": "Answer", "text": "The study plan is part of Pro. You can try it free for 14 days, with no card, and you keep the free plan after."}}]}</script>
+<link rel="icon" href="icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)">
+<style>
+:root { --bg:#FAF8F4; --card:#FFFFFF; --ink:#1C1F24; --ink-2:#3A3F47; --line:#E6E2DA; --accent:#2443B8; --accent-ink:#1B3594; --accent-soft:#E9EDFB; --on-accent:#FFFFFF; --yes:#1E7A46; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#121315; --card:#1A1B1E; --ink:#ECEAE6; --ink-2:#C9C7C2; --line:#2A2C31; --accent:#8FA6FF; --accent-ink:#A9BBFF; --accent-soft:#1C2340; --on-accent:#121315; --yes:#7FD3A2; }
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 "Segoe UI Variable Text", "Segoe UI Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 680px; margin: 0 auto; padding: 40px 16px 56px; }
+h1 { display:flex; align-items:center; gap:14px; font-size: 2rem; line-height:1.2; margin: 0 0 8px; font-weight:650; letter-spacing:-0.028em; }
+.mark { border-radius:13px; flex:none; }
+@media (max-width:480px){ .mark { width:44px; height:44px; border-radius:10px; } }
+h2 { font-size: 1.2rem; margin: 40px 0 10px; font-weight:600; letter-spacing:-0.01em; }
+h3 { font-size: 1.05rem; margin: 24px 0 8px; font-weight:600; }
+p { margin: 0 0 12px; color: var(--ink-2); }
+.lead { font-size: 1.1rem; }
+.cta { display:block; width:100%; text-align:center; padding:18px 20px; margin: 24px 0 8px; border-radius:12px; background:var(--accent); color:var(--on-accent); font-size:1.2rem; font-weight:700; text-decoration:none; }
+button.cta { border:0; font:inherit; font-weight:700; font-size:1.2rem; cursor:pointer; }
+.cta:hover, .cta:focus-visible { filter: brightness(1.08); }
+a { color: var(--accent-ink); }
+a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.other { font-size: .95rem; }
+.small { font-size:.92rem; margin:10px 0 0; }
+.note { background:var(--accent-soft); border-radius:16px; padding:14px 16px; color:var(--ink); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin: 0 0 12px; }
+.card > strong { display:block; margin-bottom:6px; }
+ol, ul { margin: 0 0 12px; padding-left: 22px; color: var(--ink-2); }
+li { margin-bottom: 6px; }
+details { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px 16px; margin-bottom:8px; }
+summary { cursor:pointer; font-weight:600; }
+details p { margin-top: 8px; }
+table.plans { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; margin: 0 0 12px; font-size:.95rem; }
+table.plans th, table.plans td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; color:var(--ink-2); }
+table.plans thead th { color:var(--ink); font-weight:650; }
+table.plans tbody th { font-weight:400; }
+table.plans td { text-align:center; width:22%; }
+table.plans tr:last-child th, table.plans tr:last-child td { border-bottom:0; }
+.yes { color:var(--yes); font-weight:700; }
+footer { margin-top: 40px; font-size:.9rem; color:var(--ink-2); border-top:1px solid var(--line); padding-top:16px; }
+.linkbtn { background:none; border:0; padding:0; font:inherit; color:var(--accent-ink); text-decoration:underline; cursor:pointer; }
+.qr { display:flex; gap:16px; align-items:center; }
+.qr svg { width:128px; height:128px; flex:none; border-radius:8px; }
+.qr p { margin:0; }
+[hidden] { display:none !important; }
+:root { --muted:#5F6670; --line-strong:#8C867A; --due:#C2410C; --exam:#7C4DDB; --ease:cubic-bezier(.2,0,0,1); }
+@media (prefers-color-scheme: dark) { :root { --muted:#9EA3AB; --line-strong:#6B7078; --due:#F29B6B; --exam:#B79CFF; } }
+.hero-sub { margin-top:-6px; }
+.cta { transition: background-color 180ms var(--ease), color 180ms var(--ease), box-shadow 180ms var(--ease); }
+.cta:active { transform: scale(.985); }
+.cta.cta-done { background:transparent; color:var(--accent-ink); box-shadow: inset 0 0 0 2px var(--line-strong); font-size:1rem; padding:12px 16px; }
+.next { margin: 8px 0 12px; }
+.next.in { animation: ss-open 320ms var(--ease) both; }
+.next-k { font-size:1.05rem; font-weight:650; color:var(--ink); margin:4px 0 8px; outline:none; }
+.next .card { margin-bottom:8px; }
+.shot { margin: 28px 0 8px; background:var(--card); border:1px solid var(--line); border-radius:18px; overflow:hidden;
+  box-shadow: 0 2px 4px rgba(28,31,36,.04), 0 18px 40px rgba(28,31,36,.08); }
+.shot-bar { display:flex; align-items:center; gap:6px; padding:11px 14px; border-bottom:1px solid var(--line); }
+.shot-bar span { width:10px; height:10px; border-radius:50%; background:var(--line); }
+.shot-bar small { margin-left:auto; font-size:.75rem; color:var(--muted); }
+.shot-body { padding:12px 18px 10px; }
+.shot-k { display:flex; justify-content:space-between; margin:8px 0 2px; font-size:.78rem; font-weight:650; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.shot ul { list-style:none; margin:0 0 6px; padding:0; }
+.shot li { margin:0; animation: ss-rise 360ms var(--ease) both; animation-delay: calc(var(--i) * 70ms + 120ms); }
+.shot li + li .row { border-top:1px solid var(--line); }
+.row { display:grid; grid-template-columns:22px 1fr auto; gap:12px; align-items:center; width:100%; min-height:48px; padding:10px 0;
+  border:0; background:none; font:inherit; color:var(--ink); text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.row b { display:block; font-weight:600; transition: color 180ms var(--ease); }
+.row em { font-style:normal; font-size:.85rem; color:var(--muted); }
+.row time { font-size:.9rem; color:var(--due); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.exam .row time { color:var(--exam); }
+.tick { width:20px; height:20px; border-radius:50%; box-shadow: inset 0 0 0 2px var(--line-strong); display:grid; place-items:center; color:var(--on-accent);
+  transition: background-color 160ms var(--ease), box-shadow 160ms var(--ease); }
+.tick svg { width:12px; height:12px; opacity:0; transform:scale(.5); transition: opacity 120ms var(--ease), transform 200ms var(--ease); }
+.row[aria-pressed="true"] .tick { background:var(--yes); box-shadow:none; }
+.row[aria-pressed="true"] .tick svg { opacity:1; transform:none; }
+.row[aria-pressed="true"] b { color:var(--muted); text-decoration:line-through; }
+.row[aria-pressed="true"] time { color:var(--muted); }
+.row:hover .tick { box-shadow: inset 0 0 0 2px var(--accent); }
+.row[aria-pressed="true"]:hover .tick { box-shadow:none; }
+.tick.pulse { animation: ss-pulse 440ms var(--ease); }
+.steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin:0 0 12px; padding:0; list-style:none; counter-reset:step; }
+.steps li { margin:0; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px; counter-increment:step; }
+.steps li::before { content:counter(step); display:grid; place-items:center; width:26px; height:26px; margin-bottom:8px; border-radius:50%;
+  background:var(--accent-soft); color:var(--accent-ink); font-weight:700; font-size:.85rem; }
+.steps b { display:block; color:var(--ink); margin-bottom:2px; }
+.steps span { font-size:.92rem; }
+@media (max-width:560px) { .steps { grid-template-columns:1fr; } }
+@keyframes ss-rise { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+@keyframes ss-open { from { opacity:0; clip-path:inset(0 0 100% 0); } to { opacity:1; clip-path:inset(0); } }
+@keyframes ss-pulse { 0% { transform:scale(1); box-shadow:0 0 0 0 color-mix(in srgb, var(--yes) 50%, transparent); } 40% { transform:scale(1.12); }
+  100% { transform:scale(1); box-shadow:0 0 0 10px color-mix(in srgb, var(--yes) 0%, transparent); } }
+@media (prefers-reduced-motion: reduce) {
+  .shot li, .next.in, .tick.pulse { animation:none !important; }
+  .cta, .tick, .tick svg, .row b { transition:none !important; }
+  .cta:active { transform:none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <p><a href="./">&larr; School Secretary</a></p>
+  <h1><img src="icon-180.png" alt="" width="56" height="56" class="mark"> Make a study plan for every final exam</h1>
+  <p class="lead">School Secretary keeps your exam list for free, and with Pro it spreads your study over the days before each exam, next to everything else that&#x27;s due.</p>
+  <a class="cta" href="./#download">Download School Secretary</a>
+  <p class="other">Free plan for good · 14-day Pro trial, no card · Windows, Mac (Apple silicon) or Linux · No account with us · For people 16 and older.</p>
+  <p>Finals week is when deadlines pile up. The free plan shows your exams and this week&#x27;s deadlines in one list, so nothing is a surprise.</p>
+  <p>Pro adds a study plan for each exam and a Right now card that says what to work on next. Every new install gets every Pro feature free for 14 days, with no card.</p>
+  <div class="card"><ol><li>Download School Secretary and pick your school&#x27;s course site.</li><li>Open the exam list to see every exam with its date.</li><li>With Pro or during the trial, open the study plan to see your study spread over the days before each exam.</li></ol></div>
+  <h2>Free and Pro</h2>
+  <p>Free for good, with every Pro feature free for the first 14 days. Pro is $6.99 a month, or $39 once for a school year (8 months, never renews). Checkout shows the currency and any tax before you pay.</p>
+  <table class="plans"><thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Pro<br><span class="small">$6.99/month or $39/school year</span></th></tr></thead><tbody><tr><th scope="row">Today&#x27;s and this week&#x27;s deadlines</th><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Your exam list</th><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Calendar file and calendar subscription (Google, Apple, Outlook)</th><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Updates from school</th><td>Once a day</td><td>Every few hours, and Update now</td></tr><tr><th scope="row">Every deadline for the whole term</th><td><span aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">A study plan for each exam, and Right now for what to do next</th><td><span aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Chat that answers from your own courses</th><td><span aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">The weekly review, computer and phone alerts, and the link to your phone</th><td><span aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Course pages, class schedule, course files and instructor posts (Brightspace)</th><td><span aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Google Calendar sync and your own tasks</th><td><span aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr></tbody></table>
+  <h2>Questions</h2>
+  <details open><summary>Is the exam list free?</summary><p>Yes. Your exam list is part of the free plan, for good.</p></details><details open><summary>Is the study plan free?</summary><p>The study plan is part of Pro. You can try it free for 14 days, with no card, and you keep the free plan after.</p></details>
+  <p class="note"><strong>Unofficial.</strong> School Secretary is not made by D2L (Brightspace), Instructure (Canvas), Moodle, Anthology (Blackboard) or Apereo (Sakai), and is not made, endorsed or approved by any school.</p>
+  <footer>
+    <p>Contact: <a href="mailto:schoolsecretary.official@gmail.com">schoolsecretary.official@gmail.com</a> · Instagram <a href="https://www.instagram.com/schoolsecretary.platform/" rel="noopener">@schoolsecretary.platform</a></p>
+    <p><a href="./">Home</a> · <a href="./#plans">Free and Pro</a> · <a href="for-schools.html">For schools</a> · <a href="privacy.html">Privacy</a></p>
+    <p>Unofficial: not made by the company behind your school's course site, or by any school.</p>
+  </footer>
+</main>
+</body>
+</html>
