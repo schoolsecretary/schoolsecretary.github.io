@@ -3,15 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A student planner with no account | School Secretary</title>
-<meta name="description" content="School Secretary is a desktop study planner for students at schools that use Brightspace. No account with us. Free to download, with a 7-day free trial.">
+<title>A free student planner with no account | School Secretary</title>
+<meta name="description" content="A free desktop study planner that reads your deadlines from Brightspace, Canvas, Moodle, Blackboard or Sakai. No account with us, no card.">
+<meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://schoolsecretary.github.io/free-student-planner.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A free student planner with no account | School Secretary">
+<meta property="og:description" content="A free desktop study planner that reads your deadlines from Brightspace, Canvas, Moodle, Blackboard or Sakai. No account with us, no card.">
+<meta property="og:url" content="https://schoolsecretary.github.io/free-student-planner.html">
+<meta property="og:image" content="https://schoolsecretary.github.io/icon-180.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is School Secretary free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The free plan stays for good: today's and this week's deadlines, the exam list, calendar export and subscription, and one update from school a day. Every new install also gets every Pro feature free for 14 days, with no card, and the trial never turns into a paid plan by itself. Pro is $6.99 a month, or $39 once for a school year (8 months, never renews)."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No account with us."}}, {"@type": "Question", "name": "Will I be charged when the trial ends?", "acceptedAnswer": {"@type": "Answer", "text": "No. When the trial ends you keep the free plan. You are never charged unless you buy Pro yourself."}}]}</script>
 <link rel="icon" href="icon-32.png" sizes="32x32">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is School Secretary free?", "acceptedAnswer": {"@type": "Answer", "text": "It is free to download, and every feature is free for 7 days. After that you need a plan to keep using it: $4.99 a month, or $14.99 once for a 5-month pass. Checkout shows the currency and any tax before you pay."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No account with us."}}, {"@type": "Question", "name": "What is in the free trial?", "acceptedAnswer": {"@type": "Answer", "text": "Every feature, including deadlines, exams, classes, instructor posts, a study plan, Chat and a calendar file. Without your own AI key, Chat answers from your saved course data, not with AI."}}, {"@type": "Question", "name": "Will I be charged when the trial ends?", "acceptedAnswer": {"@type": "Answer", "text": "No. The trial never turns into a paid plan by itself. You are never charged unless you buy a plan yourself."}}]}</script>
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)">
 <style>
-:root { --bg:#FAF8F4; --card:#FFFFFF; --ink:#1C1F24; --ink-2:#3A3F47; --line:#E6E2DA; --accent:#2443B8; --accent-ink:#1B3594; --accent-soft:#E9EDFB; --on-accent:#FFFFFF; }
+:root { --bg:#FAF8F4; --card:#FFFFFF; --ink:#1C1F24; --ink-2:#3A3F47; --line:#E6E2DA; --accent:#2443B8; --accent-ink:#1B3594; --accent-soft:#E9EDFB; --on-accent:#FFFFFF; --yes:#1E7A46; }
 @media (prefers-color-scheme: dark) {
-  :root { --bg:#121315; --card:#1A1B1E; --ink:#ECEAE6; --ink-2:#C9C7C2; --line:#2A2C31; --accent:#8FA6FF; --accent-ink:#A9BBFF; --accent-soft:#1C2340; --on-accent:#121315; }
+  :root { --bg:#121315; --card:#1A1B1E; --ink:#ECEAE6; --ink-2:#C9C7C2; --line:#2A2C31; --accent:#8FA6FF; --accent-ink:#A9BBFF; --accent-soft:#1C2340; --on-accent:#121315; --yes:#7FD3A2; }
 }
 * { box-sizing: border-box; }
 body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 "Segoe UI Variable Text", "Segoe UI Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -20,6 +29,7 @@ h1 { display:flex; align-items:center; gap:14px; font-size: 2rem; line-height:1.
 .mark { border-radius:13px; flex:none; }
 @media (max-width:480px){ .mark { width:44px; height:44px; border-radius:10px; } }
 h2 { font-size: 1.2rem; margin: 40px 0 10px; font-weight:600; letter-spacing:-0.01em; }
+h3 { font-size: 1.05rem; margin: 24px 0 8px; font-weight:600; }
 p { margin: 0 0 12px; color: var(--ink-2); }
 .lead { font-size: 1.1rem; }
 .cta { display:block; width:100%; text-align:center; padding:18px 20px; margin: 24px 0 8px; border-radius:12px; background:var(--accent); color:var(--on-accent); font-size:1.2rem; font-weight:700; text-decoration:none; }
@@ -32,27 +42,45 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px soli
 .note { background:var(--accent-soft); border-radius:16px; padding:14px 16px; color:var(--ink); }
 .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin: 0 0 12px; }
 .card > strong { display:block; margin-bottom:6px; }
-ol { margin: 0; padding-left: 22px; color: var(--ink-2); }
+ol, ul { margin: 0 0 12px; padding-left: 22px; color: var(--ink-2); }
 li { margin-bottom: 6px; }
 details { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px 16px; margin-bottom:8px; }
 summary { cursor:pointer; font-weight:600; }
 details p { margin-top: 8px; }
+table.plans { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; margin: 0 0 12px; font-size:.95rem; }
+table.plans th, table.plans td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; color:var(--ink-2); }
+table.plans thead th { color:var(--ink); font-weight:650; }
+table.plans tbody th { font-weight:400; }
+table.plans td { text-align:center; width:22%; }
+table.plans tr:last-child th, table.plans tr:last-child td { border-bottom:0; }
+.yes { color:var(--yes); font-weight:700; }
 footer { margin-top: 40px; font-size:.9rem; color:var(--ink-2); border-top:1px solid var(--line); padding-top:16px; }
+.linkbtn { background:none; border:0; padding:0; font:inherit; color:var(--accent-ink); text-decoration:underline; cursor:pointer; }
+.qr { display:flex; gap:16px; align-items:center; }
+.qr svg { width:128px; height:128px; flex:none; border-radius:8px; }
+.qr p { margin:0; }
 [hidden] { display:none !important; }
 </style>
 </head>
 <body>
 <main>
-  <h1><img src="icon-180.png" alt="" width="56" height="56" class="mark"> A student planner with no account</h1>
-  <p class="lead">School Secretary is a desktop study planner for students at schools that use Brightspace. No account with us, and no card for the 7-day free trial.</p>
-  <a class="cta" href="https://github.com/schoolsecretary/school-secretary/releases/latest">Download School Secretary</a>
-  <p class="other">Free to download · 7-day free trial · Windows, Mac (Apple silicon) or Linux · No account with us · For people 16 and older.</p>
-  <p class="other">After the trial: $4.99 a month, or $14.99 once for a 5-month pass. Checkout shows the currency and any tax before you pay.</p>
-  <p>Download it, open it, enter your school's Brightspace address. That's the whole setup.</p>
+  <p><a href="./">&larr; School Secretary</a></p>
+  <h1><img src="icon-180.png" alt="" width="56" height="56" class="mark"> A free student planner with no account</h1>
+  <p class="lead">School Secretary is a desktop study planner for students. No account with us, and the free plan never ends.</p>
+  <a class="cta" href="./#download">Download School Secretary</a>
+  <p class="other">Free plan for good · 14-day Pro trial, no card · Windows, Mac (Apple silicon) or Linux · No account with us · For people 16 and older.</p>
+  <p>Download it, open it, and pick your school. That&#x27;s the whole setup.</p>
+  <h2>Free and Pro</h2>
+  <p>Free for good, with every Pro feature free for the first 14 days. Pro is $6.99 a month, or $39 once for a school year (8 months, never renews). Checkout shows the currency and any tax before you pay.</p>
+  <table class="plans"><thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Pro<br><span class="small">$6.99/month or $39/school year</span></th></tr></thead><tbody><tr><th scope="row">Today&#x27;s and this week&#x27;s deadlines</th><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Your exam list</th><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Calendar file and calendar subscription (Google, Apple, Outlook)</th><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Updates from school</th><td>Once a day</td><td>Every few hours, and Update now</td></tr><tr><th scope="row">Every deadline for the whole term</th><td><span aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">A study plan for each exam, and Right now for what to do next</th><td><span aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Chat that answers from your own courses</th><td><span aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">The weekly review, computer and phone alerts, and the link to your phone</th><td><span aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Course pages, class schedule, course files and instructor posts (Brightspace)</th><td><span aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Google Calendar sync and your own tasks</th><td><span aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr></tbody></table>
   <h2>Questions</h2>
-  <details open><summary>Is School Secretary free?</summary><p>It is free to download, and every feature is free for 7 days. After that you need a plan to keep using it: $4.99 a month, or $14.99 once for a 5-month pass. Checkout shows the currency and any tax before you pay.</p></details><details open><summary>Do I need an account?</summary><p>No account with us.</p></details><details open><summary>What is in the free trial?</summary><p>Every feature, including deadlines, exams, classes, instructor posts, a study plan, Chat and a calendar file. Without your own AI key, Chat answers from your saved course data, not with AI.</p></details><details open><summary>Will I be charged when the trial ends?</summary><p>No. The trial never turns into a paid plan by itself. You are never charged unless you buy a plan yourself.</p></details>
-  <p class="note"><strong>Unofficial.</strong> School Secretary is not made by D2L (the company behind Brightspace) and is not made, endorsed or approved by any school.</p>
-  <footer><p><a href="./">Home</a> · <a href="privacy.html">Privacy</a></p></footer>
+  <details open><summary>Is School Secretary free?</summary><p>Yes. The free plan stays for good: today&#x27;s and this week&#x27;s deadlines, the exam list, calendar export and subscription, and one update from school a day. Every new install also gets every Pro feature free for 14 days, with no card, and the trial never turns into a paid plan by itself. Pro is $6.99 a month, or $39 once for a school year (8 months, never renews).</p></details><details open><summary>Do I need an account?</summary><p>No account with us.</p></details><details open><summary>Will I be charged when the trial ends?</summary><p>No. When the trial ends you keep the free plan. You are never charged unless you buy Pro yourself.</p></details>
+  <p class="note"><strong>Unofficial.</strong> School Secretary is not made by D2L (Brightspace), Instructure (Canvas), Moodle, Anthology (Blackboard) or Apereo (Sakai), and is not made, endorsed or approved by any school.</p>
+  <footer>
+    <p>Contact: <a href="mailto:schoolsecretary.official@gmail.com">schoolsecretary.official@gmail.com</a> · Instagram <a href="https://www.instagram.com/schoolsecretary.platform/" rel="noopener">@schoolsecretary.platform</a></p>
+    <p><a href="./">Home</a> · <a href="./#plans">Free and Pro</a> · <a href="for-schools.html">For schools</a> · <a href="privacy.html">Privacy</a></p>
+    <p>Unofficial: not made by the company behind your school's course site, or by any school.</p>
+  </footer>
 </main>
 </body>
 </html>

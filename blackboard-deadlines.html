@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>See all your Blackboard deadlines in one place (free) | School Secretary</title>
+<meta name="description" content="Paste your Blackboard calendar link once and see every deadline from all your courses in one list on your computer. Free plan, no account with us.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://schoolsecretary.github.io/blackboard-deadlines.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="See all your Blackboard deadlines in one place (free) | School Secretary">
+<meta property="og:description" content="Paste your Blackboard calendar link once and see every deadline from all your courses in one list on your computer. Free plan, no account with us.">
+<meta property="og:url" content="https://schoolsecretary.github.io/blackboard-deadlines.html">
+<meta property="og:image" content="https://schoolsecretary.github.io/icon-180.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does it show for Blackboard?", "acceptedAnswer": {"@type": "Answer", "text": "Your deadlines and dated events from the Blackboard calendar, across all your courses."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The free plan stays for good: today's and this week's deadlines, the exam list, calendar export and subscription, and one update from school a day. Every new install also gets every Pro feature free for 14 days, with no card, and the trial never turns into a paid plan by itself. Pro is $6.99 a month, or $39 once for a school year (8 months, never renews)."}}, {"@type": "Question", "name": "Is my Blackboard password needed?", "acceptedAnswer": {"@type": "Answer", "text": "No. The calendar link is enough, and School Secretary never asks for your password."}}]}</script>
+<link rel="icon" href="icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)">
+<style>
+:root { --bg:#FAF8F4; --card:#FFFFFF; --ink:#1C1F24; --ink-2:#3A3F47; --line:#E6E2DA; --accent:#2443B8; --accent-ink:#1B3594; --accent-soft:#E9EDFB; --on-accent:#FFFFFF; --yes:#1E7A46; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#121315; --card:#1A1B1E; --ink:#ECEAE6; --ink-2:#C9C7C2; --line:#2A2C31; --accent:#8FA6FF; --accent-ink:#A9BBFF; --accent-soft:#1C2340; --on-accent:#121315; --yes:#7FD3A2; }
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 "Segoe UI Variable Text", "Segoe UI Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 680px; margin: 0 auto; padding: 40px 16px 56px; }
+h1 { display:flex; align-items:center; gap:14px; font-size: 2rem; line-height:1.2; margin: 0 0 8px; font-weight:650; letter-spacing:-0.028em; }
+.mark { border-radius:13px; flex:none; }
+@media (max-width:480px){ .mark { width:44px; height:44px; border-radius:10px; } }
+h2 { font-size: 1.2rem; margin: 40px 0 10px; font-weight:600; letter-spacing:-0.01em; }
+h3 { font-size: 1.05rem; margin: 24px 0 8px; font-weight:600; }
+p { margin: 0 0 12px; color: var(--ink-2); }
+.lead { font-size: 1.1rem; }
+.cta { display:block; width:100%; text-align:center; padding:18px 20px; margin: 24px 0 8px; border-radius:12px; background:var(--accent); color:var(--on-accent); font-size:1.2rem; font-weight:700; text-decoration:none; }
+button.cta { border:0; font:inherit; font-weight:700; font-size:1.2rem; cursor:pointer; }
+.cta:hover, .cta:focus-visible { filter: brightness(1.08); }
+a { color: var(--accent-ink); }
+a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.other { font-size: .95rem; }
+.small { font-size:.92rem; margin:10px 0 0; }
+.note { background:var(--accent-soft); border-radius:16px; padding:14px 16px; color:var(--ink); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin: 0 0 12px; }
+.card > strong { display:block; margin-bottom:6px; }
+ol, ul { margin: 0 0 12px; padding-left: 22px; color: var(--ink-2); }
+li { margin-bottom: 6px; }
+details { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px 16px; margin-bottom:8px; }
+summary { cursor:pointer; font-weight:600; }
+details p { margin-top: 8px; }
+table.plans { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; margin: 0 0 12px; font-size:.95rem; }
+table.plans th, table.plans td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; color:var(--ink-2); }
+table.plans thead th { color:var(--ink); font-weight:650; }
+table.plans tbody th { font-weight:400; }
+table.plans td { text-align:center; width:22%; }
+table.plans tr:last-child th, table.plans tr:last-child td { border-bottom:0; }
+.yes { color:var(--yes); font-weight:700; }
+footer { margin-top: 40px; font-size:.9rem; color:var(--ink-2); border-top:1px solid var(--line); padding-top:16px; }
+.linkbtn { background:none; border:0; padding:0; font:inherit; color:var(--accent-ink); text-decoration:underline; cursor:pointer; }
+.qr { display:flex; gap:16px; align-items:center; }
+.qr svg { width:128px; height:128px; flex:none; border-radius:8px; }
+.qr p { margin:0; }
+[hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="./">&larr; School Secretary</a></p>
+  <h1><img src="icon-180.png" alt="" width="56" height="56" class="mark"> How to see all your Blackboard deadlines in one place</h1>
+  <p class="lead">School Secretary reads your Blackboard calendar link and keeps every deadline from all your courses in one list on your computer.</p>
+  <a class="cta" href="./#download">Download School Secretary</a>
+  <p class="other">Free plan for good · 14-day Pro trial, no card · Windows, Mac (Apple silicon) or Linux · No account with us · For people 16 and older.</p>
+  <p>You don&#x27;t sign in to Blackboard through School Secretary. You copy your own calendar link once, and the app reads it to keep your deadlines up to date.</p>
+  <div class="card"><ol><li>In Blackboard, open Calendar, select the settings (gear) icon, choose Share Calendar, and copy the link (it ends in .ics).</li><li>In School Secretary, pick Blackboard and paste the link.</li></ol></div>
+  <h2>Free and Pro</h2>
+  <p>Free for good, with every Pro feature free for the first 14 days. Pro is $6.99 a month, or $39 once for a school year (8 months, never renews). Checkout shows the currency and any tax before you pay.</p>
+  <table class="plans"><thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Pro<br><span class="small">$6.99/month or $39/school year</span></th></tr></thead><tbody><tr><th scope="row">Today&#x27;s and this week&#x27;s deadlines</th><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Your exam list</th><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Calendar file and calendar subscription (Google, Apple, Outlook)</th><td><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Updates from school</th><td>Once a day</td><td>Every few hours, and Update now</td></tr><tr><th scope="row">Every deadline for the whole term</th><td><span aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">A study plan for each exam, and Right now for what to do next</th><td><span aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Chat that answers from your own courses</th><td><span aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">The weekly review, computer and phone alerts, and the link to your phone</th><td><span aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Course pages, class schedule, course files and instructor posts (Brightspace)</th><td><span aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Google Calendar sync and your own tasks</th><td><span aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr></tbody></table>
+  <h2>Questions</h2>
+  <details open><summary>What does it show for Blackboard?</summary><p>Your deadlines and dated events from the Blackboard calendar, across all your courses.</p></details><details open><summary>Is it free?</summary><p>Yes. The free plan stays for good: today&#x27;s and this week&#x27;s deadlines, the exam list, calendar export and subscription, and one update from school a day. Every new install also gets every Pro feature free for 14 days, with no card, and the trial never turns into a paid plan by itself. Pro is $6.99 a month, or $39 once for a school year (8 months, never renews).</p></details><details open><summary>Is my Blackboard password needed?</summary><p>No. The calendar link is enough, and School Secretary never asks for your password.</p></details>
+  <p class="note"><strong>Unofficial.</strong> School Secretary is not made by D2L (Brightspace), Instructure (Canvas), Moodle, Anthology (Blackboard) or Apereo (Sakai), and is not made, endorsed or approved by any school.</p>
+  <footer>
+    <p>Contact: <a href="mailto:schoolsecretary.official@gmail.com">schoolsecretary.official@gmail.com</a> · Instagram <a href="https://www.instagram.com/schoolsecretary.platform/" rel="noopener">@schoolsecretary.platform</a></p>
+    <p><a href="./">Home</a> · <a href="./#plans">Free and Pro</a> · <a href="for-schools.html">For schools</a> · <a href="privacy.html">Privacy</a></p>
+    <p>Unofficial: not made by the company behind your school's course site, or by any school.</p>
+  </footer>
+</main>
+</body>
+</html>
