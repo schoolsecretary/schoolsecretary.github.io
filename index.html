@@ -56,6 +56,7 @@ footer p { color: var(--muted); }
 .shot-body { padding:16px 18px 18px; display:grid; gap:14px; }
 .shot-day { font-weight:700; font-size:1.25rem; letter-spacing:-.02em; color:var(--ink); }
 .shot-sum { color:var(--muted); font-size:.95rem; margin-top:-10px; }
+.shot-sum .od { display:inline-block; white-space:nowrap; overflow:hidden; vertical-align:bottom; max-width:8em; }
 .shot-card { border:1px solid var(--line); border-radius:12px; padding:10px 14px; }
 .shot-head { display:flex; justify-content:space-between; font-size:.8rem; font-weight:650; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-bottom:4px; }
 .shot-count { position:relative; display:inline-block; min-width:1ch; text-align:right; }
@@ -79,6 +80,7 @@ footer p { color: var(--muted); }
   .row-a .tick { animation: tickOn 9s ease-in-out infinite; }
   .c3 { animation: showThree 9s step-end infinite; }
   .c2 { animation: showTwo 9s step-end infinite; }
+  .shot-sum .od { animation: odOut 9s ease-in-out infinite; }
   .toast { animation: toast 9s ease-in-out infinite; }
 }
 @keyframes tickOn {
@@ -94,14 +96,11 @@ footer p { color: var(--muted); }
   50%, 86% { max-height: 0; opacity: 0; padding: 0; }
   94%, 100% { max-height: 64px; opacity: 1; padding: 9px 0; }
 }
+@keyframes odOut { 0%, 36% { max-width:8em; opacity:1; } 46%, 88% { max-width:0; opacity:0; } 96%, 100% { max-width:8em; opacity:1; } }
 @keyframes showThree { 0% { opacity:1; } 40% { opacity:0; } 92% { opacity:1; } }
 @keyframes showTwo { 0% { opacity:0; } 40% { opacity:1; } 92% { opacity:0; } }
 @keyframes toast { 0%, 30% { opacity:0; transform:translate(-50%, 6px); } 36%, 62% { opacity:1; transform:translate(-50%, 0); } 70%, 100% { opacity:0; transform:translate(-50%, 6px); } }
 
-.three { display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-top: 18px; }
-.three div { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px; font-size:.93rem; color:var(--ink-2); }
-.three strong { display:block; color:var(--ink); font-size:1rem; margin-bottom:2px; }
-@media (max-width:600px){ .three { grid-template-columns: 1fr; } }
 
 /* Install walkthrough: what the warning looks like, and the one button to press. */
 .os-pick { display:flex; gap:6px; margin: 0 0 12px; flex-wrap:wrap; }
@@ -127,12 +126,11 @@ footer p { color: var(--muted); }
   <p class="brand"><img src="icon-180.png" alt="" width="32" height="32"> School Secretary</p>
 
   <h1>Every due date and exam in one list. Set up in a minute.</h1>
-  <p class="lead">Paste your course calendar link from Brightspace, Canvas, Moodle, Blackboard or Sakai. School Secretary shows what's due, your next exam and a plan for tonight, on your own computer.</p>
+  <p class="lead">Paste your calendar link from Brightspace, Canvas, Moodle, Blackboard or Sakai. See what's due, your next exam and tonight's plan, on your own computer.</p>
 
   <a class="cta" id="cta" href="#all-downloads">Download School Secretary</a>
-  <p class="note" id="phone" hidden>School Secretary installs on a laptop or desktop. Send yourself the link, then pair your phone from the app.</p>
-  <button class="cta" id="copy" type="button" hidden>Copy link for your laptop</button>
-  <a class="cta alt" id="mail" href="#" hidden>Email the link to myself</a>
+  <p class="note" id="phone" hidden>School Secretary runs on a laptop or desktop. Send yourself the link and open it there.</p>
+  <a class="cta" id="send" href="#" hidden>Send to my laptop</a>
   <p class="fine" id="other">Free for 7 days, no card · Windows, Mac or Linux · about 500 MB · No account with us · For people 16 and older</p>
 
   <div class="shot-wrap">
@@ -140,7 +138,7 @@ footer p { color: var(--muted); }
       <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>School Secretary</span></div>
       <div class="shot-body" aria-hidden="true">
         <div class="shot-day">Tuesday</div>
-        <div class="shot-sum">1 overdue · 2 due this week · exam Fri</div>
+        <div class="shot-sum"><span class="od">1 overdue · </span>2 due this week · exam Fri</div>
         <div class="shot-card">
           <div class="shot-head"><span>Must do</span><span class="shot-count"><b class="c3">3</b><b class="c2">2</b></span></div>
           <div class="row row-a"><span class="tick"></span><div class="row-main"><div class="row-title">Stoichiometry problem set</div><div class="row-meta">CHEM 101 · <span class="late">Was due Mon, 11:59 PM</span></div></div></div>
@@ -152,13 +150,7 @@ footer p { color: var(--muted); }
       </div>
       <div class="toast" aria-hidden="true">Marked done</div>
     </div>
-    <p class="shot-cap">The Home screen, shown with sample courses.</p>
-  </div>
-
-  <div class="three">
-    <div><strong>One list</strong>Every due date from every course, with what you've done.</div>
-    <div><strong>Exams</strong>Your next exam with its time, and review time planned before it.</div>
-    <div><strong>Tonight</strong>A plan that fits the hours you have. On your phone too.</div>
+    <p class="shot-cap">The Home screen, shown with sample courses. Your due dates and plan reach your phone too.</p>
   </div>
 
   <h2 id="install">Install in 3 steps</h2>
@@ -170,7 +162,7 @@ footer p { color: var(--muted); }
   </div>
 
   <div class="steps" id="win-steps" data-steps="windows">
-    <div class="step"><strong class="t">Keep the download</strong><p>If your browser says the file "isn't commonly downloaded", choose <strong>Keep</strong>. In Edge: <strong>…</strong> → <strong>Keep</strong> → <strong>Keep anyway</strong>.</p></div>
+    <div class="step"><strong class="t">Keep the download</strong><p>If your browser says the file "isn't commonly downloaded", choose <strong>Keep</strong>. In Edge: point at the download, press <strong>…</strong> → <strong>Keep</strong> → <strong>Show more</strong> → <strong>Keep anyway</strong>.</p></div>
     <div class="step"><strong class="t">Extract it, then open SchoolSecretary</strong><p>Right-click the zip and choose <strong>Extract All</strong>. Open <strong>SchoolSecretary</strong> from the new folder, not from inside the zip.</p></div>
     <div class="step"><strong class="t">Press More info, then Run anyway</strong><p>Windows shows this blue box the first time only.</p>
       <div class="mock win" aria-hidden="true"><b>Windows protected your PC</b>Microsoft Defender SmartScreen prevented an unrecognized app from starting. <span class="press link">More info</span><div class="row2" style="margin-top:10px"><span>App: SchoolSecretary.exe</span><span class="press btn">Run anyway</span></div></div>
@@ -182,7 +174,7 @@ footer p { color: var(--muted); }
     <div class="step"><strong class="t">Allow it in Privacy &amp; Security</strong><p>Open <strong>System Settings → Privacy &amp; Security</strong>, scroll down and click <strong>Open Anyway</strong>.</p>
       <div class="mock mac" aria-hidden="true"><div class="row2"><span>"SchoolSecretary" was blocked to protect your Mac.</span><span class="press">Open Anyway</span></div></div>
     </div>
-    <div class="step"><strong class="t">Confirm once more</strong><p>Click <strong>Open Anyway</strong> in the box that follows, and enter your Mac password if asked. On macOS 14 or older you can instead Control-click the app and choose <strong>Open</strong>. For Apple silicon Macs (M1 or newer).</p></div>
+    <div class="step"><strong class="t">Confirm once more</strong><p>Click <strong>Open Anyway</strong> in the box that follows, and enter your Mac password if asked. On macOS 14 or older you can instead Control-click the app and choose <strong>Open</strong>.</p></div>
   </div>
 
   <div class="steps" id="linux-steps" data-steps="linux" hidden>
@@ -246,28 +238,27 @@ var RELEASES = "https://github.com/schoolsecretary/school-secretary/releases/lat
   if (phone) {
     cta.hidden = true;
     document.getElementById("phone").hidden = false;
-    var c = document.getElementById("copy");
-    c.hidden = false;
-    c.onclick = function () {
-      if (!navigator.clipboard) return;
-      navigator.clipboard.writeText(location.href.split("#")[0]).then(function () { c.textContent = "Link copied"; });
+    // The picture comes straight after the promise; the steps wait for the laptop.
+    document.getElementById("phone").before(document.querySelector(".shot-wrap"));
+    var here = location.href.split("#")[0];
+    var send = document.getElementById("send");
+    send.href = "mailto:?subject=" + encodeURIComponent("School Secretary download") + "&body=" + encodeURIComponent(here);
+    send.hidden = false;
+    if (navigator.share) send.onclick = function (e) {
+      e.preventDefault();
+      navigator.share({ title: "School Secretary", text: "Download School Secretary on my laptop", url: here }).catch(function () {});
     };
-    // No clipboard (some in-app browsers): the mail button still gets the link to the laptop.
-    if (!navigator.clipboard) c.hidden = true;
-    var m = document.getElementById("mail");
-    m.href = "mailto:?subject=" + encodeURIComponent("School Secretary download") + "&body=" + encodeURIComponent(location.href.split("#")[0]);
-    m.hidden = false;
     return;
   }
   if (!os) return;
-  var label = { windows: "Windows", mac: "Mac", linux: "Linux" }[os];
+  var label = { windows: "Windows", mac: "Mac (M1 or newer)", linux: "Linux" }[os];
   cta.href = RELEASES + "SchoolSecretary-" + os + ".zip";
   cta.textContent = "Download for " + label;
   // While the zip downloads, bring up the steps for this computer.
   cta.addEventListener("click", function () {
     setTimeout(function () { document.getElementById("install").scrollIntoView({ behavior: "smooth", block: "start" }); }, 400);
   });
-  document.getElementById("other").innerHTML = 'Free for 7 days, no card · about 500 MB · No account with us · For people 16 and older · <a href="#all-downloads">Other computers</a>';
+  document.getElementById("other").innerHTML = 'Free for 7 days, no card · about 500 MB · No account with us · For people 16 and older · ' + (os === "mac" ? "Intel Macs aren't supported yet · " : "") + '<a href="#all-downloads">Other computers</a>';
   showSteps(os);
 })();
 </script>
