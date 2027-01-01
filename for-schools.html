@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>School Secretary for schools, clubs and residences</title>
-<meta name="description" content="Every student’s assistant. It knows their classes, deadlines and exams, and tells them what’s next. Ask about Pro for your group.">
+<meta name="description" content="Help your students keep their due dates in one place. Course data is saved on their own computers. Ask about Pro for your group.">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://schoolsecretary.github.io/for-schools.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="School Secretary for schools, clubs and residences">
-<meta property="og:description" content="Every student’s assistant. It knows their classes, deadlines and exams, and tells them what’s next. Ask about Pro for your group.">
+<meta property="og:title" content="School Secretary for schools and clubs">
+<meta property="og:description" content="Help your students keep their due dates in one place.">
+<meta property="og:site_name" content="School Secretary">
 <meta property="og:url" content="https://schoolsecretary.github.io/for-schools.html">
 <meta property="og:image" content="https://schoolsecretary.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="School Secretary: every deadline and exam, in one list.">
+<meta property="og:image:alt" content="What&#x27;s due tonight? Lab report 1, 11:59 PM.">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the school need to set anything up?", "acceptedAnswer": {"@type": "Answer", "text": "No. Each student installs the app and connects their own account. Nothing is installed on the school's servers."}}, {"@type": "Question", "name": "Where does student data go?", "acceptedAnswer": {"@type": "Answer", "text": "It’s saved on each student’s own computer, not with us. If a student turns on AI, their question and the course details it needs go through our server to our AI provider."}}, {"@type": "Question", "name": "Can a school, club or residence get Pro for its students?", "acceptedAnswer": {"@type": "Answer", "text": "Write to schoolsecretary.official@gmail.com with roughly how many students and which course site you use, and we will reply with what we can offer."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the school need to set anything up?", "acceptedAnswer": {"@type": "Answer", "text": "No. Each student installs the app and connects their own account. Nothing goes on the school's servers."}}, {"@type": "Question", "name": "Where does student data go?", "acceptedAnswer": {"@type": "Answer", "text": "It is saved on each student's own computer, not with us. If a student turns on AI help, their questions, and the course text it reads to answer them, find dates and write practice questions, go through our server to our AI provider."}}, {"@type": "Question", "name": "Can a school, club or residence get Pro for its students?", "acceptedAnswer": {"@type": "Answer", "text": "Write to schoolsecretary.official@gmail.com with about how many students and which course site you use, and we will reply with what we can offer."}}]}</script>
 <link rel="icon" href="icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
@@ -27,30 +28,42 @@
   :root { --bg:#121315; --card:#1A1B1E; --ink:#ECEAE6; --ink-2:#C9C7C2; --line:#2A2C31; --accent:#8FA6FF; --accent-ink:#A9BBFF; --accent-soft:#1C2340; --on-accent:#121315; --yes:#7FD3A2; }
 }
 * { box-sizing: border-box; }
-body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 "Segoe UI Variable Text", "Segoe UI Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-main { max-width: 680px; margin: 0 auto; padding: 40px 16px 56px; }
-h1 { display:flex; align-items:center; gap:14px; font-size: 2rem; line-height:1.2; margin: 0 0 8px; font-weight:650; letter-spacing:-0.028em; }
+body { margin:0; background:var(--bg); color:var(--ink); font:1.0625rem/1.55 "Segoe UI Variable Text", "Segoe UI Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap:break-word; }
+main { max-width: 680px; margin: 0 auto; padding: 24px 16px 0; }
+main:focus { outline:none; }
+.skip { position:absolute; left:12px; top:-200px; z-index:10; padding:12px 16px; border-radius:12px; background:var(--card); color:var(--accent-ink); font-weight:650; box-shadow:0 0 0 2px var(--accent); }
+.skip:focus { top:12px; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+.top { width:min(648px, calc(100% - 32px)); margin:0 auto; padding-top:16px; }
+.top nav { display:flex; flex-wrap:wrap; align-items:center; gap:4px 18px; }
+.top a { color:var(--accent-ink); font-weight:600; text-decoration:none; }
+.top a:hover { text-decoration:underline; }
+.top .brand { color:var(--ink); margin-right:auto; }
+h1 { display:flex; align-items:center; gap:14px; font-size: 2rem; line-height:1.2; margin: 0 0 8px; font-weight:650; letter-spacing:-0.028em; overflow-wrap:anywhere; hyphens:auto; }
 .mark { border-radius:13px; flex:none; }
-@media (max-width:480px){ .mark { width:44px; height:44px; border-radius:10px; } }
+@media (max-width:480px){ .mark { width:44px; height:44px; border-radius:10px; } h1 { font-size:1.75rem; } }
 h2 { font-size: 1.2rem; margin: 40px 0 10px; font-weight:600; letter-spacing:-0.01em; }
 h3 { font-size: 1.05rem; margin: 24px 0 8px; font-weight:600; }
 p { margin: 0 0 12px; color: var(--ink-2); }
 .lead { font-size: 1.1rem; }
+.above { margin:0 0 6px; font-size:.95rem; font-weight:650; color:var(--accent-ink); }
 .cta { display:block; width:100%; text-align:center; padding:18px 20px; margin: 24px 0 8px; border-radius:12px; background:var(--accent); color:var(--on-accent); font-size:1.2rem; font-weight:700; text-decoration:none; }
 button.cta { border:0; font:inherit; font-weight:700; font-size:1.2rem; cursor:pointer; }
 .cta:hover, .cta:focus-visible { filter: brightness(1.08); }
 a { color: var(--accent-ink); }
 a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .other { font-size: .95rem; }
-.small { font-size:.92rem; margin:10px 0 0; }
+.worst { display:flex; align-items:center; gap:14px; margin:14px 0 0; padding:12px 16px; border-radius:16px; background:linear-gradient(#2443B8,#13266F); color:#FFFFFF; text-decoration:none; font-size:.95rem; line-height:1.35; }
+.worst svg { flex:none; } .worst b { display:block; font-size:1.05rem; }
+.small { font-size:.95rem; margin:10px 0 0; }
 .note { background:var(--accent-soft); border-radius:16px; padding:14px 16px; color:var(--ink); }
 .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin: 0 0 12px; }
 .card > strong { display:block; margin-bottom:6px; }
 ol, ul { margin: 0 0 12px; padding-left: 22px; color: var(--ink-2); }
 li { margin-bottom: 6px; }
-details { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px 16px; margin-bottom:8px; }
-summary { cursor:pointer; font-weight:600; }
-details p { margin-top: 8px; }
+details { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:2px 16px; margin-bottom:8px; }
+summary { cursor:pointer; font-weight:600; min-height:44px; padding:10px 0; box-sizing:border-box; }
+details p { margin: 4px 0 12px; }
 table.plans { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; margin: 0 0 12px; font-size:.95rem; }
 table.plans th, table.plans td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; color:var(--ink-2); }
 table.plans thead th { color:var(--ink); font-weight:650; }
@@ -58,17 +71,63 @@ table.plans tbody th { font-weight:400; }
 table.plans td { text-align:center; width:22%; }
 table.plans tr:last-child th, table.plans tr:last-child td { border-bottom:0; }
 .yes { color:var(--yes); font-weight:700; }
-footer { margin-top: 40px; font-size:.9rem; color:var(--ink-2); border-top:1px solid var(--line); padding-top:16px; }
-.linkbtn { background:none; border:0; padding:0; font:inherit; color:var(--accent-ink); text-decoration:underline; cursor:pointer; }
-.qr { display:flex; gap:16px; align-items:center; }
+footer { width:min(648px, calc(100% - 32px)); margin: 40px auto 0; padding:16px 0 56px; font-size:.95rem; color:var(--ink-2); border-top:1px solid var(--line); }
+footer p { margin:0 0 12px; }
+.linkbtn { background:none; border:0; padding:0; font:inherit; color:var(--accent-ink); text-decoration:underline; cursor:pointer; text-align:left; overflow-wrap:anywhere; }
+.qr { display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
 .qr svg { width:128px; height:128px; flex:none; border-radius:8px; }
 .qr p { margin:0; }
+.os-pick { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:0 0 8px; }
+.osbtn { display:flex; align-items:center; justify-content:center; min-height:48px; padding:8px 10px; border-radius:12px; text-align:center;
+  border:2px solid var(--accent); background:var(--card); color:var(--accent-ink); font-weight:650; text-decoration:none; line-height:1.25; }
+.osbtn:hover, .osbtn:focus-visible { background:var(--accent-soft); }
+.fold { margin:8px 0 12px; }
+.fold .card { margin-top:10px; }
+.winbox { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0 6px; }
+.winbox + .small { display:block; margin:0; }
+.winbox .w1 { display:flex; flex-direction:column; align-items:flex-start; background:#0B559C; color:#FFFFFF; border-radius:4px; padding:12px 14px; font-size:.85rem; line-height:1.4; }
+.winbox b { font-size:1rem; font-weight:600; margin-bottom:6px; }
+.winbox i { font-style:normal; text-decoration:underline; margin:10px 0; padding:1px 5px; }
+.winbox .wb { display:flex; gap:8px; margin:auto 0 0 auto; padding-top:12px; }
+.winbox u { text-decoration:none; border:1px solid #FFFFFF; padding:3px 10px; }
+.winbox .here { outline:3px solid #FFD257; outline-offset:2px; border-radius:2px; }
+@media (max-width:560px) { .winbox { grid-template-columns:1fr; } }
+.more { margin-top:40px; font-size:.95rem; }
+.more p { margin:0 0 8px; }
+#plans-table { overflow-x:auto; }
+@media (max-width:420px) {
+  table.plans th, table.plans td { padding:8px 6px; overflow-wrap:anywhere; hyphens:auto; }
+  .os-pick { grid-template-columns:1fr; }
+}
+/* Touch screens: every link or button that is not inside a sentence gets a 44px target. */
+@media (pointer: coarse) {
+  .top a, footer a, .more a, .other a, .small a, .linkbtn { display:inline-flex; align-items:center; min-height:44px; }
+}
 [hidden] { display:none !important; }
-:root { --muted:#5F6670; --line-strong:#8C867A; --due:#C2410C; --exam:#7C4DDB; --ease:cubic-bezier(.2,0,0,1); }
+.newbox { scroll-margin-top:12px; }
+.newbox h2 { margin:18px 0 6px; font-size:1.15rem; }
+.newbox p { margin:0; }
+.newterm { list-style:none; margin:4px 0 0; padding:0; }
+.newterm li { display:flex; gap:10px; align-items:baseline; margin:0 0 6px; font-size:1.05rem; color:var(--ink); }
+.newterm li::before { content:""; flex:none; width:8px; height:8px; border-radius:50%; background:var(--accent); transform:translateY(-2px); }
+.pro { flex:none; font-size:.95rem; font-weight:700; line-height:1.4; padding:0 8px; border-radius:999px; background:var(--accent-soft); color:var(--accent-ink); }
+.friend { background:var(--accent-soft); border-radius:16px; padding:12px 16px; margin:0 0 16px; animation:friend-in .32s var(--ease) both; }
+.friend p { margin:0; }
+.friend .small { margin-top:4px; color:var(--ink-2); }
+.friend-top { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; }
+.friend-top strong { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; letter-spacing:.04em; }
+.friend-copy { font:inherit; font-size:.95rem; min-height:44px; padding:0 14px; border-radius:999px; border:1px solid var(--accent); background:var(--card); color:var(--accent-ink); cursor:pointer; }
+.friend-copy:active { transform:scale(.97); }
+.friend-said { font-size:.95rem; color:var(--ink-2); }
+.friend-said:empty { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); } /* stays a live region while empty */
+@keyframes friend-in { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce) { .friend { animation:none; } }
+:root { color-scheme:light dark; --muted:#5F6670; --line-strong:#8C867A; --due:#C2410C; --exam:#7C4DDB; --ease:cubic-bezier(.2,0,0,1); }
 @media (prefers-color-scheme: dark) { :root { --muted:#9EA3AB; --line-strong:#6B7078; --due:#F29B6B; --exam:#B79CFF; } }
-.hero-sub { margin-top:-6px; }
 .cta { transition: background-color 180ms var(--ease), color 180ms var(--ease), box-shadow 180ms var(--ease); }
 .cta:active { transform: scale(.985); }
+.ghost { font:inherit; font-weight:650; min-height:48px; padding:10px 16px; border-radius:12px; border:2px solid var(--accent); background:var(--card); color:var(--accent-ink); cursor:pointer; }
+.ghost.wide { display:block; width:100%; margin:12px 0 8px; }
 .cta.cta-done { background:transparent; color:var(--accent-ink); box-shadow: inset 0 0 0 2px var(--line-strong); font-size:1rem; padding:12px 16px; }
 .next { margin: 8px 0 12px; }
 .next.in { animation: ss-open 320ms var(--ease) both; }
@@ -78,7 +137,7 @@ footer { margin-top: 40px; font-size:.9rem; color:var(--ink-2); border-top:1px s
   box-shadow: 0 2px 4px rgba(28,31,36,.04), 0 18px 40px rgba(28,31,36,.08); }
 .shot-bar { display:flex; align-items:center; gap:6px; padding:11px 14px; border-bottom:1px solid var(--line); }
 .shot-bar span { width:10px; height:10px; border-radius:50%; background:var(--line); }
-.shot-bar small { margin-left:auto; font-size:.75rem; color:var(--muted); }
+.shot-bar small { margin-left:auto; font-size:.8rem; color:var(--muted); }
 .shot-body { padding:12px 18px 10px; }
 .shot-k { display:flex; justify-content:space-between; margin:8px 0 2px; font-size:.78rem; font-weight:650; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
 .shot ul { list-style:none; margin:0 0 6px; padding:0; }
@@ -105,7 +164,7 @@ footer { margin-top: 40px; font-size:.9rem; color:var(--ink-2); border-top:1px s
 .steps li::before { content:counter(step); display:grid; place-items:center; width:26px; height:26px; margin-bottom:8px; border-radius:50%;
   background:var(--accent-soft); color:var(--accent-ink); font-weight:700; font-size:.85rem; }
 .steps b { display:block; color:var(--ink); margin-bottom:2px; }
-.steps span { font-size:.92rem; }
+.steps span { font-size:.95rem; }
 @media (max-width:560px) { .steps { grid-template-columns:1fr; } }
 @keyframes ss-rise { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
 @keyframes ss-open { from { opacity:0; clip-path:inset(0 0 100% 0); } to { opacity:1; clip-path:inset(0); } }
@@ -114,25 +173,34 @@ footer { margin-top: 40px; font-size:.9rem; color:var(--ink-2); border-top:1px s
 @media (prefers-reduced-motion: reduce) {
   .shot li, .next.in, .tick.pulse { animation:none !important; }
   .cta, .tick, .tick svg, .row b { transition:none !important; }
-  .cta:active { transform:none; }
+  .cta:active, .friend-copy:active { transform:none; }
+  *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
 }
 </style>
 </head>
 <body>
-<main>
-  <p><a href="./">&larr; School Secretary</a></p>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top">
+  <nav aria-label="Site"><a class="brand" href="./">School Secretary</a><a href="./#download">Download</a><a href="./#plans">Free and Pro</a><a href="./help.html">Help</a></nav>
+</header>
+<main id="main" tabindex="-1">
   <h1><img src="icon-180.png" alt="" width="56" height="56" class="mark"> School Secretary for schools and student groups</h1>
-  <p class="lead">School Secretary is every student’s assistant. It knows their classes, deadlines and exams, and tells them what’s next. Student groups, residences and schools can ask us about Pro for their members.</p>
-  <h2>Why groups use it</h2>
-  <ul><li>Every course in one list. Pro adds alerts and a study plan for each exam.</li><li>Courses, marks and chats are saved on each student’s own computer, not with us. This site sets no cookies.</li><li>Works with Brightspace, Canvas, Moodle, Blackboard and Sakai, on Windows, Mac (Apple silicon) and Linux.</li></ul>
+  <p class="lead">School Secretary is a free app that puts each student's due dates for the term in one place, on their own computer. Student groups, residences and schools can ask us about Pro for their members.</p>
+  <h2>What students get</h2>
+  <ul><li>What's due in one list, and an alert on their computer before it's due. Pro adds a plan for each exam.</li><li>Course data is saved on each student's own computer, not with us, and this site sets no cookies.</li><li>Most of it is built for Brightspace, and it has run on real courses at Queen's. On Canvas, Moodle and Blackboard, it brings in due dates from each student's calendar link. Tell us your course site and we'll say exactly what your students would get.</li><li>Windows, Mac (M1, macOS 13 or newer) and Linux.</li></ul>
   <h2>Getting Pro for a group</h2>
-  <p>Write to <a href="mailto:schoolsecretary.official@gmail.com">schoolsecretary.official@gmail.com</a> with your group's name, roughly how many students, and which course site you use. We reply with what we can offer. Each student can always keep the free plan.</p>
+  <p>Write to <a href="mailto:schoolsecretary.official@gmail.com">schoolsecretary.official@gmail.com</a> with your group's name, about how many students, and which course site you use. We reply with what we can offer. Every student can keep the free plan either way.</p>
+  <h2>Try it first</h2>
+  <p><a class="cta" href="./#download">Download School Secretary</a></p>
+  <p>On a phone? <a data-door href="my-dates.html">Start my due date list</a>, free and with nothing to install.</p>
   <h2>Questions</h2>
-  <details open><summary>Does the school need to set anything up?</summary><p>No. Each student installs the app and connects their own account. Nothing is installed on the school&#x27;s servers.</p></details><details open><summary>Where does student data go?</summary><p>It’s saved on each student’s own computer, not with us. If a student turns on AI, their question and the course details it needs go through our server to our AI provider.</p></details><details open><summary>Can a school, club or residence get Pro for its students?</summary><p>Write to schoolsecretary.official@gmail.com with roughly how many students and which course site you use, and we will reply with what we can offer.</p></details>
-  <footer>
-    <p>Contact: <a href="mailto:schoolsecretary.official@gmail.com">schoolsecretary.official@gmail.com</a> · Instagram <a href="https://www.instagram.com/schoolsecretary.platform/" rel="noopener">@schoolsecretary.platform</a></p>
-    <p><a href="./">Home</a> · <a href="./#plans">Free and Pro</a> · <a href="for-schools.html">For schools</a> · <a href="privacy.html">Privacy</a></p>
-  </footer>
+  <details open><summary>Does the school need to set anything up?</summary><p>No. Each student installs the app and connects their own account. Nothing goes on the school&#x27;s servers.</p></details><details open><summary>Where does student data go?</summary><p>It is saved on each student&#x27;s own computer, not with us. If a student turns on AI help, their questions, and the course text it reads to answer them, find dates and write practice questions, go through our server to our AI provider.</p></details><details open><summary>Can a school, club or residence get Pro for its students?</summary><p>Write to schoolsecretary.official@gmail.com with about how many students and which course site you use, and we will reply with what we can offer.</p></details>
+
 </main>
+<footer>
+  <p>Contact: <a href="mailto:schoolsecretary.official@gmail.com">schoolsecretary.official@gmail.com</a> · Instagram <a href="https://www.instagram.com/schoolsecretary.platform/" rel="noopener">@schoolsecretary.platform</a></p>
+  <nav aria-label="Footer"><p><a href="./">Home</a> · <a href="./#plans">Free and Pro</a> · <a href="./#guides">Guides</a> · <a href="help.html">Help</a> · <a href="for-schools.html">For schools</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p></nav>
+  <p>Made for students, by School Secretary.</p>
+</footer>
 </body>
 </html>

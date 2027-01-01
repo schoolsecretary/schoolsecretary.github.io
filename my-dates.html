@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My due dates, every course | School Secretary</title>
+<meta name="description" content="Keep the due dates from every course in one list on your phone. Type them in, or keep a classmate&#x27;s link. Free, no sign-up, nothing to install.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="script-src 'sha256-bVjYR/R9MpfOwdRfm3MH7baJFrXs3mqiG1tagMiZPkY=' 'sha256-KUPxr7tathnVn1N2aPUJugWOZXt3CCHJG0/jDW8nSUw=' 'sha256-eljf+sbwUnam3KpBPtT2FeKR1HbVaI/lWhZy8to0osM=' 'sha256-mSyL6cDz45akg6ZnJAiT1MLmBw5wsen9yiZLbCenWY8='; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://schoolsecretary.github.io/my-dates.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="My due dates, every course">
+<meta property="og:description" content="One list on your phone. Free, no sign-up, nothing to install.">
+<meta property="og:site_name" content="School Secretary">
+<meta property="og:url" content="https://schoolsecretary.github.io/my-dates.html">
+<meta property="og:image" content="https://schoolsecretary.github.io/share-my-dates.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Every course. One list.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where is my list kept?", "acceptedAnswer": {"@type": "Answer", "text": "In this browser, on this phone or computer. We never get it, and there is no account. If you clear your browser's data, the list goes too. A private window forgets it when you close it. On an iPhone, Safari can also clear it after a week without a visit, so save it to your calendar or send yourself a copy."}}, {"@type": "Question", "name": "Can I use it on my laptop too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Press Use this list on another device and open the link there. Each device then has its own copy, so a change on one doesn't show on the other."}}, {"@type": "Question", "name": "What happens if a classmate sends a newer list?", "acceptedAnswer": {"@type": "Answer", "text": "Tap their link and press Keep. New dates go in, and a time is added where yours had none. If one of theirs differs from yours, yours stays until you pick."}}, {"@type": "Question", "name": "Will it tell me when my professor moves a date?", "acceptedAnswer": {"@type": "Answer", "text": "No, it only knows what you put in. Your course site and your instructor have the final word. The laptop app checks your course site for you."}}, {"@type": "Question", "name": "Does it cost anything?", "acceptedAnswer": {"@type": "Answer", "text": "No. This page is free, with no sign-up."}}]}</script>
+<link rel="icon" href="icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)">
+<style>
+:root { --bg:#FAF8F4; --card:#FFFFFF; --ink:#1C1F24; --ink-2:#3A3F47; --line:#E6E2DA; --accent:#2443B8; --accent-ink:#1B3594; --accent-soft:#E9EDFB; --on-accent:#FFFFFF; --yes:#1E7A46; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#121315; --card:#1A1B1E; --ink:#ECEAE6; --ink-2:#C9C7C2; --line:#2A2C31; --accent:#8FA6FF; --accent-ink:#A9BBFF; --accent-soft:#1C2340; --on-accent:#121315; --yes:#7FD3A2; }
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:1.0625rem/1.55 "Segoe UI Variable Text", "Segoe UI Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap:break-word; }
+main { max-width: 680px; margin: 0 auto; padding: 24px 16px 0; }
+main:focus { outline:none; }
+.skip { position:absolute; left:12px; top:-200px; z-index:10; padding:12px 16px; border-radius:12px; background:var(--card); color:var(--accent-ink); font-weight:650; box-shadow:0 0 0 2px var(--accent); }
+.skip:focus { top:12px; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+.top { width:min(648px, calc(100% - 32px)); margin:0 auto; padding-top:16px; }
+.top nav { display:flex; flex-wrap:wrap; align-items:center; gap:4px 18px; }
+.top a { color:var(--accent-ink); font-weight:600; text-decoration:none; }
+.top a:hover { text-decoration:underline; }
+.top .brand { color:var(--ink); margin-right:auto; }
+h1 { display:flex; align-items:center; gap:14px; font-size: 2rem; line-height:1.2; margin: 0 0 8px; font-weight:650; letter-spacing:-0.028em; overflow-wrap:anywhere; hyphens:auto; }
+.mark { border-radius:13px; flex:none; }
+@media (max-width:480px){ .mark { width:44px; height:44px; border-radius:10px; } h1 { font-size:1.75rem; } }
+h2 { font-size: 1.2rem; margin: 40px 0 10px; font-weight:600; letter-spacing:-0.01em; }
+h3 { font-size: 1.05rem; margin: 24px 0 8px; font-weight:600; }
+p { margin: 0 0 12px; color: var(--ink-2); }
+.lead { font-size: 1.1rem; }
+.above { margin:0 0 6px; font-size:.95rem; font-weight:650; color:var(--accent-ink); }
+.cta { display:block; width:100%; text-align:center; padding:18px 20px; margin: 24px 0 8px; border-radius:12px; background:var(--accent); color:var(--on-accent); font-size:1.2rem; font-weight:700; text-decoration:none; }
+button.cta { border:0; font:inherit; font-weight:700; font-size:1.2rem; cursor:pointer; }
+.cta:hover, .cta:focus-visible { filter: brightness(1.08); }
+a { color: var(--accent-ink); }
+a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.other { font-size: .95rem; }
+.worst { display:flex; align-items:center; gap:14px; margin:14px 0 0; padding:12px 16px; border-radius:16px; background:linear-gradient(#2443B8,#13266F); color:#FFFFFF; text-decoration:none; font-size:.95rem; line-height:1.35; }
+.worst svg { flex:none; } .worst b { display:block; font-size:1.05rem; }
+.small { font-size:.95rem; margin:10px 0 0; }
+.note { background:var(--accent-soft); border-radius:16px; padding:14px 16px; color:var(--ink); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin: 0 0 12px; }
+.card > strong { display:block; margin-bottom:6px; }
+ol, ul { margin: 0 0 12px; padding-left: 22px; color: var(--ink-2); }
+li { margin-bottom: 6px; }
+details { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:2px 16px; margin-bottom:8px; }
+summary { cursor:pointer; font-weight:600; min-height:44px; padding:10px 0; box-sizing:border-box; }
+details p { margin: 4px 0 12px; }
+table.plans { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; margin: 0 0 12px; font-size:.95rem; }
+table.plans th, table.plans td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; color:var(--ink-2); }
+table.plans thead th { color:var(--ink); font-weight:650; }
+table.plans tbody th { font-weight:400; }
+table.plans td { text-align:center; width:22%; }
+table.plans tr:last-child th, table.plans tr:last-child td { border-bottom:0; }
+.yes { color:var(--yes); font-weight:700; }
+footer { width:min(648px, calc(100% - 32px)); margin: 40px auto 0; padding:16px 0 56px; font-size:.95rem; color:var(--ink-2); border-top:1px solid var(--line); }
+footer p { margin:0 0 12px; }
+.linkbtn { background:none; border:0; padding:0; font:inherit; color:var(--accent-ink); text-decoration:underline; cursor:pointer; text-align:left; overflow-wrap:anywhere; }
+.qr { display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
+.qr svg { width:128px; height:128px; flex:none; border-radius:8px; }
+.qr p { margin:0; }
+.os-pick { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:0 0 8px; }
+.osbtn { display:flex; align-items:center; justify-content:center; min-height:48px; padding:8px 10px; border-radius:12px; text-align:center;
+  border:2px solid var(--accent); background:var(--card); color:var(--accent-ink); font-weight:650; text-decoration:none; line-height:1.25; }
+.osbtn:hover, .osbtn:focus-visible { background:var(--accent-soft); }
+.fold { margin:8px 0 12px; }
+.fold .card { margin-top:10px; }
+.winbox { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0 6px; }
+.winbox + .small { display:block; margin:0; }
+.winbox .w1 { display:flex; flex-direction:column; align-items:flex-start; background:#0B559C; color:#FFFFFF; border-radius:4px; padding:12px 14px; font-size:.85rem; line-height:1.4; }
+.winbox b { font-size:1rem; font-weight:600; margin-bottom:6px; }
+.winbox i { font-style:normal; text-decoration:underline; margin:10px 0; padding:1px 5px; }
+.winbox .wb { display:flex; gap:8px; margin:auto 0 0 auto; padding-top:12px; }
+.winbox u { text-decoration:none; border:1px solid #FFFFFF; padding:3px 10px; }
+.winbox .here { outline:3px solid #FFD257; outline-offset:2px; border-radius:2px; }
+@media (max-width:560px) { .winbox { grid-template-columns:1fr; } }
+.more { margin-top:40px; font-size:.95rem; }
+.more p { margin:0 0 8px; }
+#plans-table { overflow-x:auto; }
+@media (max-width:420px) {
+  table.plans th, table.plans td { padding:8px 6px; overflow-wrap:anywhere; hyphens:auto; }
+  .os-pick { grid-template-columns:1fr; }
+}
+/* Touch screens: every link or button that is not inside a sentence gets a 44px target. */
+@media (pointer: coarse) {
+  .top a, footer a, .more a, .other a, .small a, .linkbtn { display:inline-flex; align-items:center; min-height:44px; }
+}
+[hidden] { display:none !important; }
+.newbox { scroll-margin-top:12px; }
+.newbox h2 { margin:18px 0 6px; font-size:1.15rem; }
+.newbox p { margin:0; }
+.newterm { list-style:none; margin:4px 0 0; padding:0; }
+.newterm li { display:flex; gap:10px; align-items:baseline; margin:0 0 6px; font-size:1.05rem; color:var(--ink); }
+.newterm li::before { content:""; flex:none; width:8px; height:8px; border-radius:50%; background:var(--accent); transform:translateY(-2px); }
+.pro { flex:none; font-size:.95rem; font-weight:700; line-height:1.4; padding:0 8px; border-radius:999px; background:var(--accent-soft); color:var(--accent-ink); }
+.friend { background:var(--accent-soft); border-radius:16px; padding:12px 16px; margin:0 0 16px; animation:friend-in .32s var(--ease) both; }
+.friend p { margin:0; }
+.friend .small { margin-top:4px; color:var(--ink-2); }
+.friend-top { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; }
+.friend-top strong { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; letter-spacing:.04em; }
+.friend-copy { font:inherit; font-size:.95rem; min-height:44px; padding:0 14px; border-radius:999px; border:1px solid var(--accent); background:var(--card); color:var(--accent-ink); cursor:pointer; }
+.friend-copy:active { transform:scale(.97); }
+.friend-said { font-size:.95rem; color:var(--ink-2); }
+.friend-said:empty { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); } /* stays a live region while empty */
+@keyframes friend-in { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce) { .friend { animation:none; } }
+:root { color-scheme:light dark; --muted:#5F6670; --line-strong:#8C867A; --due:#C2410C; --exam:#7C4DDB; --ease:cubic-bezier(.2,0,0,1); }
+@media (prefers-color-scheme: dark) { :root { --muted:#9EA3AB; --line-strong:#6B7078; --due:#F29B6B; --exam:#B79CFF; } }
+.cta { transition: background-color 180ms var(--ease), color 180ms var(--ease), box-shadow 180ms var(--ease); }
+.cta:active { transform: scale(.985); }
+.ghost { font:inherit; font-weight:650; min-height:48px; padding:10px 16px; border-radius:12px; border:2px solid var(--accent); background:var(--card); color:var(--accent-ink); cursor:pointer; }
+.ghost.wide { display:block; width:100%; margin:12px 0 8px; }
+.cta.cta-done { background:transparent; color:var(--accent-ink); box-shadow: inset 0 0 0 2px var(--line-strong); font-size:1rem; padding:12px 16px; }
+.next { margin: 8px 0 12px; }
+.next.in { animation: ss-open 320ms var(--ease) both; }
+.next-k { font-size:1.05rem; font-weight:650; color:var(--ink); margin:4px 0 8px; outline:none; }
+.next .card { margin-bottom:8px; }
+.shot { margin: 28px 0 8px; background:var(--card); border:1px solid var(--line); border-radius:18px; overflow:hidden;
+  box-shadow: 0 2px 4px rgba(28,31,36,.04), 0 18px 40px rgba(28,31,36,.08); }
+.shot-bar { display:flex; align-items:center; gap:6px; padding:11px 14px; border-bottom:1px solid var(--line); }
+.shot-bar span { width:10px; height:10px; border-radius:50%; background:var(--line); }
+.shot-bar small { margin-left:auto; font-size:.8rem; color:var(--muted); }
+.shot-body { padding:12px 18px 10px; }
+.shot-k { display:flex; justify-content:space-between; margin:8px 0 2px; font-size:.78rem; font-weight:650; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.shot ul { list-style:none; margin:0 0 6px; padding:0; }
+.shot li { margin:0; animation: ss-rise 360ms var(--ease) both; animation-delay: calc(var(--i) * 70ms + 120ms); }
+.shot li + li .row { border-top:1px solid var(--line); }
+.row { display:grid; grid-template-columns:22px 1fr auto; gap:12px; align-items:center; width:100%; min-height:48px; padding:10px 0;
+  border:0; background:none; font:inherit; color:var(--ink); text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.row b { display:block; font-weight:600; transition: color 180ms var(--ease); }
+.row em { font-style:normal; font-size:.85rem; color:var(--muted); }
+.row time { font-size:.9rem; color:var(--due); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.exam .row time { color:var(--exam); }
+.tick { width:20px; height:20px; border-radius:50%; box-shadow: inset 0 0 0 2px var(--line-strong); display:grid; place-items:center; color:var(--on-accent);
+  transition: background-color 160ms var(--ease), box-shadow 160ms var(--ease); }
+.tick svg { width:12px; height:12px; opacity:0; transform:scale(.5); transition: opacity 120ms var(--ease), transform 200ms var(--ease); }
+.row[aria-pressed="true"] .tick { background:var(--yes); box-shadow:none; }
+.row[aria-pressed="true"] .tick svg { opacity:1; transform:none; }
+.row[aria-pressed="true"] b { color:var(--muted); text-decoration:line-through; }
+.row[aria-pressed="true"] time { color:var(--muted); }
+.row:hover .tick { box-shadow: inset 0 0 0 2px var(--accent); }
+.row[aria-pressed="true"]:hover .tick { box-shadow:none; }
+.tick.pulse { animation: ss-pulse 440ms var(--ease); }
+.steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin:0 0 12px; padding:0; list-style:none; counter-reset:step; }
+.steps li { margin:0; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px; counter-increment:step; }
+.steps li::before { content:counter(step); display:grid; place-items:center; width:26px; height:26px; margin-bottom:8px; border-radius:50%;
+  background:var(--accent-soft); color:var(--accent-ink); font-weight:700; font-size:.85rem; }
+.steps b { display:block; color:var(--ink); margin-bottom:2px; }
+.steps span { font-size:.95rem; }
+@media (max-width:560px) { .steps { grid-template-columns:1fr; } }
+@keyframes ss-rise { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+@keyframes ss-open { from { opacity:0; clip-path:inset(0 0 100% 0); } to { opacity:1; clip-path:inset(0); } }
+@keyframes ss-pulse { 0% { transform:scale(1); box-shadow:0 0 0 0 color-mix(in srgb, var(--yes) 50%, transparent); } 40% { transform:scale(1.12); }
+  100% { transform:scale(1); box-shadow:0 0 0 10px color-mix(in srgb, var(--yes) 0%, transparent); } }
+@media (prefers-reduced-motion: reduce) {
+  .shot li, .next.in, .tick.pulse { animation:none !important; }
+  .cta, .tick, .tick svg, .row b { transition:none !important; }
+  .cta:active, .friend-copy:active { transform:none; }
+  *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}
+.calc label { display:block; font-weight:600; margin:10px 0 4px; }
+.calc input, .calc select { font:inherit; padding:10px 12px; border:1px solid var(--line-strong); border-radius:10px; background:var(--card); color:var(--ink); width:100%; max-width:220px; }
+.calc .rows { display:grid; gap:8px; }
+.calc .r { display:grid; grid-template-columns: 1fr 110px 110px 44px; gap:8px; align-items:center; }
+.calc .r input, .calc .r select { max-width:none; }
+.calc .add { margin-top:10px; font:inherit; background:none; border:1px dashed var(--line-strong); border-radius:10px; padding:8px 12px; color:var(--accent-ink); cursor:pointer; }
+.calc .x { min-width:44px; min-height:44px; font:inherit; background:none; border:0; color:var(--muted); cursor:pointer; font-size:1.2rem; }
+.calc output { display:block; margin-top:14px; font-size:1.25rem; font-weight:650; color:var(--ink); }
+.calc .why { font-size:.9rem; color:var(--muted); margin-top:4px; }
+@media (max-width: 520px) { .calc .r { grid-template-columns: 1fr 76px 76px 44px; } }
+
+.calc textarea { font:inherit; display:block; width:100%; min-height:170px; padding:10px 12px; border:1px solid var(--line-strong); border-radius:10px; background:var(--card); color:var(--ink); resize:vertical; }
+.calc input:focus-visible, .calc select:focus-visible, .calc textarea:focus-visible, .scroll:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.calc .go { font:inherit; font-weight:700; min-height:48px; margin:14px 8px 0 0; padding:10px 18px; border:0; border-radius:12px; background:var(--accent); color:var(--on-accent); cursor:pointer; }
+.calc .add { min-height:44px; }
+.calc .x { min-height:44px; min-width:36px; }
+.calc .exam { display:grid; grid-template-columns:minmax(0,1fr) 160px 110px 36px; gap:8px; align-items:center; margin-top:8px; }
+.calc .exam input { max-width:none; min-width:0; }
+.pair { display:flex; flex-wrap:wrap; gap:0 16px; }
+.plan { list-style:none; margin:14px 0 0; padding:0; }
+.plan li { display:grid; grid-template-columns:120px 1fr; gap:12px; margin:0; padding:9px 0; border-top:1px solid var(--line); }
+.plan b { color:var(--ink); }
+.plan .is-exam b, .plan .is-exam span { color:var(--exam); font-weight:650; }
+.scroll { overflow-x:auto; margin:0 0 12px; }
+table.dates { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); font-size:.95rem; }
+table.dates th, table.dates td { padding:9px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; color:var(--ink-2); }
+table.dates thead th { color:var(--ink); font-weight:650; }
+table.dates tbody th { font-weight:600; }
+.keydates { list-style:none; margin:0 0 12px; padding:0; }
+.keydates li { display:grid; grid-template-columns:150px 1fr; gap:12px; margin:0; padding:9px 0; border-top:1px solid var(--line); }
+.keydates b { color:var(--ink); }
+@media (max-width:620px) {
+  .calc .exam { grid-template-columns:1fr 1fr 36px; }
+  .calc .exam input[type=text] { grid-column:1 / -1; }
+  .keydates li, .plan li { grid-template-columns:104px 1fr; }
+}
+@media (max-width:420px) {
+  .calc .exam { grid-template-columns:minmax(0,1fr) 36px; }
+  .calc .exam input[type=date] { grid-column:1 / -1; }
+}
+
+.first { display:flex; flex-wrap:wrap; align-items:center; gap:0 12px; }
+.first .ghost { margin:4px 0 8px; }
+.pick { margin:4px 0 8px; cursor:pointer; }
+.calc label.pick { font-weight:700; margin:4px 0 8px; }
+#file:focus-visible + .pick { outline:3px solid var(--accent); outline-offset:2px; }
+.calc .linkbtn { min-height:44px; margin-right:12px; }
+#file { width:1px; height:1px; padding:0; border:0; }
+.paste { margin:8px 0 0; padding:4px 14px; }
+.paste summary, #rest-wrap summary, #one summary { min-height:44px; line-height:44px; padding:0; }
+.paste textarea { min-height:130px; }
+.calc output { scroll-margin-top:12px; }
+.ask { margin:12px 0 0; }
+.ask p { margin:0 0 8px; color:var(--ink); font-weight:600; }
+.ask .ghost { min-width:44%; margin:0 6px 6px 0; }
+.found { list-style:none; margin:10px 0 0; padding:0; }
+.found li { display:grid; grid-template-columns:28px minmax(0,1fr) auto; gap:0 10px; align-items:center; margin:0; padding:4px 0; border-top:1px solid var(--line); }
+.found li:first-child { border-top:0; }
+.found li > label { margin:0; padding:7px 0; font-weight:400; cursor:pointer; min-height:44px; }
+.found li b, .one li b { display:block; color:var(--ink); font-weight:600; line-height:1.3; }
+.found li label span, .one li span span { display:block; font-size:.95rem; color:var(--ink-2); }
+.found li .flag { color:var(--due); font-weight:600; }
+.found input[type=checkbox] { width:24px; height:24px; margin:0; padding:0; accent-color:var(--accent); }
+.fix { font:inherit; font-size:.95rem; font-weight:600; min-width:52px; min-height:44px; padding:0 8px; border:0; background:none; color:var(--accent-ink); cursor:pointer; }
+.edit { grid-column:1 / -1; padding:2px 0 12px; }
+.edit input { max-width:none; min-width:0; min-height:48px; -webkit-appearance:none; appearance:none; }
+.edit .two { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:0 10px; }
+#rest-wrap { margin:10px 0 0; padding:2px 14px; }
+html { scroll-padding-bottom:140px; } 
+@media (max-height:480px) { .savebar { position:static !important; } } #savebar:has(#share-text) { position:static; }
+ /* the bar never covers what the keyboard is on */
+.savebar { position:sticky; bottom:0; margin:12px -18px 0; padding:10px 18px 10px; background:var(--card); border-top:1px solid var(--line); }
+.calc .go.wide { width:100%; min-height:54px; margin:12px 0 8px; }
+.calc .savebar .go { width:100%; margin:0; min-height:54px; font-size:1.1rem; }
+.calc .go:disabled { background:var(--line); color:var(--ink-2); cursor:default; }
+#after { margin:28px 0 0; padding:16px 0 0; border-top:1px solid var(--line); scroll-margin-top:8px; }
+#after h2 { margin:0 0 8px; outline:none; }
+.one { list-style:none; margin:8px 0 0; padding:0; }
+.one li { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:center; margin:0; padding:6px 0; border-top:1px solid var(--line); }
+.one li a { display:inline-flex; align-items:center; justify-content:center; min-width:72px; min-height:44px; border-radius:12px; background:var(--accent-soft); font-weight:650; text-decoration:none; }
+.attop { margin:0 0 4px; }
+@media (pointer:coarse) { .attop { display:none; } }
+.attop a { display:inline-flex; align-items:center; min-height:44px; font-weight:650; }
+.toclass { font:inherit; font-weight:650; display:block; width:100%; min-height:48px; margin:4px 0 0; border:0; background:none; color:var(--accent-ink); cursor:pointer; }
+#share-slot .toclass { min-height:54px; margin:16px 0 0; border-radius:12px; border:2px solid var(--accent); background:var(--card); }
+#share-said { margin:0; color:var(--ink); }
+#share-text { min-height:110px; margin:6px 0 0; }
+#savebar { display:flex; flex-direction:column; }
+#savebar > .toclass { display:flex; align-items:center; justify-content:center; text-decoration:none; }
+#share-slot > .toclass, #share-slot > .cta { display:flex; align-items:center; justify-content:center; width:100%; text-decoration:none; }
+#share-slot > [hidden], #savebar > [hidden] { display:none; }
+#share-ask { margin:18px 0 0; color:var(--ink); } #share-ask b { display:block; font-size:1.1rem; } #share-ask:not([hidden]) + .toclass { margin-top:10px; background:var(--accent); color:var(--on-accent); }
+#done.eg .add, #done.eg .pair, #done.eg > .why, #done.eg .codes, #done.eg #pic-send, #done.eg #pic-hold { display:none; } #done.eg .pic { border-top:0; }
+.pic { margin:16px 0 0; padding:14px 0 0; border-top:1px solid var(--line); }
+.pic p { color:var(--ink); }
+.pic img { display:block; width:100%; max-width:380px; height:auto; margin:10px 0 0; border-radius:16px; }
+.codes { display:flex; align-items:center; gap:10px; min-height:44px; margin:0; }
+.calc .codes label { margin:0; font-weight:400; }
+.codes input { width:24px; height:24px; padding:0; accent-color:var(--accent); }
+.more { display:inline-block; line-height:24px; text-decoration:none; }
+.laptop { margin:16px 0 0; }
+.laptop p { color:var(--ink); }
+.laptop .cta { margin:4px 0 0; }
+.inapp p { margin:0 0 4px; color:var(--ink); }
+.inapp .more { margin:4px 12px 0 0; }
+
+@media (max-width:480px) { .top nav a:not(.brand), h1 .mark { display:none; } .top { padding-top:4px; } main { padding-top:0; } }
+
+.mylist h2 { margin:20px 0 2px; font-size:1.05rem; }
+.mylist #out { margin:0; font-size:1.5rem; line-height:1.25; outline:none; }
+.mylist #out:empty, #next-up:empty, .mylist .why:empty { display:none; }
+#next-up { margin:4px 0 0; color:var(--ink); }
+.found li.is-done b { text-decoration:line-through; font-weight:400; color:var(--ink-2); }
+.dot { display:inline-block; width:10px; height:10px; margin:0 6px 0 0; border-radius:50%; }
+.dot0 { background:#2F6FDE; } .dot1 { background:#D9640A; } .dot2 { background:#1B8A5A; } .dot3 { background:#A146C9; } .dot4 { background:#C8324F; } .dot5 { background:#7A6A00; }
+.fold { margin:10px 0 0; padding:6px 14px; }
+.fold summary { min-height:44px; line-height:44px; }
+.fold .ghost, .wide { width:100%; }
+.wide { margin:14px 0 0; }
+.adders { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:16px 0 0; }
+.adders .add { display:flex; align-items:center; justify-content:center; margin:0; min-height:48px; text-decoration:none; font-weight:600; }
+.adders .add[hidden] { display:none; }
+.adders .add[hidden] + .add, .adders .add:only-child { grid-column:1 / -1; }
+#new { margin:12px 0 0; }
+#new .go { width:100%; }
+.come { margin:0 0 18px; }
+.come h2 { margin:0; font-size:1.4rem; }
+.come-list, .asks { list-style:none; margin:8px 0 0; padding:0; }
+.come-list li, .asks li { margin:0; padding:8px 0; border-top:1px solid var(--line); }
+.come-list b, .asks b, .come-list span, .asks span { display:block; }
+.come-list b, .asks b { color:var(--ink); font-weight:600; }
+.asks .ghost { margin:8px 8px 0 0; }
+.come-list .flag, .asks .flag { color:var(--due); font-weight:600; }
+.send .go { width:100%; }
+.come .go { width:100%; min-height:54px; font-size:1.1rem; }
+#empty .cta { margin:6px 0 0; }
+#paste-in, #by-hand { min-height:90px; }
+.saidbar { position:sticky; bottom:10px; display:flex; align-items:center; justify-content:space-between; gap:12px; margin:14px 0 0; padding:8px 14px; min-height:48px; border-radius:12px; background:var(--ink); color:var(--bg); }
+.saidbar.off { position:absolute; width:1px; height:1px; min-height:0; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); }
+.saidbar .linkbtn { color:var(--bg); min-width:56px; margin:0; font-weight:700; }
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top">
+  <nav aria-label="Site"><a class="brand" href="./">School Secretary</a><a href="#download">Download</a><a href="./#plans">Free and Pro</a><a href="./help.html">Help</a></nav>
+</header>
+<main id="main" tabindex="-1">
+  <h1><img src="icon-180.png" alt="" width="56" height="56" class="mark"> My due dates</h1>
+  <p class="lead">Every course's due dates in one list, on your phone or laptop. Free, with nothing to install and no sign-up.</p>
+  <div class="card calc mylist">
+    <div class="note inapp" id="inapp" hidden><p id="inapp-t"></p><a class="ghost more" id="inapp-go" href="#" hidden>Open in Safari</a> <button class="linkbtn" type="button" id="inapp-copy">Copy the link</button></div>
+    <p class="why" id="inapp-said" role="status"></p>
+    <div id="come" class="come" hidden><h2 id="come-t" tabindex="-1"></h2><p class="why" id="come-why"></p><ul class="come-list" id="come-list"></ul>
+    <button class="go" type="button" id="come-keep">Keep these in my list</button> <button class="linkbtn" type="button" id="come-no">Not now</button></div>
+    <div id="top"><output id="out" tabindex="-1" aria-live="polite"></output><p id="next-up"></p><p class="why" id="busy" hidden></p></div>
+    <p class="note" id="notkept" hidden>This browser isn't keeping your list, so it will be gone when you leave the page, even to add another course. Save it to your calendar below, or open this page in a normal window.</p>
+    <div id="ask" class="note" hidden><p><strong>Two lists don't quite match</strong></p><p class="why">Check your course site or ask your instructor, then pick one.</p><ul class="asks" id="asks"></ul></div>
+    <div class="note" id="tocal" hidden><p>This list stays in this browser. Want reminders? Save it to your calendar too.</p><button class="go wide" type="button" id="tocal-go">Save to my calendar</button></div>
+    <div id="list"></div>
+    <div id="empty">
+    <p class="why">Got a link from a classmate? Tap it, then press Keep.</p>
+    <p class="why">No dates yet? <a href="winter-2027-dates.html">Start with your school's dates</a>, like reading week and exams.</p>
+    <p class="why" id="was-here" hidden>Was your list here before? If you made it inside an app, like Discord, it's still there. Safari can also clear one after a week without a visit. Open your class link again, or the copy you sent yourself.</p></div>
+    <div id="new" class="edit" hidden></div>
+    <span id="full" hidden></span><p class="adders"><button class="add" type="button" id="one" aria-expanded="false" aria-controls="new">Add one date</button></p>
+    <details class="fold" id="paste"><summary>Paste a class link</summary><label for="paste-in">The link, or the whole message</label><textarea id="paste-in" spellcheck="false"></textarea>
+    <button class="go" type="button" id="paste-go">Open it</button><p class="why" id="paste-said" role="status"></p></details>
+    <div id="after-list">
+    <div class="note" id="clears" hidden><p>Safari can clear a list you haven't opened for a week. Save it to your calendar below, or <button class="linkbtn" type="button" id="copy-me">send yourself a copy</button>.</p><p class="why" id="copy-me-said" role="status"></p></div>
+    <h2 class="when">My courses</h2><div id="mine"></div><datalist id="courses"></datalist>
+    <button class="go wide" type="button" id="cal">Save to my calendar</button>
+    <p class="why">This page needs a connection to open. Your calendar doesn't.</p>
+    <div id="steps-box" hidden><h2 id="steps-h" tabindex="-1">Now open the file</h2><ol id="steps"></ol><p class="why" id="how">Google Calendar: on a computer, open Settings, then Import &amp; export, choose the file and press Import. Apple Calendar: open the file. Outlook on the web: Add calendar, then Upload from file.</p><p class="why" id="no-file" hidden></p>
+    <p class="why" id="copy-note">It's a copy from today. After you change a date here, save it again.</p></div>
+    <div class="pic" id="pic" hidden><button class="ghost wide" type="button" id="pic-make">Make a picture of my heaviest week</button>
+    <div id="pic-out" hidden><img id="pic-img" alt="" width="1080" height="1350"><p class="why" id="pic-hold" hidden>Press and hold the picture to save it.</p>
+    <p class="codes"><input type="checkbox" id="pic-codes" checked><label for="pic-codes">Show my course codes</label></p><button class="go" type="button" id="pic-send">Save the picture</button></div></div>
+    <button class="ghost wide" type="button" id="move">Use this list on another device</button><p class="why" id="move-said" role="status"></p>
+    <div class="note laptop"><p><strong>Want it to fill itself in?</strong> School Secretary is a free app for your laptop. It gets the dates from your course site and checks for new ones. Your deadlines are free, all term.</p>
+    <a class="ghost wide" id="laptop" href="#download">Send it to my laptop</a><p class="why" id="laptop-dates" data-along hidden>Your dates go along in the same message.</p></div>
+    <p class="why"><button class="linkbtn" type="button" id="clear">Empty my list</button></p></div>
+    <div class="saidbar off" id="saidbar"><span id="said" role="status"></span><button class="linkbtn" type="button" id="undo" hidden>Undo</button></div>
+  </div>
+  <h2 id="all-h">Let the app do it</h2>
+  <div id="all"></div>
+  <p>School Secretary gets your due dates from your course site and fills in the list, on your laptop. Pro adds a plan for each exam.</p>
+  <p>With Pro, set a goal for each course and School Secretary shows what each test needs, all term.</p>
+  <div id="download">
+  <a class="cta" id="cta" href="#os-pick">Download School Secretary</a>
+  <div class="os-pick" id="os-pick" role="group" aria-label="Pick your computer"><a class="osbtn" data-os="windows" data-zip="SchoolSecretary-windows.zip" href="https://github.com/schoolsecretary/school-secretary/releases/latest/download/SchoolSecretary-windows.zip">Windows</a><a class="osbtn" data-os="mac" data-zip="SchoolSecretary-mac.zip" href="https://github.com/schoolsecretary/school-secretary/releases/latest/download/SchoolSecretary-mac.zip">Mac (M1, macOS 13 or newer)</a><a class="osbtn" data-os="linux" data-zip="SchoolSecretary-linux.zip" href="https://github.com/schoolsecretary/school-secretary/releases/latest/download/SchoolSecretary-linux.zip">Linux</a></div>
+  <p class="other" id="other">About 290 MB, 1 to 10 minutes on most Wi-Fi.</p>
+  <p class="note" id="phone" hidden>School Secretary runs on a computer, not a phone or tablet. Send this page to your laptop and download it there.</p>
+  <p class="note" id="cros" hidden>Chromebooks are not supported yet. Send this page to a Windows, Mac or Linux computer.</p>
+  <button class="cta" id="send" type="button" hidden>Send to my laptop</button>
+  <p class="other" data-along hidden>Your dates go along in the same message.</p>
+  <p class="other" id="phone-more" hidden><a id="mail" href="mailto:?subject=School%20Secretary%20download&amp;body=Download%20School%20Secretary%20on%20my%20laptop%3A%20https%3A%2F%2Fschoolsecretary.github.io%2Fget%3Ffrom%3Dlaptop">Email the link to myself</a> · <button class="linkbtn" id="copy" type="button">Copy link</button> <span class="sr-only" id="copy-said" role="status" aria-live="polite"></span></p>
+  <p class="note" id="intel" hidden>This Mac has an Intel chip. School Secretary needs an Apple M1 or newer for now.</p>
+  </div>
+
+  <div class="next" id="next" hidden>
+    <h2 class="next-k" id="next-h" tabindex="-1">Next: open it</h2>
+    <p class="small" id="next-keep">Keep this page open while it downloads. Your steps are right here.</p>
+    <p class="small" id="next-why" hidden>Your computer will show a warning the first time, because Microsoft and Apple haven't verified us. <a href="is-school-secretary-safe.html">Is it safe?</a> Don't want to run an app? <a href="my-dates.html">Keep your due dates on this website</a> instead, with nothing to install.</p>
+    <div id="next-steps"></div>
+    <p class="small">Didn't start? <a href="#os-pick" id="retry">Pick your computer</a>.</p>
+  </div>
+  <details class="fold" id="first-open-wrap"><summary>Opening it the first time</summary>
+  <div class="card" id="windows-steps">
+    <strong>Windows</strong>
+    <ol>
+      <li>In Downloads, right-click <strong>SchoolSecretary-windows</strong>, choose <strong>Extract All</strong>, then <strong>Extract</strong>. It can take a few minutes, and it won't run from inside the zip.</li>
+      <li>A new window opens. Open the <strong>SchoolSecretary</strong> folder, then double-click <strong>SchoolSecretary</strong> in it.</li>
+      <li>If a blue box says "Windows protected your PC", click the small words <strong>More info</strong>, then <strong>Run anyway</strong>. Not sure? Press <strong>Don't run</strong>. <span class="small">A picture of what Windows shows:</span><span class="winbox" role="img" aria-label="What Windows shows. First, a blue box with the words More info under the message and one button, Don't run. After you click More info, it names the app, SchoolSecretary.exe, and a second button shows: Run anyway."><span class="w1"><b>Windows protected your PC</b>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.<i class="here">More info</i><span class="wb"><u>Don't run</u></span></span><span class="w1"><b>Windows protected your PC</b>App: SchoolSecretary.exe<br>Publisher: Unknown publisher<span class="wb"><u class="here">Run anyway</u><u>Don't run</u></span></span></span><span class="small">If it names any other app, press Don't run.</span></li>
+    </ol>
+    <p class="small">The first start can take a minute or two. Next time, open it from the Start menu.</p>
+    <p class="small">Browser won't save the file? Choose <strong>Keep</strong> (in Edge: <strong>…</strong> → <strong>Keep</strong> → <strong>Show more</strong> → <strong>Keep anyway</strong>).</p>
+    <p class="small">No <strong>Run anyway</strong>, or it says "Smart App Control blocked an app that may be unsafe"? Your laptop only opens verified apps. Leave that on, and <a href="my-dates.html">keep your dates on this website</a> for now.</p>
+  </div>
+  <div class="card" id="mac-steps">
+    <strong>Mac</strong>
+    <p class="small"><strong>Apple menu → About This Mac</strong> should say Chip: Apple M1 or newer, and macOS 13 or newer. Intel Macs are not supported yet.</p>
+    <ol>
+      <li><span id="mac-unzip">In Downloads, open the <strong>SchoolSecretary</strong> folder. Only a zip? Double-click it first.</span><span id="mac-safari" hidden>Safari unzips it for you. In Downloads, open the <strong>SchoolSecretary</strong> folder.</span></li>
+      <li>Drag <strong>School Secretary</strong> into <strong>Applications</strong>, then double-click it there. Your Mac will say it was not opened. Click <strong>Done</strong>, not Move to Trash.</li>
+      <li>Open <strong>Apple menu → System Settings → Privacy &amp; Security</strong>, scroll down and click <strong>Open Anyway</strong>. Click <strong>Open Anyway</strong> again and enter your Mac password.</li>
+    </ol>
+    <p class="small">To close it, go to Settings and press <strong>Quit School Secretary</strong>. Open it again from Applications.</p>
+  </div>
+  <div class="card" id="linux-steps">
+    <strong>Linux</strong>
+    <ol>
+      <li>Unzip <strong>SchoolSecretary-linux.zip</strong> (in most file managers: right-click it, then <strong>Extract Here</strong>) and open the <strong>SchoolSecretary</strong> folder.</li>
+      <li>Double-click <strong>SchoolSecretary</strong>. If nothing opens, open a terminal in that folder and run <code>./SchoolSecretary</code>.</li>
+    </ol>
+    <p class="small">A terminal window stays open beside it. Keep it open while you use School Secretary: closing it closes the app. To open it again, double-click SchoolSecretary in that folder.</p>
+  </div>
+  </details>
+  <p class="small">Free plan for good · 14-day Pro trial, no card · Windows, Mac (M1, macOS 13 or newer) or Linux · No account with us · Ages 16 and up.</p>
+  <p class="other">More free tools: <a href="final-grade-calculator.html">Final exam grade calculator</a> · <a href="gpa-calculator.html">GPA calculator with Canadian university scales</a> · <a href="grade-calculator.html">Course grade calculator with weights</a> · <a href="final-exam-study-plan.html">Exam study schedule maker</a> · <a href="winter-2027-dates.html">Winter 2027 dates</a></p>
+  <h2>Questions</h2>
+  <details><summary>Where is my list kept?</summary><p>In this browser, on this phone or computer. We never get it, and there is no account. If you clear your browser&#x27;s data, the list goes too. A private window forgets it when you close it. On an iPhone, Safari can also clear it after a week without a visit, so save it to your calendar or send yourself a copy.</p></details><details><summary>Can I use it on my laptop too?</summary><p>Yes. Press Use this list on another device and open the link there. Each device then has its own copy, so a change on one doesn&#x27;t show on the other.</p></details><details><summary>What happens if a classmate sends a newer list?</summary><p>Tap their link and press Keep. New dates go in, and a time is added where yours had none. If one of theirs differs from yours, yours stays until you pick.</p></details><details><summary>Will it tell me when my professor moves a date?</summary><p>No, it only knows what you put in. Your course site and your instructor have the final word. The laptop app checks your course site for you.</p></details><details><summary>Does it cost anything?</summary><p>No. This page is free, with no sign-up.</p></details>
+
+</main>
+<footer>
+  <p>Contact: <a href="mailto:schoolsecretary.official@gmail.com">schoolsecretary.official@gmail.com</a> · Instagram <a href="https://www.instagram.com/schoolsecretary.platform/" rel="noopener">@schoolsecretary.platform</a></p>
+  <nav aria-label="Footer"><p><a href="./">Home</a> · <a href="./#plans">Free and Pro</a> · <a href="./#guides">Guides</a> · <a href="help.html">Help</a> · <a href="for-schools.html">For schools</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p></nav>
+  <p>Made for students, by School Secretary.</p>
+</footer>
+<script>
+
+function icsEsc(s){ return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\s*[\r\n]+\s*/g,' '); }
+function icsFold(line){ var out='', n=0;
+Array.from(line).forEach(function(c){ var w=unescape(encodeURIComponent(c)).length; if(n+w>73){ out+='\r\n '; n=1; } out+=c; n+=w; });
+return out; }
+function addDays(iso,n){ var d=new Date(iso+'T12:00:00Z'); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); }
+function icsFile(entries){
+var now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z', c=function(d){ return d.replace(/-/g,''); };
+var out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//School Secretary//Website//EN','CALSCALE:GREGORIAN'];
+var used={}, at=function(d,t){ return c(d)+'T'+t.replace(':','')+'00'; };
+entries.forEach(function(x){
+var h=0, k=x.k||x.t+x.d; for(var j=0;j<k.length;j++) h=(h*31+k.charCodeAt(j))>>>0; k=h.toString(16); while(used[k]) k+='x'; used[k]=1;
+out.push('BEGIN:VEVENT','UID:'+k+'@schoolsecretary.github.io','DTSTAMP:'+now);
+if(x.at){ out.push('DTSTART:'+at(x.d,x.at)); if(x.to>x.at) out.push('DTEND:'+at(x.d,x.to)); }
+else out.push('DTSTART;VALUE=DATE:'+c(x.d),'DTEND;VALUE=DATE:'+c(addDays(x.e||x.d,1)));
+out.push('SUMMARY:'+icsEsc(x.t)); if(x.n) out.push('DESCRIPTION:'+icsEsc(x.n)); out.push('TRANSP:'+(x.busy?'OPAQUE':'TRANSPARENT'),'END:VEVENT'); });
+out.push('END:VCALENDAR');
+return out.map(icsFold).join('\r\n')+'\r\n'; }
+function icsSave(name, entries){
+var a=document.createElement('a'), u=URL.createObjectURL(new Blob([icsFile(entries)],{type:'text/calendar;charset=utf-8'}));
+a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 3e5); } // a phone asks first, and the file has to still be there
+var DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MONS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function nice(iso){ var d=new Date(iso+'T12:00:00Z'); return DAYS[d.getUTCDay()]+', '+MONS[d.getUTCMonth()]+' '+d.getUTCDate(); }
+function localToday(){ var d=new Date(); return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10); }
+var CLASS_PAGE="https://schoolsecretary.github.io/class.html", CLASS_NAMED=["apsc103","apsc112","apsc132","apsc142","apsc172","apsc174","apsc182","biol102","biol103","chem112","comm112","comm162","comm172","psyc100"], LIST_IN=true, CL={"a": "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_", "c": "abcdefghijklmnopqrstuvwxyz0123456789 ()-,.:&#'/%+!?", "w": ["assignment ", "quiz ", "midterm", "lab ", "exam", "final ", "project", "report"], "m": ["problem set ", "homework ", "test ", "essay", "presentation", "proposal", "draft", "tutorial ", "reflection", "discussion ", "participation", "case study", "group ", "paper", "outline", "peer review", "journal ", "worksheet ", "reading ", "response", "chapter ", "part ", "term ", "online ", "in class", "take home", "written ", "literature review", "annotated bibliography", "research ", "portfolio", "practical", "exercise ", "review", "analysis", "module ", "unit ", "week ", "submission", "deadline", "due", "and ", "of ", "the ", "for ", "lecture ", "seminar ", "workshop ", "design ", "programming ", "data ", "team ", "individual ", "check in", "evaluation", "activity ", "video ", "post", "critique", "memo", "poster ", "summary", "plan", "period"]};
+var CL_WORDS=CL.w.map(function(w,i){ return [w,[5+CL.c.length+i]]; }).concat(CL.m.map(function(w,i){ return [w,[4,i]]; })).sort(function(a,b){ return b[0].length-a[0].length||(a[0]<b[0]?-1:1); });
+var CL_NUMBERS=/\+[0-9][0-9 ()./-]{6,}|[0-9]{7,}|\(?[0-9]{3}\)?[ ./x-]*[0-9]{3}[ ./x-]*[0-9]{4}(?![0-9])|[0-9]{3}[.-][0-9]{4}(?![0-9])|[0-9]+(?:\.[0-9]+){3,}/g;
+function clClean(text, size){
+size=size||60; var s=String(text==null?'':text); try { s=s.normalize('NFC'); } catch(e){}
+s=s.slice(0,400).replace(/[\u2018\u2019]/g,"'").replace(/[\u2010-\u2015]/g,'-').replace(/[\x00-\x20\x7f-\xa0\u1680\u2000-\u200f\u2028-\u202f\u205f-\u2064\u3000\ufeff]/g,' ').replace(/(?:https?:\/\/|www\.)[^ ]+|[^ ]+@[^ ]+/gi,' ').replace(/[^A-Za-z0-9 ()\-,.:&#'\/%+!?\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u024f]/g,' ')
+.replace(/\.(?=[^ 0-9().,:&#'\/%+!?-]{2})|:?\/\/+/g,' ').replace(CL_NUMBERS,' ').replace(/ {2,}/g,' ').replace(/^ +| +$/g,'');
+if(s.length>size){ var m=/ \([0-9.]{1,5}%\)$/.exec(s), tail=m?m[0]:''; s=s.slice(0,size-tail.length).replace(/ [^ ]*$/,'').replace(/ +$/,'')+tail; }
+return s; }
+function clSpell(text, caps){ var out=[], i=0;
+while(i<text.length){ var start=!!(i===0||caps), hit=null, ch=text[i];
+if(!caps) for(var k=0;k<CL_WORDS.length&&!hit;k++){ var w=CL_WORDS[k][0], part=text.substr(i,w.length); if(part.slice(1)===w.slice(1)&&part[0].toLowerCase()===w[0]) hit=CL_WORDS[k]; }
+if(hit){ if((ch!==hit[0][0])!==start) out.push(1); out=out.concat(hit[1]); i+=hit[0].length; continue; }
+var low=ch.toLowerCase(), at=low.length===1?CL.c.indexOf(low):-1, n=ch.charCodeAt(0);
+if(at<0||n>126) out.push(2,n>>12&63,n>>6&63,n&63); else { if(low>='a'&&low<='z'&&(ch!==low)!==start) out.push(1); out.push(5+at); }
+i++; }
+out.push(0); return out; }
+function clNext(t){ var m=/[0-9]{1,3}/.exec(t); return m?t.slice(0,m.index)+(+m[0]+1)+t.slice(m.index+m[0].length):''; }
+function clCheck(a){ var h=7; for(var i=0;i<a.length;i++) h=(h*131+a[i]+1)%238328; return [Math.floor(h/3844),Math.floor(h/62)%62,h%62]; }
+function clMin(t){ var m=/^([01][0-9]|2[0-3]):([0-5][0-9])$/.exec(t||''); return m?m[1]*60+ +m[2]:-1; }
+function clDay(d){ var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||''); if(!m) return NaN; var t=Date.UTC(+m[1],m[2]-1,+m[3]); return new Date(t).toISOString().slice(0,10)===d ? Math.round((t-Date.UTC(2020,0,1))/864e5) : NaN; }
+var CL_GLUE="a an and at for in of on or the to with due from by per vs part no".split(' '), CL_KINDS="mt lt brochure profile letter article plan concept image midterm midterms mid-term mid term test tests exam exams examination final finals quiz quizzes lab labs laboratory prelab prelabs postlab postlabs tutorial tutorials seminar seminars workshop workshops assignment assignments homework homeworks hw problem problems ps pset psets worksheet worksheets exercise exercises report reports essay essays paper papers draft drafts outline proposal proposals project projects milestone milestones deliverable deliverables design presentation presentations poster posters demo demos demonstration reading readings response responses reflection reflections discussion discussions journal journals portfolio case cases study studies participation review reviews feedback survey surveys practical practicals practicum practice submission submissions bibliography memo memos program programs webwork module modules unit units chapter chapters section sections post posts forum critique critiques summary summaries abstract debate interview logbook notebook simulation field trip checkpoint deadline check-in evaluation evaluations contract charter video slides diagram model prototype code engagement perusall aleks iclicker catalytics packback webassign sapling mindtap smartwork labflow labster kritik".split(' '),
+CL_REST="ch chs argumentative persuasive comparative critical descriptive reflective empirical experimental creative personal family policy annual rough complete completed covers based window quality second-half grad students student undergraduate field-trip law laws rate analytic structured safety understanding exploring classification environments diversity bonds states matter opens timed proctored supervised invigilated seated sit down person live room hall gym defence defense oral orals presenting interviews debates performances trips visit visits meeting meetings mini skill skills check checks assessment assessments viva performance week weeks day set sets group groups individual team teams online class in-class lecture lectures take home take-home open closed book first second third fourth fifth last one two three four five six seven eight nine ten i ii iii iv v vi pre peer annotated literature research technical written coding programming mastering achieve mobius crowdmark gradescope onq canvas brightspace moodle wiley pearson top hat lon-capa early late short long small large main common fall winter spring summer block bonus optional required graded weekly biweekly cumulative numerical theory applied introduction intro general advanced basic comprehensive ethics safety training orientation results data analysis methods method cancelled canceled postponed deferred makeup make-up alternate conflict release released posted returned handed back registration signup sign-up starts begins ends schedule info information tips help clinic prepare preparation prep key period begin closes writing entry entries learning observation guest certificate game games note-taking notetaking multiple-choice multiple choice mylab syllabus foundations principles macro micro figure figures table tables question questions answer answers sheet file files exit ticket tickets topic topics goal goals tophat accounting acids acid algebra algorithms algorithm analytical anatomy anthropology arrays art astronomy atomic bases base beam beams biochemistry biology bonding buffers buffer business calculus cell cells chemistry chemical circuit circuits civil climate combustion communication computer computing control crystal crystallization density derivatives derivative differential diffusion dynamics earth ecology economics economic elasticity electric electrical electricity electrochemistry electronics energy engineering english enthalpy entropy environment environmental enzyme enzymes equilibrium equations equation evolution experiment experiments finance flow fluid fluids force forces french functions function gas gases genetics geography geology geometry graphs graph gravity heat history hydrology integrals integral integration kinematics kinetics language law leadership limits linear loops magnetic magnetism management map maps marketing material materials math mathematics matrices matrix mechanics mechanical media metals microbiology microeconomics macroeconomics microscope microscopy mineral minerals molecular molecules momentum motion music nuclear numbers optics optimization optical organic orbitals organisms oxidation pendulum periodic ph pharmacology philosophy photosynthesis physics physiology plants plate politics political polymers polymer population pressure probability projectile properties protein proteins psychology quantum rates rate reaction reactions recursion redox resistance respiration rocks rock rotation sampling science scientific separation series sequences social sociology solubility solutions solution spectroscopy springs statics statistical statistics stats stoichiometry stress strain structure structures structural supply demand surface synthesis systems system temperature thermochemistry thermodynamics titration titrations torque trigonometry variables vectors vector velocity volume volumetric voltage water wave waves work".split(' ');
+var CL_OWN=/\b(?:my|mine|for me)\b|accom+odat|extra[ -]time|\b\d(?:\.\d+)? ?x ?time|time[ -]and[ -]a[ -](?:half|quarter)|(?:separate|quiet|private) room|\bextensions?\b|\b(?:appeal|regrade|re-?mark|petition|exemption|excused)\b/i;
+function clOpen(t){ t=String(t||''); var tail=/ \([0-9.]{1,5}%\)$/.exec(t), pct=tail?tail[0]:'', runs=[[]], lost=false, number=/^#?\d{1,3}(?:[.:]\d{1,2})?[a-z]?$|^[a-z]\d{0,2}$|^(?:19|20)\d\d$|^\d{1,2}(?:st|nd|rd|th)$|^(?:ps|hw|ws|ch|lab|quiz|a|mt)\d{1,2}[a-z]?$/, last=/^(?:part|section|test|quiz|lab|version|group|unit|exam|assignment|midterm|chapter)$/i;
+var low=function(x){ return x.toLowerCase().replace(/^[^a-z0-9#\u00c0-\u024f]+|[^a-z0-9%\u00c0-\u024f]+$/g,''); }, kind=function(w){ return /^(?:ps|hw|ws|lab|quiz|mt)\d/.test(w)||w.split(/[-\/]/).some(function(x){ return CL_KINDS.indexOf(x)>=0; }); }, glue=function(x){ x=low(x); return !x||x!=='a'&&CL_GLUE.indexOf(x)>=0; };
+t.slice(0,t.length-pct.length).split(/\s+/).forEach(function(raw){ var w=low(raw), run=runs[runs.length-1], ok=w.split(/[-\/]/).every(function(x){ return !x||number.test(x)||CL_GLUE.indexOf(x)>=0||CL_REST.indexOf(x)>=0||CL_KINDS.indexOf(x)>=0; });
+if(/^[b-z]$/.test(w)&&!last.test(low(run[run.length-1]||''))) ok=false; // one letter by itself can spell a name
+if(ok) run.push(raw); else { lost=true; runs.push([]); } });
+if(!lost) return t;
+var good=runs.filter(function(r){ return r.some(function(x){ return kind(low(x)); }); }), best=good.filter(function(r){ return r.some(function(x){ return /\d/.test(x); }); })[0]||good[0]; if(!best) return 'Something due'+pct;
+while(glue(best[0])||best.length>1&&/^\d+$/.test(best[0])) best.shift(); while(glue(best[best.length-1])) best.pop();
+var o=best.join(' ').replace(/^[^A-Za-z0-9#\u00c0-\u024f]+|[^A-Za-z0-9)\]\u00c0-\u024f]+$/g,''); if(!/[(\[]/.test(o)) o=o.replace(/[)\]]/g,''); else if(!/[)\]]/.test(o)) o=o.replace(/[(\[]/g,'');
+return o.replace(/^[a-z]/,function(c){ return c.toUpperCase(); })+pct; }
+function classOpen(rows){ return rows.filter(function(r){ return !CL_OWN.test(r.t); }).map(function(r){ var o={}; for(var k in r) o[k]=r[k]; o.t=clOpen(r.t); return o; }); }
+function ownSaid(all,sent){ var n=all.length-sent.length; return !n?'':n===1?' One date that looks like only yours stayed out.':' '+n+' dates that look like only yours stayed out.'; }
+function classAddress(course){ var c=clClean(course,40), k=courseKey(c).toLowerCase(), two=/[\/&+,]|\band\b|\d.*[^\d][1-9]\d\d(?!\d)/i.test(c); return !two&&CLASS_NAMED.indexOf(k)>=0 ? CLASS_PAGE.replace('class.html',k+'-dates') : CLASS_PAGE; }
+function classLink(course, rows){
+var keep=[]; rows.forEach(function(r){ var t=clClean(r.t)||(String(r.t||'').trim()?'Something due':''), d=clDay(r.d); if(t&&d>=0&&d<29000) keep.push([d,clMin(r.at),t,r]); });
+keep.sort(function(a,b){ return a[0]-b[0]||a[1]-b[1]||(a[2]<b[2]?-1:a[2]>b[2]?1:0); }); keep=keep.slice(0,250); if(!keep.length) return '';
+var day=keep[0][0], out=[1].concat(clSpell(clClean(course,40),true),[day>>12,day>>6&63,day&63]), titles=[], last=-1;
+keep.forEach(function(x){ var gap=x[0]-day, at=x[1], title=x[2], r=x[3]; day=x[0]; if(gap<63) out.push(gap); else out.push(63,gap>>12&63,gap>>6&63,gap&63);
+var more=clDay(r.e)-day; if(!(more>0&&more<64)) more=0; if(more) at=-1; var to=at>=0?clMin(r.to):-1; if(to<=at) to=-1;
+var kind=at<0?0:at===1439?1:at===last?2:3; out.push(kind|(to>=0?4:0)|(more?8:0)|(r.w?16:0));
+if(kind===3) out.push(at>>6,at&63); if(at>=0) last=at; if(to>=0) out.push(to>>6,to&63); if(more) out.push(more);
+var spelled=clSpell(title), old=titles.slice(-32).reverse(); for(var b=0;b<old.length;b++) if(old[b]===title||clNext(old[b])===title){ if(spelled.length>2) spelled=[3,b*2+(old[b]===title?0:1)]; break; }
+out=out.concat(spelled); titles.push(title); });
+return classAddress(course)+'#c='+out.concat(clCheck(out)).map(function(s){ return CL.a[s]; }).join(''); }
+function classCodes(course,rows){ var out=[]; for(var i=0;i<rows.length;i+=250){ var u=classLink(course,rows.slice(i,i+250)); if(u) out.push(u.split('#c=')[1]); } return out; }
+function courseKey(n){ var s=String(n).toUpperCase(), m=/^\s*([A-Z]{2,8})[\s_-]*(\d[A-Z0-9]{1,4})(?![A-Z0-9])/.exec(s); return m?m[1]+m[2]+(/\bLAB/.test(s)?'LAB':/\bTUT/.test(s)?'TUT':''):s.replace(/[^A-Z0-9\u00C0-\u024F]/g,''); }
+function titleKey(t){ return t.toLowerCase().replace(/\([0-9.]+%\)/g,'').replace(/\d *[.\/-] *(?=\d)/g,function(x){ return x[0]+'p'; }).replace(/[^a-z0-9\u00e0-\u024f]/g,''); }
+function classRead(code){
+code=String(code); if(code.length<9||code.length>40000) return null; var a=code.split('').map(function(c){ return CL.a.indexOf(c); }), p=1; if(a.indexOf(-1)>=0||a[0]!==1||clCheck(a.slice(0,-3)).join()!==a.slice(-3).join()) return null; a=a.slice(0,-3);
+var get=function(){ if(p>=a.length) throw 0; return a[p++]; }, big=function(){ var x=get(), y=get(); return x<<12|y<<6|get(); }, two=function(){ var x=get(); return x<<6|get(); };
+var words=function(caps){ for(var s='', up=false;s.length<200;){ var k=get(); if(k===0) return s; if(k===1){ up=true; continue; }
+if(k===2){ var n=big(); s+=n>=0xC0&&n<0x250?String.fromCharCode(n):' '; up=false; continue; }
+var w=k===4?CL.m[get()]:k<5+CL.c.length?CL.c[k-5]:CL.w[k-5-CL.c.length]; if(!w) throw 0; s+=(!!caps||!s)!==up?w[0].toUpperCase()+w.slice(1):w; up=false; } throw 0; };
+var iso=function(n){ return new Date(Date.UTC(2020,0,1)+n*864e5).toISOString().slice(0,10); }, hm=function(n){ return n>=0&&n<1440?('0'+Math.floor(n/60)).slice(-2)+':'+('0'+n%60).slice(-2):''; };
+try { var course=clClean(words(true),40), day=big(), rows=[], titles=[], last=0;
+while(p<a.length){ var gap=get(); day+=gap<63?gap:big(); if(day>29000||titles.length>=250) return null; var f=get(), at=[-1,1439,last][f&3]; if(at===undefined) at=two(); if(at>=0) last=at;
+var to=f&4?two():-1, more=f&8?get():0, t; if(a[p]===3){ p++; var k=get(); t=titles[titles.length-1-(k>>1)]; if(t===undefined) return null; if(k&1) t=clNext(t); } else t=words();
+titles.push(t); t=clClean(t); if(t) rows.push({t:t,d:iso(day),e:more?iso(day+more):'',at:hm(at),to:to>at?hm(to):'',w:f&16?'mate':''}); }
+return rows.length?{course:course,rows:rows}:null; } catch(e){ return null; } }
+function bringList(link){ var at=document.getElementById('next-steps'), b=document.getElementById('bring'), url=link==null?window.ssDates():link, now=localToday(), k, old; if(!at) return;
+var course=function(n){ return /\d|^important /i.test(n)||!/ dates$/.test(n); }, ahead=function(r){ return (r.e||r.d)>=now; };
+if(!b){ b=document.createElement('p'); b.id='bring'; b.className='small'; b.hidden=true; at.parentNode.insertBefore(b,at.nextSibling);
+b.textContent=LIST_IN ? 'Your list comes along: in the app, press Add syllabus and paste its link. ' : 'Your list stays on this website. In the app, connect your course site or drop in the outline to get these dates there.';
+if(LIST_IN){ k=document.createElement('button'); k.type='button'; k.className='linkbtn'; k.id='bring-copy'; b.appendChild(k);
+k.onclick = function(){ if(window.ssFresh) window.ssFresh(); bringList(); var u=b.u, hand=function(){ if(b.u!==u) return; var f=document.getElementById('bring-link')||document.createElement('input'); f.id='bring-link'; f.readOnly=true; f.value=u; f.setAttribute('aria-label',"My list's link"); b.appendChild(f); f.select(); };
+if(b.hidden) return; if(!navigator.clipboard) return hand(); navigator.clipboard.writeText(u).then(function(){ if(b.u===u) k.textContent='Copied'; },hand); }; } }
+if(!LIST_IN){ try { b.hidden=!JSON.parse(localStorage.getItem('ss-list')).some(function(c){ return course(String(c.n))&&c.r.some(function(r){ return !r.x&&ahead(r); }); }); } catch(e){ b.hidden=true; } return; }
+if(b.u===url&&b.day===now) return; b.u=url; b.day=now; document.getElementById('bring-copy').textContent="Copy my list's link"; if((old=document.getElementById('bring-link'))) b.removeChild(old);
+var m=/#c=([\w.-]+)/.exec(url); b.hidden=!m||!m[1].split('.').some(function(c){ var g=classRead(c); return g&&course(g.course)&&g.rows.some(ahead); }); }
+/* The worst week of a term, as a picture a student might want to post (Dec 22 2026). Drawn on their own device, nothing
+uploaded, by the website's syllabus and class pages (scripts/site_search_pages.py) and the app's share window. It uses nothing from the
+page around it, so all of them carry this one file.
+rows: {c: course code, t: title, d: "2027-02-08", e: last day, if it runs on}. No times, places, marks or names are drawn. */
+const WORST_KINDS = [
+[/\b(?:final exam|midterm|mid-term|exam|examination|test)s?\b/i, 20, "test"], [/\bquiz(?:zes)?\b/i, 5, "quiz"],
+[/\b(?:essay|paper)s?\b/i, 12, "essay"], [/\b(?:project|presentation|proposal)s?\b/i, 12, "project"], [/\blabs?\b/i, 5, "lab"],
+];
+
+/* {start, end, rows, kinds, weeks: [{start, score}], top} for the heaviest Monday-to-Sunday week, or null when no week has two
+things in it. A thing weighs what its title says it is worth ("(25%)"), or a usual weight for its kind. Pure. */
+function worstWeek(rows) {
+const plus = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const by = {};
+(rows || []).forEach((r) => {
+if (!r || !/^20\d\d-\d\d-\d\d$/.test(r.d || "") || !String(r.t || "").trim() || (r.e && r.e > plus(r.d, 6))) return;
+if (/\b(?:reading week|study week|break|exam(?:ination)?s? period|holiday)\b/i.test(r.t)) return;
+const pct = /(\d{1,3}(?:\.\d+)?)\s?%/.exec(r.t);
+const kind = WORST_KINDS.find((k) => k[0].test(r.t)) || [null, 5, "other"];
+const start = plus(r.d, -((new Date(`${r.d}T12:00:00Z`).getUTCDay() + 6) % 7));
+const week = by[start] || (by[start] = { start, end: plus(start, 6), rows: [], score: 0 });
+week.rows.push({ c: String(r.c || ""), t: String(r.t), d: r.d, kind: kind[2] });
+week.score += pct ? Math.min(100, Number(pct[1])) : kind[1];
+});
+const all = Object.keys(by).sort().map((k) => by[k]);
+const top = all.filter((w) => w.rows.length > 1).sort((a, b) => b.score - a.score || b.rows.length - a.rows.length || (a.start < b.start ? -1 : 1))[0];
+if (!top) return null;
+const weeks = [], pile = (w) => (!w ? 0 : w.rows.length > 1 ? w.score : Math.min(w.score, top.score / 4));
+for (let s = all[0].start; s <= all[all.length - 1].start && weeks.length < 200; s = plus(s, 7)) weeks.push({ start: s, score: by[s] ? by[s].score : 0, pile: pile(by[s]) });
+if (weeks.length > 36) { const at = weeks.findIndex((w) => w.start === top.start); weeks.splice(0, Math.max(0, Math.min(at - 17, weeks.length - 36))); weeks.length = 36; }
+const kinds = {};
+top.rows.sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0)).forEach((r) => { kinds[r.kind] = (kinds[r.kind] || 0) + 1; });
+return { start: top.start, end: top.end, rows: top.rows, kinds, weeks, top: weeks.length ? Math.max(...weeks.map((w) => w.score)) : 0 };
+}
+
+function worstWeekWords(week) {
+const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const part = (iso) => [months[Number(iso.slice(5, 7)) - 1], Number(iso.slice(8))];
+const [m1, d1] = part(week.start), [m2, d2] = part(week.end);
+const names = { test: ["test or exam", "tests and exams"], quiz: ["quiz", "quizzes"], essay: ["essay", "essays"], project: ["project", "projects"], lab: ["lab", "labs"] };
+const bits = Object.keys(names).filter((k) => week.kinds[k]).map((k) => `${week.kinds[k]} ${names[k][week.kinds[k] === 1 ? 0 : 1]}`);
+const n = week.rows.length, span = Math.round((Date.parse(week.rows[n - 1].d) - Date.parse(week.rows[0].d)) / 864e5) + 1;
+const line = `${n} things ${span === 1 ? "on one day" : n > 2 && span < 6 ? `in ${span} days` : "in one week"}.`, quip = n > 3 || (week.kinds.test || 0) > 1 ? "Send snacks." : "I’ll live.";
+return { dates: m1 === m2 ? `${m1} ${d1} to ${d2}` : `${m1.slice(0, 3)} ${d1} to ${m2.slice(0, 3)} ${d2}`, count: `${week.rows.length} things in one week`, kinds: bits.join(", "), line, quip };
+}
+
+/* opts.codes false leaves the course codes off, opts.example stamps it as one. 1080 x 1350, the tall size a post or story shows whole.
+Meant to be read at a glance on a phone, and in a video: the week, what's in it with the tests in yellow, and that week standing over the rest of the term. */
+function drawWorstWeek(canvas, week, opts = {}) {
+const W = 1080, H = 1350, PAD = 72, ctx = canvas.getContext("2d"), say = worstWeekWords(week), SUN = "#FFC83D", INK = "#10205F", SOFT = "#C9D3FF";
+canvas.width = W; canvas.height = H;
+const font = (w, px) => { ctx.font = `${w} ${px}px "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif`; };
+const text = (s, x, y, max) => { let t = String(s); while (max && t.length > 1 && ctx.measureText(t).width > max) t = `${t.replace(/…$/, "").slice(0, -1).trimEnd()}…`; ctx.fillText(t, x, y); };
+const box = (x, y, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); ctx.fill(); };
+const right = (s, y) => { ctx.textAlign = "right"; ctx.fillText(s, W - PAD - 28, y); ctx.textAlign = "left"; };
+const night = ctx.createLinearGradient(0, 0, 0, H); if (night) { night.addColorStop(0, "#2443B8"); night.addColorStop(1, "#13266F"); } ctx.fillStyle = night || "#1B3594"; ctx.fillRect(0, 0, W, H);
+ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
+ctx.fillStyle = SUN; font(700, 44); text("My worst week this term", PAD, 122);
+let px = 124; font(800, px); while (px > 60 && ctx.measureText(say.dates).width > W - PAD * 2) font(800, (px -= 4));
+ctx.fillStyle = "#FFFFFF"; text(say.dates, PAD, 248);
+const full = week.rows.length > 3;
+font(700, 46); text(full ? `${say.line} ${say.quip}` : say.line, PAD, 322, W - PAD * 2);
+const weight = (r) => (r.kind === "test" ? 200 : 0) + Number((/(\d{1,3})(?:\.\d+)?\s?%/.exec(r.t) || [])[1] || 0); // past seven, the six that count most, still in order
+const kept = week.rows.length > 7 ? [...week.rows].sort((a, b) => weight(b) - weight(a)).slice(0, 6) : week.rows, rows = week.rows.filter((r) => kept.includes(r)), more = week.rows.length - rows.length, days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], top = 366;
+const gap = (i) => (i && rows[i - 1].d === rows[i].d ? 4 : 14), gaps = rows.reduce((n, _r, i) => n + (i ? gap(i) : 0), 0);
+const tall = Math.min(rows.length < 3 ? 144 : 120, Math.floor((590 - gaps - (more > 0 ? 50 : 0)) / rows.length)), k = Math.min(1.25, tall / 96);
+let y = top;
+rows.forEach((r, i) => {
+const hot = r.kind === "test", d = new Date(`${r.d}T12:00:00Z`), found = /\s*\((\d{1,3}(?:\.\d+)?)\s?%\)/.exec(r.t), code = opts.codes === false ? "" : r.c;
+const title = r.t.replace(found ? found[0] : /$^/, "").replace(/\s*\(check the date\)$/, "");
+if (i) y += gap(i);
+const mid = y + tall / 2, room = W - PAD * 2 - 180 - (found ? 130 : 28);
+ctx.fillStyle = hot ? SUN : "rgba(255,255,255,.13)"; box(PAD, y, W - PAD * 2, tall, 20);
+ctx.fillStyle = hot ? INK : "#FFFFFF";
+font(700, Math.round(24 * k)); text(days[d.getUTCDay()], PAD + 30, mid - 13 * k); font(800, Math.round(42 * k)); text(d.getUTCDate(), PAD + 30, mid + 27 * k);
+if (code) { font(600, Math.round(26 * k)); text(code, PAD + 152, mid - 12 * k, room); }
+font(700, Math.round(37 * k)); text(title, PAD + 152, mid + (code ? 26 : 13) * k, room);
+if (found) { font(800, Math.round(42 * k)); right(`${found[1]}%`, mid + 15 * k); }
+y += tall;
+});
+if (more > 0) { ctx.fillStyle = "#FFFFFF"; font(700, 34); text(`and ${more} more`, PAD, y + 44); y += 50; }
+if (!full) { ctx.fillStyle = SUN; font(800, 116); text(say.quip, PAD, Math.round((y + 946) / 2) + 40, W - PAD * 2); }
+const n = week.weeks.length, base = 1186, high = full ? Math.min(330, base - y - 96) : 170, slim = n > 24 ? 6 : 12, step = (W - PAD * 2 + slim) / Math.max(n, 5);
+ctx.fillStyle = SOFT; font(600, 33); text("How much piles up each week", PAD, base - high - 28);
+const most = Math.max(...week.weeks.map((w) => w.pile));
+let said = -1, at = -200;
+week.weeks.forEach((w, i) => {
+const h = w.pile ? Math.max(16, (w.pile / most) * high) : 8, x = PAD + i * step, m = Number(w.start.slice(5, 7)) - 1;
+ctx.fillStyle = w.start === week.start ? SUN : "rgba(255,255,255,.26)"; box(x, base - h, step - slim, h, Math.min(10, h / 2, (step - slim) / 2));
+if (m !== said && x - at > 74 && x < W - PAD - 50) { ctx.fillStyle = SOFT; font(600, 31); text("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[m], x, base + 40); at = x; }
+said = m;
+});
+ctx.fillStyle = "#FFFFFF"; font(800, 44); text("What’s yours?", PAD, 1300);
+ctx.fillStyle = SUN; font(700, 36); ctx.textAlign = "right"; ctx.fillText("schoolsecretary.github.io", W - PAD, 1300); ctx.textAlign = "left";
+if (opts.example) { ctx.fillStyle = "#FFFFFF"; box(W - PAD - 212, 74, 212, 62, 31); ctx.fillStyle = INK; font(800, 32); ctx.textAlign = "center"; ctx.fillText("EXAMPLE", W - PAD - 106, 116); ctx.textAlign = "left"; }
+}
+
+</script>
+<script>
+var RELEASES = "https://github.com/schoolsecretary/school-secretary/releases/latest/download/";
+var LAPTOP = "https://schoolsecretary.github.io/get?from=laptop";
+var DL = "https://ss-pro-keys.schoolsecretary.workers.dev/dl/";
+var STORE = "";
+var W = {"share": "Download School Secretary on my laptop", "dates": "My due dates so far, to open there too:", "subject": "School Secretary and my due dates", "sendCros": "Send to a Windows or Mac computer", "copyFail": "Copying didn't work. The link is shown instead.", "copied": "Link copied", "copiedSay": "Link copied.", "unzip": "Unzip it, open the SchoolSecretary folder and double-click SchoolSecretary.", "labels": {"windows": "Windows", "mac": "Mac (M1, macOS 13 or newer)", "linux": "Linux"}, "downloadFor": "Download free for ", "other": "Other computers", "again": "Download again", "store": "Get it free from the Microsoft Store", "storeOther": "Other ways to download"};
+function srcWord() {
+var src = "direct", m = /[?&]from=([a-z0-9-]{1,24})(&|$)/.exec(location.search || "");
+var host = "";
+try { host = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
+if (host && host !== location.hostname) {
+src = "web";
+var known = ["google", "bing", "duckduckgo", "reddit", "instagram", "tiktok", "youtube", "discord"];
+for (var k = 0; k < known.length; k++) if (host.indexOf(known[k]) >= 0) src = known[k];
+}
+try { if (m) sessionStorage.setItem("ss-from", m[1]); var kept = /^[a-z0-9-]{1,24}$/.exec(sessionStorage.getItem("ss-from") || ""); if (!m && kept) return kept[0]; } catch (e) {}
+return m ? m[1] : src;
+}
+function dlHref(os) {
+var page = "index";
+var name = (String(location.pathname || "/").split("/").pop() || "index").replace(/\.html$/, "");
+if (/^[a-z0-9][a-z0-9-]{0,59}$/.test(name)) page = name;
+return DL + os + "?p=" + page + "&s=" + srcWord();
+}
+(function () {
+var $ = function (id) { return document.getElementById(id); };
+function doors() {
+var has = false, all = document.querySelectorAll("[data-door]"), mine = document.querySelectorAll("[data-mine]");
+try { has = !!localStorage.getItem("ss-list"); } catch (e) {}
+for (var i = 0; i < all.length; i++) {
+if (has) all[i].textContent = "Open my due dates";
+all[i].setAttribute("href", "my-dates.html" + (/\?.*$/.exec(all[i].getAttribute("href")) || [""])[0]);
+}
+for (var j = 0; j < mine.length; j++) mine[j].hidden = !has;
+}
+doors();
+if (typeof window !== "undefined" && window.addEventListener) window.addEventListener("pageshow", doors);
+var hide = function (ids) { for (var h = 0; h < ids.length; h++) { var e = $(ids[h]); if (e) e.hidden = true; } };
+var links = document.querySelectorAll("[data-zip]");
+for (var i = 0; i < links.length; i++) {
+var zip = links[i].getAttribute("data-zip"), z = /^SchoolSecretary-(windows|mac|linux)\.zip$/.exec(zip);
+links[i].href = z ? dlHref(z[1]) : RELEASES + zip;
+}
+
+var left = $("shot-left");
+if (left) {
+var rows = document.querySelectorAll(".shot .row");
+var count = function () {
+var n = document.querySelectorAll('.shot [data-tonight] .row[aria-pressed="false"]').length;
+left.textContent = n ? n + " due" : "All done";
+};
+for (var r = 0; r < rows.length; r++) rows[r].onclick = function () {
+var on = this.getAttribute("aria-pressed") !== "true";
+this.setAttribute("aria-pressed", on ? "true" : "false");
+var t = this.querySelector(".tick");
+t.classList.remove("pulse");
+void t.offsetWidth;
+if (on) t.classList.add("pulse");
+count();
+};
+}
+
+var cta = $("cta");
+if (!cta) return;
+var ua = navigator.userAgent || "";
+var phone = /Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+var cros = /CrOS/.test(ua);
+if (!phone && !cros && /Linux|X11/i.test(ua) && typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches && !matchMedia("(any-pointer: fine)").matches) phone = true;
+var os = phone || cros ? "" : /Windows/i.test(ua) ? "windows" : /Macintosh|Mac OS X/i.test(ua) ? "mac" : /Linux|X11/i.test(ua) ? "linux" : "";
+if (phone || cros) {
+cta.hidden = true;
+hide(phone ? ["other", "share", "qr-card", "os-pick", "first-open-wrap"] : ["other", "os-pick", "first-open-wrap"]);
+$(cros ? "cros" : "phone").hidden = false;
+if (cros && W.sendCros) $("send").textContent = W.sendCros;
+var tool = $("phone-tool");
+if (!tool && ($("laptop") || $("all-h"))) {
+$("send").className = "ghost wide";
+if (phone) { $("send").textContent = "Send it to my laptop"; $("phone").textContent = "The full app runs on a laptop."; }
+}
+if (tool) {
+tool.hidden = false;
+$("send").className = "ghost wide";
+if (phone) { $("send").textContent = "Send it to my laptop"; $("phone").textContent = "The full app runs on a laptop."; }
+var from = /[?&]from=[a-z0-9-]{1,24}(?=&|$)/.exec(location.search || "");
+if (from) $("tool").href += "?" + from[0].slice(1);
+}
+$("phone-more").hidden = false;
+var send = $("send");
+var mail = $("mail");
+var fc = "";
+try {
+var fm = /[?&]f=([^&#]*)/.exec(location.search);
+fc = fm ? decodeURIComponent(fm[1]).replace(/[^A-Za-z0-9]/g, "").toUpperCase().replace(/^REF(?=.{8}$)/, "") : "";
+if (!/^[A-HJ-NP-Z2-9]{8}$/.test(fc)) fc = sessionStorage.getItem("ss-friend-code") || "";
+} catch (e) {}
+var sent = LAPTOP, word = srcWord();
+if (word !== "direct" && word !== "web") LAPTOP = LAPTOP.replace("from=laptop", "from=" + word);
+if (/^[A-HJ-NP-Z2-9]{8}$/.test(fc)) LAPTOP += (LAPTOP.indexOf("?") < 0 ? "?" : "&") + "f=" + fc;
+if (mail) mail.href = mail.href.replace(encodeURIComponent(sent), encodeURIComponent(LAPTOP));
+send.hidden = false;
+send.onclick = function () {
+var both = withDates();
+if (navigator.share) {
+navigator.share(both ? { title: "School Secretary", text: both } : { title: "School Secretary", text: W.share, url: LAPTOP }).catch(function (e) { if (e && e.name !== "AbortError") location.href = mailTo(); });
+} else {
+location.href = mailTo();
+}
+};
+var withDates = function () {
+var d = "";
+try { d = W.dates && typeof window !== "undefined" && window.ssDates ? window.ssDates() : ""; } catch (e) {}
+return d ? W.share + ": " + LAPTOP + "\n\n" + W.dates + " " + d : "";
+};
+var plainMail = mail && mail.href;
+var mailTo = function () { var both = withDates(); return both ? "mailto:?subject=" + encodeURIComponent(W.subject) + "&body=" + encodeURIComponent(both) : plainMail; };
+if (mail) mail.onclick = function () { mail.href = mailTo(); };
+var c = $("copy"), said = $("copy-said");
+var say = function (t) { if (said) said.textContent = t; };
+var showLink = function () { c.textContent = LAPTOP; say(W.copyFail); };
+c.onclick = function () {
+if (!navigator.clipboard) { showLink(); return; }
+navigator.clipboard.writeText(LAPTOP).then(function () { c.textContent = W.copied; say(W.copiedSay); }, showLink);
+};
+return;
+}
+
+if (/Safari\//.test(ua) && !/Chrome|Chromium|CriOS|FxiOS|Firefox|Edg|OPR/.test(ua)) {
+hide(["mac-unzip"]);
+var sa = $("mac-safari");
+if (sa) sa.hidden = false;
+}
+var next = $("next"), wrap = $("first-open-wrap"), cards = { windows: $("windows-steps"), mac: $("mac-steps"), linux: $("linux-steps"), store: $("store-steps") };
+var shown = "", pressed = 0;
+function open(which) {
+if (shown === which) return;
+var steps = $("next-steps");
+while (steps.firstChild) steps.removeChild(steps.firstChild);
+var card = cards[which];
+if (card) {
+card.hidden = false;
+steps.appendChild(card);
+} else {
+var p = document.createElement("p");
+p.textContent = W.unzip;
+steps.appendChild(p);
+}
+$("next-why").hidden = !card || which === "linux" || which === "store";
+if (wrap) wrap.hidden = true;
+shown = which;
+if (next.hidden) {
+next.hidden = false;
+next.classList.add("in");
+$("next-h").focus();
+}
+}
+function again(e) {
+if (Date.now() - pressed < 3000) {
+if (e && e.preventDefault) e.preventDefault();
+return true;
+}
+pressed = Date.now();
+return false;
+}
+var picks = document.querySelectorAll("[data-os]");
+for (var k = 0; k < picks.length; k++) picks[k].addEventListener("click", function (e) {
+if (!again(e)) open(this.getAttribute("data-os"));
+});
+if (!os) return; // not sure which computer: the three buttons stay
+var pick = $("os-pick");
+pick.hidden = true;
+var label = W.labels[os];
+var way = os === "windows" && STORE ? "store" : os;
+cta.href = way === "store" ? STORE : dlHref(os);
+cta.textContent = way === "store" ? W.store : W.downloadFor + label;
+var more = document.createElement("button");
+more.type = "button";
+more.className = "linkbtn";
+more.textContent = way === "store" ? W.storeOther : W.other;
+more.onclick = function () {
+pick.hidden = false;
+more.hidden = true;
+var first = pick.querySelector ? pick.querySelector("a") : null;
+if (first && first.focus) first.focus();
+};
+$("retry").onclick = more.onclick; // Didn't start? The three buttons, on this same page.
+var other = $("other");
+other.appendChild(document.createTextNode(" "));
+other.appendChild(more);
+for (var c2 in cards) if (c2 !== way && cards[c2]) cards[c2].hidden = true;
+cta.addEventListener("click", function (e) {
+if (again(e)) return;
+open(way);
+if (way === "store") return;
+cta.classList.add("cta-done");
+cta.textContent = W.again;
+});
+if (os !== "mac") return;
+function intel() {
+if (pressed) return;
+cta.hidden = true;
+$("intel").hidden = false;
+if (wrap) wrap.hidden = true;
+}
+try {
+var gl = document.createElement("canvas").getContext("webgl");
+if (gl) {
+var info = gl.getExtension("WEBGL_debug_renderer_info");
+var gpu = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || "");
+var lose = gl.getExtension("WEBGL_lose_context");
+if (lose) lose.loseContext();
+if (/Intel|AMD|Radeon|NVIDIA|GeForce/i.test(gpu)) intel();
+}
+} catch (e) {}
+try {
+var uad = navigator.userAgentData;
+if (uad && uad.getHighEntropyValues) uad.getHighEntropyValues(["architecture"]).then(function (v) {
+if (v && v.architecture === "x86") intel();
+}, function () {});
+} catch (e) {}
+})();
+</script>
+<script>
+var SCHOOLS=["Algonquin dates","BCIT dates","Brock dates","Carleton dates","Concordia dates","Conestoga dates","Dalhousie dates","Fanshawe dates","Guelph dates","Lakehead dates","Laurier dates","McGill dates","McMaster dates","Memorial dates","Mohawk dates","Queen's dates","SFU dates","Sheridan dates","TMU dates","Trent dates","U of T dates","UAlberta dates","UBC dates","UCalgary dates","ULethbridge dates","UManitoba dates","UNB dates","URegina dates","USask dates","UVic dates","UWindsor dates","Waterloo dates","Western dates","York dates","uOttawa dates"];
+(function(){ var $=function(i){ return document.getElementById(i); }, KEY='ss-list', NOTE='From your own list on School Secretary\u2019s free page. Check your course site if this date might have moved. Page: '+CLASS_PAGE.replace('class.html','my-dates'), ua=navigator.userAgent||'', C=[], before=null, seen=null, today=localToday(), kept=true, term=[];
+var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1), android=/Android/i.test(ua)||(/Linux|X11/.test(ua)&&!/CrOS/.test(ua)&&typeof matchMedia==='function'&&matchMedia('(pointer: coarse)').matches&&!matchMedia('(any-pointer: fine)').matches), app=/Barcelona/.test(ua)?'Threads':/Instagram/.test(ua)?'Instagram':/MessengerForiOS|Orca-Android|FB_IAB\/MESSENGER/.test(ua)?'Messenger':/musical_ly|Bytedance|TikTok|trill/i.test(ua)?'TikTok':/FBAN|FBAV|FB_IAB/.test(ua)?'Facebook':/Snapchat/.test(ua)?'Snapchat':(ios&&!/Safari\//.test(ua)&&!/Macintosh/.test(ua)&&!navigator.standalone)||/; wv\)/.test(ua)?'this app':'';
+var REAL=ios?'Safari':'your browser', INAPP=!app?'':'You\u2019re in '+(app==='this app'?'an app\u2019s own browser':app+'\u2019s own browser')+', which can\u2019t save to your calendar. ';
+function escapeHow(){ return /Instagram|Threads/.test(app) ? 'Tap the three dots at the top, then Open in external browser.' : app==='TikTok' ? 'Tap the three dots at the top, then Open in browser.' : /Messenger|Facebook|Snapchat/.test(app)&&ios ? 'Tap the three dots, then Open in Safari.' : 'Open the menu (often three dots), then Open in browser.'; }
+function wayOut(url){ var u=url.split('#').slice(0,2).join('#').replace(/;/g,'%3B'); if(!/^https:\/\//.test(u)||!(ios||android)||app==='TikTok'||app==='Snapchat'&&ios) return '';
+return !ios ? 'intent'+u.slice(5)+'#Intent;scheme=https;end' : app==='Instagram' ? 'instagram://extbrowser/?url='+encodeURIComponent(u) : app==='Threads' ? 'barcelona://extbrowser/?url='+encodeURIComponent(u) : 'x-safari-'+u; }
+var GO=app&&!wayOut(location.href)?'How to save these':'Open in '+REAL+' to save';
+function outLink(a,url,then){ a.hidden=!wayOut(url()); a.href=wayOut(url())||'#'; a.addEventListener('click',function(e){ a.href=wayOut(url()); if(ios&&app==='Facebook'){ e.preventDefault(); window.open(a.href); } if(then) then(); }); }
+function goOut(url){ var a=document.createElement('a'); outLink(a,function(){ return url; }); if(a.hidden) return false; document.body.appendChild(a); a.click(); a.parentNode.removeChild(a); return true; }
+function noFile(p,url){ if(!ios||app||!wayOut(url())) return; var a=document.createElement('a'); p.textContent='No file? Apps like Discord can hide it. '; a.className='linkbtn'; a.textContent='Open this in Safari'; p.appendChild(a); outLink(a,url); p.hidden=false; }
+function hold(url){ try { history.replaceState(null,'',url); } catch(e){} [].forEach.call(document.querySelectorAll('link[rel=canonical],meta[property$=":url"]'),function(x){ x.parentNode.removeChild(x); }); }
+function byHand(f){ f.focus(); f.select(); try { f.setSelectionRange(0,f.value.length); return !!document.execCommand('copy'); } catch(e){ return false; } }
+var DAY=/^20\d\d-\d\d-\d\d$/, HM=/^([01]\d|2[0-3]):[0-5]\d$/, FULL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var el=function(tag,cls,text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; if(tag==='button') e.type='button'; return e; };
+var plural=function(n,w){ return n+' '+w+(n===1?'':'s'); };
+function h12(t){ var h=+t.slice(0,2); return (h%12||12)+':'+t.slice(3)+(h<12?' AM':' PM'); }
+function when(r){ return nice(r.d)+(r.e>r.d?' to '+nice(r.e):'')+(r.at?', '+h12(r.at)+(r.to>r.at?' to '+h12(r.to):''):''); }
+function school(c){ return SCHOOLS.indexOf(c.n)>=0; }
+window.ssDates=function(){ var u=carry(), h=location.hash, m=$('come').hidden?null:/^#c=([\w.-]+)/.exec(h), n; if(u.indexOf('#')<0) return m?location.href:''; if(!m) return u; n=/#c=([\w.-]+)/.exec(u)[1];
+return u.split('#')[0]+'#c='+n+'.'+m[1]+pack(unpack(u).concat(unpack(h).filter(function(x){ return typeof x[0]==='number'&&x[0]%1===0&&x[0]>=0&&x[0]<m[1].split('.').length; }).map(function(x){ x[0]+=n.split('.').length; return x; }))); };
+function leaving(){ return window.ssDates()||location.href; }  // what leaves with the page: the list, and a link still waiting for Keep
+function along(){ var s=$('send'), url=window.ssDates(), none=!s||s.hidden||!url; [].forEach.call(document.querySelectorAll('[data-along]'),function(l){ l.hidden=none; });
+bringList(url); }
+var UNSURE='Not sure of this date. Check it.', FULLUP=300, come=null, reads=0, stale=false, sayT=0;
+function last(r){ return r.e>r.d?r.e:r.d; }
+function realDay(d){ return DAY.test(d||'')&&!isNaN(clDay(d)); }
+
+function newId(){ return Math.random().toString(36).slice(2,10)||'x'; }
+function times(r){ var e=realDay(r.e)&&r.e>r.d?r.e:'', at=!e&&HM.test(r.at||'')?r.at:''; return {d:r.d,e:e,at:at,to:at&&HM.test(r.to||'')&&r.to>at?r.to:'',w:r.w?1:0}; }
+function row(r){ if(!r||typeof r!=='object'||!realDay(r.d)) return null; var t=clClean(r.t)||(String(r.t==null?'':r.t).trim()?'Something due':''), o=times(r); if(!t) return null;
+o.t=t; o.i=typeof r.i==='string'&&/^[a-z0-9]{1,12}$/.test(r.i)?r.i:newId(); o.x=r.x?1:0; o.o=r.o?1:0; o.k=typeof r.k==='string'?r.k.slice(0,160):''; o.m=/^[\d:|-]{10,40}$/.test(r.m)?String(r.m):''; o.n=r.n&&realDay(r.n.d)?times(r.n):null; o.a=typeof r.a==='string'?titleKey(r.a.slice(0,80)):''; o.s=null; if(r.s&&realDay(r.s.d)&&clClean(r.s.t)){ o.s=times(r.s); o.s.t=clClean(r.s.t); } return o; }
+function parse(text){ try { var a=JSON.parse(text||'[]'), ids={}; return Array.isArray(a)?a.slice(0,200).map(function(c){ return {n:clClean(c&&c.n,40),r:(Array.isArray(c&&c.r)?c.r:[]).slice(0,3000).map(row).filter(function(r){ if(!r) return false; if(ids[r.i]) r.i=newId(); ids[r.i]=1; return true; })}; }).filter(function(c){ return c.r.length; }):[]; } catch(e){ return []; } }
+function text(){ return JSON.stringify(C.map(function(c){ return {n:c.n,r:c.r.map(function(r){ var o={i:r.i,t:r.t,d:r.d}; ['e','at','to','w','x','o','k','m','n','a','s'].forEach(function(k){ if(r[k]) o[k]=r[k]; }); return o; })}; })); }
+function sync(){ if(!kept) return false; try { var now=localStorage.getItem(KEY); if(now===seen) return false; seen=now; reads++; stale=true; C=parse(now); before=null; say(''); return true; } catch(e){ kept=false; return false; } }
+function store(){ C=C.filter(function(c){ return c.r.length; }); try { if(C.length) localStorage.setItem(KEY,text()); else localStorage.removeItem(KEY); kept=true; seen=localStorage.getItem(KEY); } catch(e){ kept=false; } address(); }
+function address(){ if(!$('come').hidden) return; if(app) hold(carry()); else try { history.replaceState(null,'',location.href.split('#')[0]); } catch(e){} }
+function change(words,go){ sync(); var was=text(); go(); store(); before=was; draw(); say(words,true); }
+function say(words,undo){ $('said').textContent=words||''; $('undo').hidden=!(undo&&before!==null); $('saidbar').className=words?'saidbar':'saidbar off'; clearTimeout(sayT);
+if(words&&C.length) sayT=setTimeout(function(){ if(!$('saidbar').contains(document.activeElement)) say(''); },15000); } // it sits over the list, so it goes by itself; not after the list was emptied
+function live(id){ for(var i=0;i<C.length;i++) for(var j=0;j<C[i].r.length;j++) if(C[i].r[j].i===id) return {c:C[i],r:C[i].r[j]}; return null; }
+
+function sig(w){ return [w.d,w.e,w.at,w.to].join('|'); }
+function twin(c,r,w){ return c.r.some(function(h){ return h!==r&&titleKey(h.t)===titleKey(r.t)&&!differs(h,w)&&h.at===w.at; }); }
+function find(n){ var k=courseKey(n); return C.filter(function(c){ return courseKey(c.n)===k; })[0]; }
+function course(n){ var c=find(n); if(!c){ c={n:n,r:[]}; C.push(c); } return c; }
+function calName(c,r){ return (c.n?c.n+': ':'')+r.t+(r.w?' (check the date)':''); }
+function calKey(c,r){ return r.k||(c.n?c.n+': ':'')+r.t+r.d; }
+function pin(c,r){ r.k=calKey(c,r); }
+function differs(h,w){ return h.d!==w.d||!!(w.at&&h.at&&h.at!==w.at)||(h.e!==w.e&&!(h.e&&!w.e&&addDays(h.d,63)<h.e)); }
+function alike(a,b){ var w=function(t){ return t.toLowerCase().replace(/\([0-9.]+%\)/g,'').match(/[a-z0-9\u00e0-\u024f]+/g)||[]; }, x=w(a), y=w(b), inside=function(p,q){ return p.length>0&&p.every(function(t){ return q.indexOf(t)>=0; }); }; return inside(x,y)||inside(y,x); }
+function add(name,rows){ var c=course(name), out={fresh:0,ask:0,timed:0,full:0}, used={}, left=[];
+var take=function(h,w){ used[h.i]=1; if(w.x) h.x=1; if(differs(h,w)){ if(h.m===sig(w)) return; if(!h.n||differs(h.n,w)) h.n=times(w); out.ask++; } else if(!h.at&&w.at){ h.at=w.at; h.to=w.to; out.timed++; } };
+var free=function(test){ return c.r.filter(function(h){ return !used[h.i]&&test(h); }); };
+rows=rows.map(row).filter(Boolean); [function(h,w){ return !differs(h,w)&&h.at===w.at; },function(h,w){ return h.d===w.d; }].forEach(function(near){ left=[]; rows.forEach(function(w){ var k=titleKey(w.t), h=free(function(h){ return near(h,w)&&titleKey(h.t)===k; })[0]; if(h) take(h,w); else left.push(w); }); rows=left; });
+var again=left; left=[]; again.forEach(function(w){ var k=titleKey(w.t), mine=free(function(h){ return !h.x&&last(h)>=today&&titleKey(h.t)===k; }), twins=again.filter(function(x){ return titleKey(x.t)===k; });
+if(k&&mine.length===1&&twins.length===1) take(mine[0],w); else left.push(w); });
+left=left.filter(function(w){ var k=titleKey(w.t), h=w.at&&free(function(h){ return h.d===w.d&&h.at===w.at&&(h.a===k||alike(h.t,w.t)); })[0]; if(!h) return true; used[h.i]=1; if(w.x) h.x=1; if(h.a!==k&&!(h.s&&titleKey(h.s.t)===k)){ h.s=times(w); h.s.t=w.t; out.ask++; } return false; });
+left.forEach(function(w){ if(c.r.length>=FULLUP){ out.full++; return; } w.i=newId(); c.r.push(w); used[w.i]=1; out.fresh++; });
+return out; }
+
+function carry(){ var codes=[], more=[]; C.forEach(function(c){ var all=c.r.filter(function(r){ return !r.x; }).sort(function(a,b){ return a.d<b.d?-1:a.d>b.d?1:0; }); for(var i=0;i<all.length;i+=250){ var left=all.slice(i,i+250), u=classLink(c.n,left.map(function(r){ return r.e&&addDays(r.d,63)<r.e?{t:r.t,d:r.d,e:r.e,w:1}:r; })); if(!u) continue; left.forEach(function(r){ var far=r.e&&addDays(r.d,63)<r.e; if(r.o||far) more.push([codes.length,titleKey(clClean(r.t)),r.d,r.o?1:0,far?r.e:''].concat(far?[r.w?0:1]:[])); }); codes.push(u.split('#c=')[1]); } });
+return location.href.split('#')[0]+(codes.length?'#c='+codes.join('.')+pack(more):''); }
+function pack(more){ return more.length?'&x='+btoa(unescape(encodeURIComponent(JSON.stringify(more)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''):''; }
+function unpack(h){ var m=/&x=([\w-]+)/.exec(h), a=[]; try { a=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/'))))); } catch(e){} return Array.isArray(a)?a.filter(Array.isArray):[]; }
+function extras(h,got){ try { unpack(h).forEach(function(x){ var g=got[x[0]], done=false; if(g) g.rows.forEach(function(r){ if(titleKey(r.t)===x[1]&&r.d===x[2]){ if(x[3]) r.o=1; if(!done&&!r.at&&!r.e&&(x[5]==null||r.w)&&realDay(x[4])&&x[4]>r.d&&x[4]<=addDays(r.d,366)){ done=true; r.e=x[4]; if(x[5]) r.w=''; } } }); }); } catch(e){} }
+function arrive(look){ var h=location.hash||'', m=/^#c=([\w.-]+)/.exec(h), note=null; if(!/^#c=/.test(h)) return; $('come').hidden=true;
+var own=document.querySelector('link[rel=canonical]'); if(own) own.remove(); // or an iPhone's Share button drops the dates in the address
+var codes=m?m[1].replace(/\.+$/,'').split('.').slice(0,100):[], got=codes.map(classRead), good=got.filter(Boolean); extras(h,got); try { note=JSON.parse(sessionStorage.getItem('ss-keep')||'null'); sessionStorage.removeItem('ss-keep'); } catch(e){}
+if(!good.length){ address(); along(); return say('That link didn\u2019t come through whole. Some chats cut long links, so ask for it again.'); }
+var cut=good.length<got.length?' One course didn\u2019t come through whole.':'', by={};
+good=good.filter(function(g){ var k=courseKey(g.course); if(!by[k]) return by[k]=g; g.rows.forEach(function(w){ var h=by[k].rows.filter(function(h){ return h.d===w.d&&titleKey(h.t)===titleKey(w.t)&&(!h.at||!w.at||h.at===w.at); })[0]; if(!h) by[k].rows.push(w); else if(!h.at&&w.at){ h.at=w.at; h.to=w.to; } }); return false; });  // a long course comes as several codes, and a list with a classmate's link beside it says some dates twice
+if(note&&m&&note.c===m[1]&&Array.isArray(note.r)) return keep([{course:good[0].course,rows:note.r}].concat(Array.isArray(note.m)?note.m:[]),'');  // m: the other courses added there
+sync(); var news=good.filter(function(g){ var c=find(g.course); return !c||g.rows.map(row).some(function(w){ return w&&!c.r.some(function(r){ return titleKey(r.t)===titleKey(w.t)&&(!differs(r,w)&&(r.at||!w.at)||r.n&&!differs(r.n,w)||r.m===sig(w))||!!w.at&&r.d===w.d&&r.at===w.at&&(r.a===titleKey(w.t)||!!r.s&&titleKey(r.s.t)===titleKey(w.t)); }); }); });
+if(stale) draw(); if(!news.length){ address(); along(); if(!app) say('You already have all of these.'); return; }
+var n=0, ul=$('come-list'); ul.textContent=''; good.forEach(function(g){ g.rows.forEach(function(r){ n++; var li=el('li'); li.appendChild(el('b',null,r.t)); li.appendChild(el('span',null,(good.length>1&&g.course?g.course+' \u00b7 ':'')+when(r))); if(r.w) li.appendChild(el('span','flag',UNSURE)); ul.appendChild(li); }); });
+$('come-t').textContent=(good.length===1?(good[0].course||'One course'):plural(good.length,'course'))+': '+plural(n,'date'); $('come-why').textContent='From the link you opened.'+cut; $('come-keep').textContent=C.length?'Add to my list':'Keep these in my list'; $('come').hidden=false; along();
+come=function(){ keep(good,cut); }; if(look===true){ if($('come').scrollIntoView) $('come').scrollIntoView({block:'start'}); $('come-t').focus(); } }
+function keep(good,cut){ var o={fresh:0,ask:0,timed:0,full:0}, one=good.length===1?(good[0].course||'the list'):plural(good.length,'course'), words=[]; sync(); $('come').hidden=true; var was=text();
+good.forEach(function(g){ var x=add(g.course,g.rows); for(var k in o) o[k]+=x[k]; }); store(); draw(); before=was;
+if(o.fresh) words.push('Kept '+plural(o.fresh,'date')+' from '+(good.length===1&&school({n:one})?one.replace(/ dates$/,''):one)+'.'); if(o.timed) words.push('Added a time to '+plural(o.timed,'date')+'.'); if(o.ask) words.push(plural(o.ask,'date')+(o.ask===1?' is':' are')+' different from yours. Pick below.'); if(o.full) words.push(plural(o.full,'date')+' didn\u2019t fit.');
+say((words.join(' ')||'You already have all of these.')+(cut||''),o.fresh+o.ask+o.timed>0);
+$('tocal').hidden=!(o.fresh+o.timed)||!C.length; $('tocal-go').textContent=$('cal').textContent;  // what's missing right after Keep, and the press that fixes it
+if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(function(){}); if($('top').scrollIntoView) $('top').scrollIntoView({block:'start'}); home(); }
+function home(){ (C.length?$('out'):$('empty').querySelector('a')).focus(); }
+
+function item(c,r){ var id=r.i, li=el('li',r.x?'is-done':null), tick=el('input'), words=el('label'), w=el('span'), dot=el('i','dot dot'+(C.indexOf(c)%6)), fix=el('button','fix','Fix'), box=el('div','edit'), was='', at=0, name=r.t;
+tick.type='checkbox'; tick.id='r'+id; tick.checked=!!r.x; tick.setAttribute('aria-label','Done: '+r.t+(c.n?', '+c.n:'')+', '+when(r)+(r.w&&!r.x?'. '+UNSURE:'')); words.htmlFor=tick.id; dot.setAttribute('aria-hidden','true'); w.appendChild(dot); w.appendChild(document.createTextNode((c.n?c.n+' \u00b7 ':'')+when(r))); words.appendChild(el('b',null,r.t)); words.appendChild(w); if(r.w&&!r.x) words.appendChild(el('span','flag',UNSURE));
+tick.addEventListener('change',function(){ var other=sync(), x=live(id); if(!x) return draw(); x.r.x=tick.checked?1:0; li.className=x.r.x?'is-done':''; before=null; reads++; store(); say(''); if(other){ draw(); var t=$('r'+id); if(t) t.focus(); } else { top(); asks(); } });
+fix.setAttribute('aria-label','Fix '+r.t); fix.setAttribute('aria-expanded','false'); fix.setAttribute('data-row',id); box.hidden=true;
+var put=function(k,v){ sync(); var x=live(id), n; if(!x) return draw(); c=x.c; r=x.r; pin(c,r); if(k==='t') r.t=clClean(v)||name; if(k==='e'&&realDay(v)) r.e=v>r.d?v:''; if(k==='d'&&realDay(v)&&v!==r.d){ if(r.e){ r.e=addDays(r.e,Math.round((new Date(v+'T12:00:00Z')-new Date(r.d+'T12:00:00Z'))/864e5)); var f=$('r'+id+'e'); if(f) f.value=r.e; } r.d=v; r.w=0; r.n=null; } if(k==='at'&&(!v||HM.test(v))&&v!==r.at){ r.at=v; r.to=v&&r.to>v?r.to:''; r.n=null; } if(k==='w'){ r.w=0; }
+if(k==='c'&&courseKey(v)!==courseKey(c.n)){ n=course(clClean(v,40)); c.r.splice(c.r.indexOf(r),1); n.r.push(r); } before=null; store(); top(); asks(); say(''); [].forEach.call(document.querySelectorAll('.send'),function(b){ b.hidden=true; }); };
+fix.addEventListener('click',function(){ if(!box.hidden){ var f=$('r'+id+'c'); if(f&&clClean(f.value,40)!==c.n) put('c',f.value); sync(); var moved=reads===at&&text()!==was; draw(); if(moved){ before=was; say('Changed '+(live(id)||{r:r}).r.t+'.',true); } focusRow(id); return; }
+sync(); if(document.querySelector('#list .edit:not([hidden])')||stale){ draw(); focusRow(id); var again=document.querySelector('[data-row="'+id+'"]'); if(again) again.click(); return; }
+var x=live(id); if(!x) return draw(); c=x.c; r=x.r; name=r.t; was=text(); at=reads; fix.textContent='Done'; fix.setAttribute('aria-label','Done with '+r.t); fix.setAttribute('aria-expanded','true'); box.hidden=false; box.textContent='';
+if(r.w){ var sure=el('button','ghost','This date is right'); sure.addEventListener('click',function(){ put('w'); sure.hidden=true; var f=words.querySelector('.flag'); if(f) f.hidden=true; fix.focus(); }); box.appendChild(sure); }
+fields(box,'r'+id,{t:r.t,d:r.d,at:r.at,e:r.e,c:c.n},put);
+var g=el('a','linkbtn','Put it in Google Calendar'), x2=el('button','linkbtn','Remove'), line=el('p','why'), aim=function(){ var y=live(id); if(y) g.href=googleLink({t:calName(y.c,y.r),d:y.r.d,e:y.r.e,at:y.r.at,to:y.r.to}); }; aim(); g.target='_blank'; g.rel='noopener'; g.addEventListener('click',aim); x2.setAttribute('aria-label','Remove '+r.t);
+x2.addEventListener('click',function(){ change('Removed '+r.t+'.',function(){ var y=live(id); if(y) y.c.r.splice(y.c.r.indexOf(y.r),1); }); $('undo').focus(); }); line.appendChild(x2); line.appendChild(g); box.appendChild(line); });
+li.appendChild(tick); li.appendChild(words); li.appendChild(fix); li.appendChild(box); return li; }
+function focusRow(id){ var f=document.querySelector('[data-row="'+id+'"]'); if(!f) return home(); var d=f.closest('details'); if(d) d.open=true; f.focus(); }
+function fields(box,id,v,put){ var one=function(type,name,k,to){ var d=el('div'), l=el('label',null,name), f=el('input'); f.type=type; f.id=id+k; f.value=v[k]||''; l.htmlFor=f.id; f.autocomplete='off'; if(k==='c') f.setAttribute('list','courses'); else f.addEventListener('input',function(){ put(k,f.value); }); f.addEventListener('change',function(){ put(k,f.value); }); d.appendChild(l); d.appendChild(f); to.appendChild(d); return f; };
+var first=one('text','What it is','t',box), two=el('div','two'); one('date','Date','d',two); if(v.e) one('date','Last day','e',two); else one('time','Time, if any','at',two); box.appendChild(two); one('text','Course','c',box); return first; }
+function googleLink(x){ var c=function(d){ return d.replace(/-/g,''); }, t=function(h){ return 'T'+h.replace(':','')+'00'; }; return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.t)+'&dates='+(x.at ? c(x.d)+t(x.at)+'/'+c(x.d)+t(x.to||x.at) : c(x.d)+'/'+c(addDays(x.e||x.d,1))); }
+
+function all(){ var a=[]; C.forEach(function(c){ c.r.forEach(function(r){ a.push([c,r]); }); }); return a.sort(function(a,b){ var x=a[1], y=b[1]; return x.d<y.d?-1:x.d>y.d?1:(x.at||'99')<(y.at||'99')?-1:(x.at||'99')>(y.at||'99')?1:0; }); }
+function sunday(){ var g=new Date(today+'T12:00:00Z').getUTCDay(); return addDays(today,(7-g)%7); }
+function group(r){ var d=r.d<today?today:r.d, sun=sunday(); if(r.x) return 'Done'; if(last(r)<today) return 'Before today'; if(d===today) return 'Today'; if(d===addDays(today,1)) return 'Tomorrow'; if(d<=sun) return 'This week'; if(d<=addDays(sun,7)) return 'Next week'; return FULL[+d.slice(5,7)-1]+(d.slice(0,4)===today.slice(0,4)?'':' '+d.slice(0,4)); }
+function heaviest(big){ if(!big) return ''; var hot=big.weeks.reduce(function(a,w){ return w.score>a.score?w:a; },{score:big.weeks.filter(function(w){ return w.start===big.start; })[0].score,start:big.start}), end=addDays(hot.start,6);
+if(hot.start===big.start) return big.start>today ? 'Your heaviest week is '+worstWeekWords(big).dates+', with '+plural(big.rows.length,'thing')+' due.' : '';
+var it=term.filter(function(r){ return r.d>=hot.start&&r.d<=end; })[0]; return it&&hot.start>today ? 'Your heaviest week is '+worstWeekWords({start:hot.start,end:end,rows:[it],kinds:{}}).dates+': '+(it.c?it.c+' ':'')+it.t+'.' : ''; }
+function top(){ var n=new Date(), now=('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2), sun=sunday(), big=null, a=all().filter(function(x){ var r=x[1]; return !r.x&&last(r)>=today&&!(last(r)===today&&r.at&&(r.to||r.at)<now); }), week=a.filter(function(x){ return x[1].d<=sun&&!school(x[0]); }).length, next=a[0];
+$('out').textContent= !C.length ? '' : week ? plural(week,'thing')+' left this week' : a.some(function(x){ return x[1].d<=sun; }) ? 'No work due this week' : a.length ? 'Nothing left this week' : 'Nothing left on your list';
+$('next-up').textContent= next ? 'Next: '+next[1].t+(next[0].n&&!school(next[0])?' for '+next[0].n:'')+', '+(next[1].d<=today?'today':next[1].d===addDays(today,1)?'tomorrow':nice(next[1].d))+(next[1].at?' at '+h12(next[1].at):'')+'.' : C.length ? 'Add your next course when you have it.' : '';
+term=a.filter(function(x){ return !school(x[0]); }).map(function(x){ return {c:x[0].n,t:x[1].t,d:x[1].d,e:x[1].e}; }); try { big=worstWeek(term); } catch(e){}
+along(); $('pic').hidden=!big; $('pic-make').hidden=false; $('pic-out').hidden=true; $('busy').textContent=heaviest(big); $('busy').hidden=!$('busy').textContent; }
+function fold(key,open){ var d=el('details','fold'); d.setAttribute('data-fold',key); d.open=!!open[key]; return d; }
+function rows(open){ var box=$('list'), groups={}, order=[]; all().forEach(function(x){ var g=group(x[1]); if(!groups[g]){ groups[g]=[]; order.push(g); } groups[g].push(x); });
+var ul=function(g){ var u=el('ul','found'); groups[g].forEach(function(x){ u.appendChild(item(x[0],x[1])); }); return u; }, folded=function(g,words){ if(!groups[g]) return; var d=fold(g,open); d.appendChild(el('summary',null,words(groups[g].length))); d.appendChild(ul(g)); box.appendChild(d); };
+box.textContent=''; folded('Before today',function(n){ return plural(n,'thing')+' from before today'; }); order.forEach(function(g){ if(g==='Done'||g==='Before today') return; box.appendChild(el('h2','when',g)); box.appendChild(ul(g)); }); folded('Done',function(n){ return 'Done ('+n+')'; }); }
+function asks(){ var ul=$('asks'); ul.textContent=''; all().forEach(function(x){ var c=x[0], r=x[1], s=r.s; if(!s||r.x) return; var li=el('li'), same=el('button','ghost','Same thing'), two=el('button','ghost','Keep both');
+li.appendChild(el('b',null,(c.n?c.n+': ':'')+r.t)); li.appendChild(el('span',null,'The new list has '+s.t+', '+when(s)+'. Is that the same thing?')); same.setAttribute('aria-label',r.t+' and '+s.t+' are the same thing'); two.setAttribute('aria-label','Keep both '+r.t+' and '+s.t);
+[[same,'Kept as '+r.t+'.',function(y){ y.r.a=titleKey(y.r.s.t); }],[two,'Kept both.',function(y){ y.c.r.push(row(y.r.s)); }]].forEach(function(b){ b[0].addEventListener('click',function(){ change(b[1],function(){ var y=live(r.i); if(!y||!y.r.s) return; b[2](y); y.r.s=null; }); var f=$('asks').querySelector('button'); if(f) f.focus(); else home(); }); li.appendChild(b[0]); }); ul.appendChild(li); });
+all().forEach(function(x){ var c=x[0], r=x[1], n=r.n; if(!n||r.x) return; var li=el('li'), use=el('button','ghost','Use '+(n.d!==r.d?nice(n.d):n.at&&n.at!==r.at?h12(n.at):n.e?'to '+nice(n.e):nice(n.d)+' only')), two=el('button','ghost','Keep both'), no=el('button','linkbtn','Keep mine');
+li.appendChild(el('b',null,(c.n?c.n+': ':'')+r.t)); li.appendChild(el('span',null,'You have '+when(r)+'. The new list says '+when(n)+'.')); if(n.w) li.appendChild(el('span','flag','Whoever made that list wasn\u2019t sure of it.')); use.setAttribute('aria-label',use.textContent+' for '+r.t); two.setAttribute('aria-label','Keep both dates for '+r.t); no.setAttribute('aria-label','Keep my date for '+r.t);
+var press=function(b,words,go){ b.addEventListener('click',function(){ change(words,function(){ var y=live(r.i); if(y&&y.r.n) go(y.c,y.r,y.r.n); }); var f=$('asks').querySelector('button'); if(f) f.focus(); else home(); }); li.appendChild(b); };
+press(use,'Moved '+r.t+' to '+when({d:n.d,e:n.e,at:n.e?'':n.at||r.at,to:n.at?n.to:r.to})+'.',function(c,r,n){ if(twin(c,r,n)){ r.n=null; return; } pin(c,r); r.d=n.d; r.e=n.e; if(n.at||n.e){ r.at=n.at; r.to=n.to; } r.w=n.w; r.n=null; });
+press(two,'Kept both dates for '+r.t+'.',function(c,r,n){ var o=row({t:r.t,d:n.d,e:n.e,at:n.at,to:n.to,w:n.w}); if(!twin(c,r,n)) c.r.push(o); r.n=null; });
+press(no,'Kept your date for '+r.t+'.',function(c,r,n){ r.m=sig(n); r.n=null; }); ul.appendChild(li); }); $('ask').hidden=!ul.children.length; }
+function opened(){ var o={}; [].forEach.call(document.querySelectorAll('[data-fold]'),function(d){ if(d.open) o[d.getAttribute('data-fold')]=1; }); return o; }
+function draw(){ if(!C.length) $('tocal').hidden=true; stale=false; var open=opened(), mine=$('mine'), opts=$('courses'); today=localToday(); C.sort(function(a,b){ return a.n<b.n?-1:a.n>b.n?1:0; }); rows(open); asks();
+opts.textContent=mine.textContent=''; C.forEach(function(c,i){ if(c.n){ var o=el('option'); o.value=c.n; opts.appendChild(o); } mine.appendChild(card(c,i,open)); });
+$('empty').hidden=!!C.length; $('full').hidden=$('after-list').hidden=!C.length; document.querySelector('.lead').hidden=!!C.length; $('notkept').hidden=kept; var clears=ios&&!app&&!navigator.standalone&&kept; $('clears').hidden=$('was-here').hidden=!clears; $('steps-box').hidden=true; top(); }
+
+function card(c,i,open){ var d=fold('c '+courseKey(c.n),open), s=el('summary'), name=document.createTextNode(''), send=el('button','ghost','Send these to my class'), pick=el('div','send'), out=el('button','linkbtn','Remove this course'), said=el('p','why'), lab=el('label',null,'Course name'), f=el('input');
+var title=function(){ name.nodeValue=(c.n||'No course')+' \u00b7 '+plural(c.r.length,'date'); send.setAttribute('aria-label','Send '+(c.n||'these dates')+' to my class'); }; title(); said.setAttribute('role','status'); s.appendChild(el('i','dot dot'+(i%6))); s.appendChild(name); f.id='n'+i; lab.htmlFor=f.id; f.value=c.n; f.autocomplete='off'; send.setAttribute('aria-expanded','false'); pick.hidden=true; send.hidden=school(c);
+var rename=function(){ var v=clClean(f.value,40), was; sync(); c=find(c.n)||c; if(v===c.n) return stale?draw():0; var to=find(v); if(to&&to!==c) return change('Joined with '+to.n+'.',function(){ var from=c.r; c.r=[]; add(to.n,from); }); was=text(); c.r.forEach(function(r){ pin(c,r); }); c.n=v; store(); before=was; title(); d.setAttribute('data-fold','c '+courseKey(v)); rows(opened()); asks(); top(); said.textContent=''; say('Renamed to '+(v||'no course')+'.',true); }; f.addEventListener('change',rename);
+send.addEventListener('click',function(){ if(clClean(f.value,40)!==c.n) rename(); if(!d.isConnected) return; if(sync()||stale){ draw(); var k=document.querySelector('[data-fold="c '+courseKey(c.n)+'"] .ghost'); if(k) k.click(); return; } c=find(c.n)||c; if(!c.n){ said.textContent='Give it a course name first.'; f.focus(); return; } if(!pick.hidden){ pick.hidden=true; send.setAttribute('aria-expanded','false'); return; }
+var list=c.r.filter(function(r){ return last(r)>=today; }).sort(function(a,b){ return a.d<b.d?-1:a.d>b.d?1:0; }), ul=el('ul','found'), go=el('button','go'), ticks=[], n=function(){ return ticks.filter(function(t){ return t[0].checked; }).map(function(t){ return t[1]; }); }, count=function(){ var k=n().length; go.textContent=k?'Send '+plural(k,'date'):'Tick a date to send'; go.disabled=!k; };
+if(!list.length){ said.textContent='All of these have passed.'; return; }
+pick.textContent=''; list.forEach(function(r){ var li=el('li'), t=el('input'), l=el('label'); t.type='checkbox'; t.id='s'+r.i; l.htmlFor=t.id; t.checked=!r.o; l.appendChild(el('b',null,r.t)); l.appendChild(el('span',null,when(r))); var note=r.o?'You added this one.':r.n?'Another list has '+when(r.n)+'.':r.w?UNSURE:r.e&&addDays(r.d,63)<r.e?'Only its first day fits in the link.':''; if(note) l.appendChild(el('span','flag',note)); t.addEventListener('change',count); ticks.push([t,r]); li.appendChild(t); li.appendChild(l); ul.appendChild(li); });
+go.addEventListener('click',function(){ var all=n(), picked=classOpen(all), k=Math.min(picked.length,250), course=c.n, own=ownSaid(all,picked); if(!k){ said.textContent=own.slice(1); return; } pass({text:course+' due date'+(k===1?'':'s')+', double check '+(k===1?'it':'them')+' tho '+classLink(course,picked.map(function(r){ return {t:r.t,d:r.d,e:r.e,at:r.at,to:r.to,w:r.w||r.n||r.e&&addDays(r.d,63)<r.e?1:''}; }))},go,said,'Thanks for helping your class.'+own,'Paste it in your group chat.'+own); });
+count(); pick.appendChild(ul); pick.appendChild(go); pick.hidden=false; send.setAttribute('aria-expanded','true'); said.textContent=''; });
+out.addEventListener('click',function(){ change('Removed '+(c.n||'those dates')+'.',function(){ var y=find(c.n); if(y) C.splice(C.indexOf(y),1); }); $('undo').focus(); });
+d.appendChild(s); d.appendChild(send); d.appendChild(pick); d.appendChild(said); d.appendChild(lab); d.appendChild(f); d.appendChild(out); return d; }
+function pass(what,btn,said,thanks,paste){ var copy=function(){ var bad=function(){ var f=$('by-hand'); if(!f){ f=el('textarea'); f.id='by-hand'; f.readOnly=true; f.setAttribute('aria-label','Copy this'); } said.parentNode.insertBefore(f,said.nextSibling); f.value=what.text; if(byHand(f)){ f.parentNode.removeChild(f); btn.focus(); btn.textContent='Copied'; said.textContent=paste; } else said.textContent='Copy this. '+paste; }; if(!navigator.clipboard) return bad(); navigator.clipboard.writeText(what.text).then(function(){ btn.textContent='Copied'; said.textContent=paste; },bad); };
+if((ios||android)&&navigator.share) navigator.share(what).then(function(){ said.textContent=thanks; },function(e){ if(!e||e.name!=='AbortError') copy(); }); else copy(); }
+
+var picture=null, canPic=false;
+function picDraw(){ var eg=typeof demo!=='undefined'&&demo, c=document.createElement('canvas'), w=worstWeek(term), s; if(!w) return; drawWorstWeek(c,w,{codes:$('pic-codes').checked,example:eg}); s=worstWeekWords(w); $('pic-img').src=c.toDataURL('image/png'); $('pic-img').alt=(eg?'An example. ':'')+'My worst week this term: '+s.dates+', '+s.count+'.'; picture=null;
+if(c.toBlob) c.toBlob(function(b){ try { picture=new File([b],'my-worst-week.png',{type:'image/png'}); } catch(e){} },'image/png'); }
+$('pic-make').addEventListener('click',function(){ picDraw(); $('pic-out').hidden=false; this.hidden=true; $('pic-t').textContent='Here it is. Send it, and see whose is worse.'; var can=false; try { can=(ios||android)&&!!navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.png',{type:'image/png'})]}); } catch(e){}
+$('pic-send').textContent=can?'Share the picture':'Save the picture'; $('pic-send').hidden=!!app&&!can; $('pic-hold').hidden=!app||can; canPic=can; });
+$('pic-send').addEventListener('click',function(){ if(canPic&&picture){ navigator.share({files:[picture]}).catch(function(){}); return; } var a=document.createElement('a'); a.href=$('pic-img').src; a.download='my-worst-week.png'; document.body.appendChild(a); a.click(); a.remove(); });
+$('pic-codes').addEventListener('change',picDraw);
+
+$('come-keep').addEventListener('click',function(){ if(come) come(); });
+$('come-no').addEventListener('click',function(){ $('come').hidden=true; address(); along(); home(); });
+$('undo').addEventListener('click',function(){ var back=before; if(back===null) return; if(sync()){ draw(); say('Your list changed in another tab, so there\u2019s nothing to undo here.'); return; } C=parse(back); before=null; store(); draw(); say('Put back.'); home(); });
+var adding=null;
+$('one').addEventListener('click',function(){ var box=$('new'), b=this; box.hidden=!box.hidden; b.setAttribute('aria-expanded',String(!box.hidden)); if(box.hidden) return; if(adding){ $('new-t').focus(); return; }
+var v=adding={t:'',d:'',at:'',c:''}; box.textContent=''; var first=fields(box,'new-',v,function(k,x){ v[k]=x; }), ok=el('button','go','Add it'), said=el('p','why'); said.setAttribute('role','status'); if(C.length===1){ v.c=C[0].n; $('new-c').value=v.c; }
+ok.addEventListener('click',function(){ ['t','d','at','c'].forEach(function(k){ v[k]=$('new-'+k).value; }); var t=clClean(v.t), n=clClean(v.c,40), c; if(!t){ said.textContent=v.t.trim()?'Use letters or numbers in the name.':'Give it a name.'; $('new-t').focus(); return; } if(!realDay(v.d)){ said.textContent='Pick its date.'; $('new-d').focus(); return; }
+sync(); c=find(n); if(c&&c.r.some(function(r){ return r.d===v.d&&titleKey(r.t)===titleKey(t)&&r.t===t; })){ said.textContent='That one is already on your list.'; if(stale) draw(); return; } if(c&&c.r.length>=FULLUP){ said.textContent='That course is full.'; return; }
+box.hidden=true; adding=null; b.setAttribute('aria-expanded','false'); v.o=1; change('Added '+t+'.',function(){ course(n).r.push(row(v)); }); b.focus(); }); box.appendChild(ok); box.appendChild(said); first.focus(); });
+$('paste-go').addEventListener('click',function(){ var m=/#c=[\w.-]+(?:&x=[\w-]+)?/.exec($('paste-in').value), said=$('paste-said'); if(!m){ said.textContent='That doesn\u2019t look like a class link. Copy the whole link from your chat, right to its end.'; return; } said.textContent=''; $('paste-in').value=''; $('paste').open=false; try { history.replaceState(null,'',location.href.split('#')[0]+m[0]); } catch(e){ location.hash=m[0]; return; } arrive(true); });
+$('tocal-go').addEventListener('click',function(){ $('cal').click(); });
+$('cal').addEventListener('click',function(){ $('tocal').hidden=true; if(sync()) draw(); address(); var list=all().filter(function(x){ return !x[1].x&&last(x[1])>=today; }).map(function(x){ var r=x[1]; return {t:calName(x[0],r),k:calKey(x[0],r),d:r.d,e:r.e,at:r.at,to:r.to,n:NOTE}; }), ol=$('steps'), steps; if(!list.length) return say('There\u2019s nothing left to save.');
+var gone=!!app&&goOut(leaving()); if(!app) icsSave('my-due-dates.ics',list); steps= app ? [(gone?'Didn\u2019t open? ':'')+escapeHow(),'Press Keep there, then Save to my calendar. Your list comes along.'] : ios ? ['Press Download if your iPhone asks.','Open the file: tap the download arrow in your browser, or open the Files app and look in Downloads.','Press Add All.'] : android ? ['Press Open when the download finishes, or find it in Downloads.','Pick your calendar and let it add the events. If it can\u2019t open the file, press Fix on a date and put it in Google Calendar from there.'] : null;
+noFile($('no-file'),leaving); $('steps-h').textContent= app ? 'Finish in '+REAL : steps ? 'Now open the file' : 'Your file is in Downloads'; ol.textContent=''; (steps||[]).forEach(function(x){ ol.appendChild(el('li',null,x)); }); ol.hidden=!steps; $('how').hidden=!!steps; $('copy-note').hidden=!!app; $('steps-box').hidden=false; $('steps-h').focus(); });
+$('move').addEventListener('click',function(){ if(sync()) draw(); var url=carry(), how='Open it on your other device and press Keep.'; if(url.indexOf('#')<0){ $('move-said').textContent='There\u2019s nothing left on your list to send.'; return; } pass({text:url},this,$('move-said'),how,how+' It holds your courses and what\u2019s left to do, so keep it to yourself.'); });
+$('clear').addEventListener('click',function(){ change('Your list is empty.',function(){ C=[]; }); $('undo').focus(); });
+$('copy-me').addEventListener('click',function(){ if(sync()) draw(); var url=carry(), how='Send it to yourself, in Messages or Notes. Opening it brings your list back.'; if(url.indexOf('#')<0){ $('copy-me-said').textContent='There\u2019s nothing left on your list to send.'; return; } pass({text:url},this,$('copy-me-said'),how,how); });
+if(app){ $('inapp').hidden=false; var here=leaving; $('cal').textContent=$('tocal-go').textContent=GO; INAPP=INAPP.replace('can\u2019t save to your calendar','can forget your list'); $('inapp-t').textContent=INAPP+(wayOut(here())?'':escapeHow()); $('inapp-go').textContent='Open in '+REAL;
+outLink($('inapp-go'),here,function(){ $('inapp-t').textContent=INAPP+'Didn\u2019t open? '+escapeHow(); }); $('inapp-copy').addEventListener('click',function(){ var url=here(), b=this, where='Paste it in '+REAL+'.', hand=function(){ pass({text:url},b,$('inapp-said'),'',where); };
+if(!navigator.clipboard) return hand(); navigator.clipboard.writeText(url).then(function(){ b.textContent='Copied'; $('inapp-said').textContent=where; },hand); }); }
+var send=$('send'); if(!$('laptop')) {} else if(send&&!send.hidden) $('laptop').addEventListener('click',function(e){ e.preventDefault(); send.click(); }); else $('laptop').textContent='Get the free app';
+if($('laptop')&&send&&!send.hidden) $('laptop').textContent=send.textContent;
+
+window.ssFresh=function(){ if(sync()) draw(); };
+function fresh(){ if(document.querySelector('#list .edit:not([hidden]), .send:not([hidden])')) return; if(sync()||stale||localToday()!==today) draw(); }
+window.addEventListener('storage',function(e){ if(e.key===KEY||e.key===null) fresh(); });
+['pageshow','focus'].forEach(function(k){ window.addEventListener(k,fresh); });
+document.addEventListener('visibilitychange',function(){ if(!document.hidden) fresh(); });
+window.addEventListener('hashchange',function(){ arrive(true); });
+sync(); draw(); arrive(); address();
+})();
+</script>
+<script>
+(function () {
+var ok = /^[A-HJ-NP-Z2-9]{8}$/, key = "ss-friend-code", raw = "";
+try {
+var m = /[?&]f=([^&#]*)/.exec(location.search);
+if (m) raw = decodeURIComponent(m[1]).replace(/[^A-Za-z0-9]/g, "").toUpperCase().replace(/^REF(?=.{8}$)/, "");
+if (ok.test(raw)) sessionStorage.setItem(key, raw); else raw = sessionStorage.getItem(key) || "";
+} catch (e) { if (!ok.test(raw)) raw = ""; }
+var h1 = document.querySelector("h1");
+if (!ok.test(raw) || !h1) return;
+var code = "REF-" + raw.slice(0, 4) + "-" + raw.slice(4);
+var box = document.createElement("div");
+box.className = "friend";
+var top = document.createElement("p");
+top.className = "friend-top";
+top.appendChild(document.createTextNode("Your friend's code: "));
+var c = document.createElement("strong");
+c.textContent = code;
+top.appendChild(c);
+var copy = document.createElement("button");
+copy.type = "button";
+copy.className = "friend-copy";
+copy.textContent = "Copy";
+copy.setAttribute("aria-label", "Copy your friend's code");
+var said = document.createElement("span");
+said.className = "friend-said";
+said.setAttribute("role", "status");
+function say(t) { said.textContent = t; }
+copy.onclick = function () {
+var fail = function () { say("Select the code and copy it."); };
+if (!navigator.clipboard) return fail();
+navigator.clipboard.writeText(code).then(function () {
+copy.textContent = "Copied";
+say("Copied " + code);
+setTimeout(function () { copy.textContent = "Copy"; }, 1600);
+}, fail);
+};
+top.appendChild(copy);
+top.appendChild(said);
+var how = document.createElement("p");
+how.className = "small";
+how.textContent = "After you install, enter it in Settings > Plan > Have a friend's code? The app shows what it gives you both while the friend offer runs (18 and older).";
+box.appendChild(top);
+box.appendChild(how);
+var here = document.getElementById("friend-here");
+if (here) here.appendChild(box); else h1.parentNode.insertBefore(box, h1.nextSibling);
+})();
+</script>
+</body>
+</html>

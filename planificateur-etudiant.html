@@ -3,20 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Planificateur étudiant gratuit, sans compte | School Secretary</title>
-<meta name="description" content="Toutes vos échéances et vos examens de Brightspace, Canvas, Moodle, Blackboard ou Sakai au même endroit, sur votre ordinateur. Gratuit, sans compte.">
+<title>Planificateur étudiant gratuit | School Secretary</title>
+<meta name="description" content="Vos échéances de Brightspace, Canvas, Moodle ou Blackboard au même endroit, sur votre ordinateur. Gratuit, sans compte.">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://schoolsecretary.github.io/planificateur-etudiant.html">
+<link rel="alternate" hreflang="en" href="https://schoolsecretary.github.io/free-student-planner.html">
+<link rel="alternate" hreflang="fr" href="https://schoolsecretary.github.io/planificateur-etudiant.html">
+<link rel="alternate" hreflang="x-default" href="https://schoolsecretary.github.io/free-student-planner.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Planificateur étudiant gratuit, sans compte | School Secretary">
-<meta property="og:description" content="Toutes vos échéances et vos examens de Brightspace, Canvas, Moodle, Blackboard ou Sakai au même endroit, sur votre ordinateur. Gratuit, sans compte.">
+<meta property="og:title" content="Planificateur étudiant gratuit">
+<meta property="og:description" content="Vos échéances et vos examens au même endroit. Gratuit.">
+<meta property="og:site_name" content="School Secretary">
 <meta property="og:url" content="https://schoolsecretary.github.io/planificateur-etudiant.html">
 <meta property="og:image" content="https://schoolsecretary.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="School Secretary : toutes vos échéances et tous vos examens, dans une seule liste.">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Est-ce gratuit?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Le forfait gratuit reste pour toujours : les échéances d'aujourd'hui et de la semaine, la liste de vos examens, le fichier et l'abonnement de calendrier, et une mise à jour par jour. Chaque nouvelle installation a aussi toutes les fonctions Pro gratuites pendant 14 jours, sans carte, et l'essai ne devient jamais payant tout seul. Pro coûte 6,99 $ par mois, ou 39 $ une seule fois pour une année scolaire (8 mois, sans renouvellement). Le paiement affiche la devise et les taxes avant que vous payiez."}}, {"@type": "Question", "name": "Faut-il un compte?", "acceptedAnswer": {"@type": "Answer", "text": "Non, aucun compte chez nous."}}, {"@type": "Question", "name": "L'application est-elle en français?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. L'application s'affiche en français quand votre ordinateur est en français."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Est-ce gratuit?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Le forfait gratuit reste pour toujours : les échéances d'aujourd'hui et de la semaine, la liste de vos examens, le fichier et l'abonnement de calendrier, et une mise à jour par jour. Chaque nouvelle installation a aussi toutes les fonctions Pro gratuites pendant 14 jours, sans carte, et l'essai ne devient jamais payant tout seul. Pro coûte 6,99 $ par mois, ou 39 $ une seule fois pour une année scolaire (8 mois, sans renouvellement). Le paiement affiche la devise et les taxes avant que vous payiez."}}, {"@type": "Question", "name": "Faut-il un compte?", "acceptedAnswer": {"@type": "Answer", "text": "Non, aucun compte chez nous. Vous utilisez seulement votre propre compte d'établissement."}}, {"@type": "Question", "name": "L'application est-elle en français?", "acceptedAnswer": {"@type": "Answer", "text": "En partie. Les menus sont en français, mais certaines nouveautés sont encore en anglais."}}]}</script>
 <link rel="icon" href="icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
@@ -27,30 +31,42 @@
   :root { --bg:#121315; --card:#1A1B1E; --ink:#ECEAE6; --ink-2:#C9C7C2; --line:#2A2C31; --accent:#8FA6FF; --accent-ink:#A9BBFF; --accent-soft:#1C2340; --on-accent:#121315; --yes:#7FD3A2; }
 }
 * { box-sizing: border-box; }
-body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 "Segoe UI Variable Text", "Segoe UI Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-main { max-width: 680px; margin: 0 auto; padding: 40px 16px 56px; }
-h1 { display:flex; align-items:center; gap:14px; font-size: 2rem; line-height:1.2; margin: 0 0 8px; font-weight:650; letter-spacing:-0.028em; }
+body { margin:0; background:var(--bg); color:var(--ink); font:1.0625rem/1.55 "Segoe UI Variable Text", "Segoe UI Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap:break-word; }
+main { max-width: 680px; margin: 0 auto; padding: 24px 16px 0; }
+main:focus { outline:none; }
+.skip { position:absolute; left:12px; top:-200px; z-index:10; padding:12px 16px; border-radius:12px; background:var(--card); color:var(--accent-ink); font-weight:650; box-shadow:0 0 0 2px var(--accent); }
+.skip:focus { top:12px; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+.top { width:min(648px, calc(100% - 32px)); margin:0 auto; padding-top:16px; }
+.top nav { display:flex; flex-wrap:wrap; align-items:center; gap:4px 18px; }
+.top a { color:var(--accent-ink); font-weight:600; text-decoration:none; }
+.top a:hover { text-decoration:underline; }
+.top .brand { color:var(--ink); margin-right:auto; }
+h1 { display:flex; align-items:center; gap:14px; font-size: 2rem; line-height:1.2; margin: 0 0 8px; font-weight:650; letter-spacing:-0.028em; overflow-wrap:anywhere; hyphens:auto; }
 .mark { border-radius:13px; flex:none; }
-@media (max-width:480px){ .mark { width:44px; height:44px; border-radius:10px; } }
+@media (max-width:480px){ .mark { width:44px; height:44px; border-radius:10px; } h1 { font-size:1.75rem; } }
 h2 { font-size: 1.2rem; margin: 40px 0 10px; font-weight:600; letter-spacing:-0.01em; }
 h3 { font-size: 1.05rem; margin: 24px 0 8px; font-weight:600; }
 p { margin: 0 0 12px; color: var(--ink-2); }
 .lead { font-size: 1.1rem; }
+.above { margin:0 0 6px; font-size:.95rem; font-weight:650; color:var(--accent-ink); }
 .cta { display:block; width:100%; text-align:center; padding:18px 20px; margin: 24px 0 8px; border-radius:12px; background:var(--accent); color:var(--on-accent); font-size:1.2rem; font-weight:700; text-decoration:none; }
 button.cta { border:0; font:inherit; font-weight:700; font-size:1.2rem; cursor:pointer; }
 .cta:hover, .cta:focus-visible { filter: brightness(1.08); }
 a { color: var(--accent-ink); }
 a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .other { font-size: .95rem; }
-.small { font-size:.92rem; margin:10px 0 0; }
+.worst { display:flex; align-items:center; gap:14px; margin:14px 0 0; padding:12px 16px; border-radius:16px; background:linear-gradient(#2443B8,#13266F); color:#FFFFFF; text-decoration:none; font-size:.95rem; line-height:1.35; }
+.worst svg { flex:none; } .worst b { display:block; font-size:1.05rem; }
+.small { font-size:.95rem; margin:10px 0 0; }
 .note { background:var(--accent-soft); border-radius:16px; padding:14px 16px; color:var(--ink); }
 .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin: 0 0 12px; }
 .card > strong { display:block; margin-bottom:6px; }
 ol, ul { margin: 0 0 12px; padding-left: 22px; color: var(--ink-2); }
 li { margin-bottom: 6px; }
-details { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px 16px; margin-bottom:8px; }
-summary { cursor:pointer; font-weight:600; }
-details p { margin-top: 8px; }
+details { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:2px 16px; margin-bottom:8px; }
+summary { cursor:pointer; font-weight:600; min-height:44px; padding:10px 0; box-sizing:border-box; }
+details p { margin: 4px 0 12px; }
 table.plans { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; margin: 0 0 12px; font-size:.95rem; }
 table.plans th, table.plans td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; color:var(--ink-2); }
 table.plans thead th { color:var(--ink); font-weight:650; }
@@ -58,17 +74,63 @@ table.plans tbody th { font-weight:400; }
 table.plans td { text-align:center; width:22%; }
 table.plans tr:last-child th, table.plans tr:last-child td { border-bottom:0; }
 .yes { color:var(--yes); font-weight:700; }
-footer { margin-top: 40px; font-size:.9rem; color:var(--ink-2); border-top:1px solid var(--line); padding-top:16px; }
-.linkbtn { background:none; border:0; padding:0; font:inherit; color:var(--accent-ink); text-decoration:underline; cursor:pointer; }
-.qr { display:flex; gap:16px; align-items:center; }
+footer { width:min(648px, calc(100% - 32px)); margin: 40px auto 0; padding:16px 0 56px; font-size:.95rem; color:var(--ink-2); border-top:1px solid var(--line); }
+footer p { margin:0 0 12px; }
+.linkbtn { background:none; border:0; padding:0; font:inherit; color:var(--accent-ink); text-decoration:underline; cursor:pointer; text-align:left; overflow-wrap:anywhere; }
+.qr { display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
 .qr svg { width:128px; height:128px; flex:none; border-radius:8px; }
 .qr p { margin:0; }
+.os-pick { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:0 0 8px; }
+.osbtn { display:flex; align-items:center; justify-content:center; min-height:48px; padding:8px 10px; border-radius:12px; text-align:center;
+  border:2px solid var(--accent); background:var(--card); color:var(--accent-ink); font-weight:650; text-decoration:none; line-height:1.25; }
+.osbtn:hover, .osbtn:focus-visible { background:var(--accent-soft); }
+.fold { margin:8px 0 12px; }
+.fold .card { margin-top:10px; }
+.winbox { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0 6px; }
+.winbox + .small { display:block; margin:0; }
+.winbox .w1 { display:flex; flex-direction:column; align-items:flex-start; background:#0B559C; color:#FFFFFF; border-radius:4px; padding:12px 14px; font-size:.85rem; line-height:1.4; }
+.winbox b { font-size:1rem; font-weight:600; margin-bottom:6px; }
+.winbox i { font-style:normal; text-decoration:underline; margin:10px 0; padding:1px 5px; }
+.winbox .wb { display:flex; gap:8px; margin:auto 0 0 auto; padding-top:12px; }
+.winbox u { text-decoration:none; border:1px solid #FFFFFF; padding:3px 10px; }
+.winbox .here { outline:3px solid #FFD257; outline-offset:2px; border-radius:2px; }
+@media (max-width:560px) { .winbox { grid-template-columns:1fr; } }
+.more { margin-top:40px; font-size:.95rem; }
+.more p { margin:0 0 8px; }
+#plans-table { overflow-x:auto; }
+@media (max-width:420px) {
+  table.plans th, table.plans td { padding:8px 6px; overflow-wrap:anywhere; hyphens:auto; }
+  .os-pick { grid-template-columns:1fr; }
+}
+/* Touch screens: every link or button that is not inside a sentence gets a 44px target. */
+@media (pointer: coarse) {
+  .top a, footer a, .more a, .other a, .small a, .linkbtn { display:inline-flex; align-items:center; min-height:44px; }
+}
 [hidden] { display:none !important; }
-:root { --muted:#5F6670; --line-strong:#8C867A; --due:#C2410C; --exam:#7C4DDB; --ease:cubic-bezier(.2,0,0,1); }
+.newbox { scroll-margin-top:12px; }
+.newbox h2 { margin:18px 0 6px; font-size:1.15rem; }
+.newbox p { margin:0; }
+.newterm { list-style:none; margin:4px 0 0; padding:0; }
+.newterm li { display:flex; gap:10px; align-items:baseline; margin:0 0 6px; font-size:1.05rem; color:var(--ink); }
+.newterm li::before { content:""; flex:none; width:8px; height:8px; border-radius:50%; background:var(--accent); transform:translateY(-2px); }
+.pro { flex:none; font-size:.95rem; font-weight:700; line-height:1.4; padding:0 8px; border-radius:999px; background:var(--accent-soft); color:var(--accent-ink); }
+.friend { background:var(--accent-soft); border-radius:16px; padding:12px 16px; margin:0 0 16px; animation:friend-in .32s var(--ease) both; }
+.friend p { margin:0; }
+.friend .small { margin-top:4px; color:var(--ink-2); }
+.friend-top { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; }
+.friend-top strong { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; letter-spacing:.04em; }
+.friend-copy { font:inherit; font-size:.95rem; min-height:44px; padding:0 14px; border-radius:999px; border:1px solid var(--accent); background:var(--card); color:var(--accent-ink); cursor:pointer; }
+.friend-copy:active { transform:scale(.97); }
+.friend-said { font-size:.95rem; color:var(--ink-2); }
+.friend-said:empty { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); } /* stays a live region while empty */
+@keyframes friend-in { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce) { .friend { animation:none; } }
+:root { color-scheme:light dark; --muted:#5F6670; --line-strong:#8C867A; --due:#C2410C; --exam:#7C4DDB; --ease:cubic-bezier(.2,0,0,1); }
 @media (prefers-color-scheme: dark) { :root { --muted:#9EA3AB; --line-strong:#6B7078; --due:#F29B6B; --exam:#B79CFF; } }
-.hero-sub { margin-top:-6px; }
 .cta { transition: background-color 180ms var(--ease), color 180ms var(--ease), box-shadow 180ms var(--ease); }
 .cta:active { transform: scale(.985); }
+.ghost { font:inherit; font-weight:650; min-height:48px; padding:10px 16px; border-radius:12px; border:2px solid var(--accent); background:var(--card); color:var(--accent-ink); cursor:pointer; }
+.ghost.wide { display:block; width:100%; margin:12px 0 8px; }
 .cta.cta-done { background:transparent; color:var(--accent-ink); box-shadow: inset 0 0 0 2px var(--line-strong); font-size:1rem; padding:12px 16px; }
 .next { margin: 8px 0 12px; }
 .next.in { animation: ss-open 320ms var(--ease) both; }
@@ -78,7 +140,7 @@ footer { margin-top: 40px; font-size:.9rem; color:var(--ink-2); border-top:1px s
   box-shadow: 0 2px 4px rgba(28,31,36,.04), 0 18px 40px rgba(28,31,36,.08); }
 .shot-bar { display:flex; align-items:center; gap:6px; padding:11px 14px; border-bottom:1px solid var(--line); }
 .shot-bar span { width:10px; height:10px; border-radius:50%; background:var(--line); }
-.shot-bar small { margin-left:auto; font-size:.75rem; color:var(--muted); }
+.shot-bar small { margin-left:auto; font-size:.8rem; color:var(--muted); }
 .shot-body { padding:12px 18px 10px; }
 .shot-k { display:flex; justify-content:space-between; margin:8px 0 2px; font-size:.78rem; font-weight:650; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
 .shot ul { list-style:none; margin:0 0 6px; padding:0; }
@@ -105,7 +167,7 @@ footer { margin-top: 40px; font-size:.9rem; color:var(--ink-2); border-top:1px s
 .steps li::before { content:counter(step); display:grid; place-items:center; width:26px; height:26px; margin-bottom:8px; border-radius:50%;
   background:var(--accent-soft); color:var(--accent-ink); font-weight:700; font-size:.85rem; }
 .steps b { display:block; color:var(--ink); margin-bottom:2px; }
-.steps span { font-size:.92rem; }
+.steps span { font-size:.95rem; }
 @media (max-width:560px) { .steps { grid-template-columns:1fr; } }
 @keyframes ss-rise { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
 @keyframes ss-open { from { opacity:0; clip-path:inset(0 0 100% 0); } to { opacity:1; clip-path:inset(0); } }
@@ -114,27 +176,305 @@ footer { margin-top: 40px; font-size:.9rem; color:var(--ink-2); border-top:1px s
 @media (prefers-reduced-motion: reduce) {
   .shot li, .next.in, .tick.pulse { animation:none !important; }
   .cta, .tick, .tick svg, .row b { transition:none !important; }
-  .cta:active { transform:none; }
+  .cta:active, .friend-copy:active { transform:none; }
+  *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
 }
 </style>
 </head>
 <body>
-<main>
-  <p><a href="./">&larr; School Secretary</a></p>
+<a class="skip" href="#main">Aller au contenu principal</a>
+<header class="top">
+  <nav aria-label="Site"><a class="brand" href="./" hreflang="en">School Secretary</a><a href="#download">Télécharger</a></nav>
+</header>
+<main id="main" tabindex="-1">
   <h1><img src="icon-180.png" alt="" width="56" height="56" class="mark"> Un planificateur étudiant gratuit, sans compte</h1>
-  <p class="lead">School Secretary est une application de bureau qui réunit toutes vos échéances, vos examens et vos cours de Brightspace, Canvas, Moodle, Blackboard ou Sakai au même endroit, sur votre ordinateur.</p>
-  <a class="cta" href="./#download">Télécharger School Secretary</a>
-  <p class="other">Windows, Mac (puce Apple) ou Linux · Aucun compte chez nous · Pour les 16 ans et plus.</p>
-  <p>Avec Brightspace, vous vous connectez vous-même, sur la page de connexion habituelle de votre école. Avec Canvas, Moodle, Blackboard ou Sakai, vous collez simplement le lien de votre calendrier : aucun mot de passe. Vos données de cours restent sur votre ordinateur.</p>
-  <h2>Gratuit et Pro</h2>
-  <p>Gratuit pour toujours, avec toutes les fonctions Pro gratuites pendant les 14 premiers jours, sans carte. Pro coûte 6,99 $ par mois, ou 39 $ une seule fois pour une année scolaire (8 mois, sans renouvellement). Le paiement affiche la devise et les taxes avant que vous payiez.</p>
-  <h2>Questions</h2>
-  <details open><summary>Est-ce gratuit?</summary><p>Oui. Le forfait gratuit reste pour toujours : les échéances d&#x27;aujourd&#x27;hui et de la semaine, la liste de vos examens, le fichier et l&#x27;abonnement de calendrier, et une mise à jour par jour. Chaque nouvelle installation a aussi toutes les fonctions Pro gratuites pendant 14 jours, sans carte, et l&#x27;essai ne devient jamais payant tout seul. Pro coûte 6,99 $ par mois, ou 39 $ une seule fois pour une année scolaire (8 mois, sans renouvellement). Le paiement affiche la devise et les taxes avant que vous payiez.</p></details><details open><summary>Faut-il un compte?</summary><p>Non, aucun compte chez nous.</p></details><details open><summary>L&#x27;application est-elle en français?</summary><p>Oui. L&#x27;application s&#x27;affiche en français quand votre ordinateur est en français.</p></details>
+  <p class="lead">School Secretary est une application de bureau qui réunit vos échéances de Brightspace, Canvas, Moodle ou Blackboard au même endroit, sur votre ordinateur.</p>
+  <div id="download">
+  <a class="cta" id="cta" href="#os-pick">Télécharger School Secretary</a>
+  <div class="os-pick" id="os-pick" role="group" aria-label="Choisissez votre ordinateur"><a class="osbtn" data-os="windows" data-zip="SchoolSecretary-windows.zip" href="https://github.com/schoolsecretary/school-secretary/releases/latest/download/SchoolSecretary-windows.zip">Windows</a><a class="osbtn" data-os="mac" data-zip="SchoolSecretary-mac.zip" href="https://github.com/schoolsecretary/school-secretary/releases/latest/download/SchoolSecretary-mac.zip">Mac (M1, macOS 13 ou plus récent)</a><a class="osbtn" data-os="linux" data-zip="SchoolSecretary-linux.zip" href="https://github.com/schoolsecretary/school-secretary/releases/latest/download/SchoolSecretary-linux.zip">Linux</a></div>
+  <p class="other" id="other">Environ 290 Mo.</p>
+  <p class="note" id="phone" hidden>School Secretary fonctionne sur un ordinateur, pas sur un téléphone ni une tablette. Envoyez cette page à votre ordinateur et téléchargez-le là.</p>
+  <p class="note" id="cros" hidden>Les Chromebook ne sont pas encore pris en charge. Envoyez cette page à un ordinateur Windows, Mac ou Linux.</p>
+  <button class="cta" id="send" type="button" hidden>Envoyer à mon ordinateur</button>
+  <p class="other" id="phone-more" hidden><a id="mail" href="mailto:?subject=T%C3%A9l%C3%A9chargement%20de%20School%20Secretary&amp;body=T%C3%A9l%C3%A9charger%20School%20Secretary%20sur%20mon%20ordinateur%20%3A%20https%3A%2F%2Fschoolsecretary.github.io%2Fget%3Ffrom%3Dlaptop">M'envoyer le lien par courriel</a> · <button class="linkbtn" id="copy" type="button">Copier le lien</button> <span class="sr-only" id="copy-said" role="status" aria-live="polite"></span></p>
+  <p class="note" id="intel" hidden>Ce Mac a une puce Intel. Pour l'instant, School Secretary demande une puce Apple M1 ou plus récente.</p>
+  </div>
 
-  <footer>
-    <p>Contact : <a href="mailto:schoolsecretary.official@gmail.com">schoolsecretary.official@gmail.com</a> · Instagram <a href="https://www.instagram.com/schoolsecretary.platform/" rel="noopener">@schoolsecretary.platform</a></p>
-    <p><a href="./">Accueil (en anglais)</a> · <a href="privacy.html">Confidentialité</a></p>
-  </footer>
+  <div class="next" id="next" hidden>
+    <h2 class="next-k" id="next-h" tabindex="-1">Ensuite : ouvrez-le</h2>
+    <p class="small" id="next-keep">Gardez cette page ouverte, vous en aurez besoin dans une minute.</p>
+    <p class="small" id="next-why" hidden>School Secretary n'est pas encore vérifié par Microsoft ni par Apple, alors votre ordinateur affiche un avis la première fois. C'est normal : les étapes ci-dessous montrent sur quoi appuyer.</p>
+    <div id="next-steps"></div>
+    <p class="small" id="next-tip">Moodle : connectez-vous une fois, ou collez le lien de votre calendrier. Canvas ou Blackboard : pendant le téléchargement, ouvrez Calendrier sur votre site de cours et copiez son lien d&#x27;abonnement. La configuration vous le demandera.</p>
+    <p class="small">Ça n'a pas démarré? <a href="#os-pick" id="retry">Choisissez votre ordinateur</a>.</p>
+  </div>
+  <details class="fold" id="first-open-wrap"><summary>L'ouvrir la première fois</summary>
+  <div class="card" id="windows-steps">
+    <strong>Windows</strong>
+    <ol>
+      <li>Si votre navigateur indique que le fichier « n'est pas couramment téléchargé », choisissez <strong>Conserver</strong> (dans Edge : <strong>…</strong> → <strong>Conserver</strong> → <strong>Afficher plus</strong> → <strong>Conserver quand même</strong>).</li>
+      <li>Ouvrez votre dossier Téléchargements. Cliquez avec le bouton droit sur <strong>SchoolSecretary-windows</strong>, choisissez <strong>Extraire tout</strong>, puis <strong>Extraire</strong>.</li>
+      <li>Ouvrez le dossier <strong>SchoolSecretary</strong> qui s'y trouve, puis double-cliquez sur <strong>SchoolSecretary</strong>.</li>
+      <li>Si « Windows a protégé votre ordinateur » s'affiche, cliquez sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong>.</li>
+    </ol>
+    <p class="small">Pour le fermer, allez dans Paramètres et appuyez sur <strong>Quitter School Secretary</strong>. Rouvrez-le depuis le menu Démarrer.</p>
+  </div>
+  <div class="card" id="mac-steps">
+    <strong>Mac</strong>
+    <p class="small"><strong>Menu Pomme → À propos de ce Mac</strong> doit indiquer Puce : Apple M1 ou plus récent, et macOS 13 ou plus récent. Les Mac Intel ne sont pas encore pris en charge.</p>
+    <ol>
+      <li><span id="mac-unzip">Dans Téléchargements, ouvrez le dossier <strong>SchoolSecretary</strong>. Seulement un zip? Double-cliquez dessus d'abord.</span><span id="mac-safari" hidden>Safari le décompresse pour vous. Dans Téléchargements, ouvrez le dossier <strong>SchoolSecretary</strong>.</span></li>
+      <li>Glissez <strong>School Secretary</strong> dans <strong>Applications</strong>, puis double-cliquez dessus. Quand macOS indique qu'il n'a pas été ouvert, cliquez sur <strong>Terminé</strong>.</li>
+      <li>Ouvrez <strong>Menu Pomme → Réglages Système → Confidentialité et sécurité</strong>, faites défiler vers le bas et cliquez sur <strong>Ouvrir quand même</strong>.</li>
+      <li>Cliquez de nouveau sur <strong>Ouvrir quand même</strong> et entrez le mot de passe de votre Mac.</li>
+    </ol>
+    <p class="small">Pour le fermer, allez dans Paramètres et appuyez sur <strong>Quitter School Secretary</strong>. Rouvrez-le depuis Applications.</p>
+  </div>
+  <div class="card" id="linux-steps">
+    <strong>Linux</strong>
+    <ol>
+      <li>Décompressez <strong>SchoolSecretary-linux.zip</strong> (dans la plupart des gestionnaires de fichiers : clic droit, puis <strong>Extraire ici</strong>).</li>
+      <li>Ouvrez le dossier <strong>SchoolSecretary</strong>.</li>
+      <li>Double-cliquez sur <strong>SchoolSecretary</strong>. Si rien ne s'ouvre, ouvrez un terminal dans ce dossier et lancez <code>./SchoolSecretary</code>.</li>
+    </ol>
+    <p class="small">Une fenêtre de terminal reste ouverte à côté. Gardez-la ouverte pendant que vous utilisez School Secretary : la fermer ferme l'application. Pour le rouvrir, double-cliquez sur SchoolSecretary dans ce dossier.</p>
+  </div>
+  </details>
+  <p class="small">Windows, Mac (M1, macOS 13 ou plus récent) ou Linux · Aucun compte chez nous · Pour les 16 ans et plus.</p>
+  <p>Avec Brightspace, vous vous connectez vous-même, sur la page de connexion habituelle de votre école. Avec Moodle, vous collez le lien de votre calendrier. Avec Canvas ou Blackboard, vous collez simplement le lien de votre calendrier : aucun mot de passe. L'application a servi à de vrais cours à Queen's jusqu'ici. Ailleurs, comparez votre première semaine avec votre site de cours. Vos données de cours restent sur votre ordinateur.</p>
+  <h2>Nouvelle session, tout est prêt.</h2>
+  <ul class="newterm" id="nouvelle-session"><li><span>Déposez un plan de cours, vérifiez les dates trouvées, et elles vont dans votre plan.</span></li><li><span>Fixez la note visée et voyez ce qu&#x27;il faut à chaque évaluation.</span> <span class="pro">Pro</span></li><li><span>Une note le dimanche sur ce qui est dû. Pro ajoute où vous en êtes et votre priorité.</span></li></ul>
+  <h2>Gratuit et Pro</h2>
+  <p>Le forfait gratuit ne prend jamais fin, et toutes les fonctions Pro sont gratuites pendant vos 14 premiers jours, sans carte. Pro coûte 6,99 $ par mois, ou 39 $ une seule fois pour une année scolaire (8 mois, sans renouvellement). Le paiement affiche la devise et les taxes avant que vous payiez.</p>
+  <p>Les objectifs de notes font partie de Pro. La note du dimanche montre ce qui est à remettre cette semaine, et Pro y ajoute vos objectifs de notes et une priorité.</p>
+  <h2>Questions</h2>
+  <details open><summary>Est-ce gratuit?</summary><p>Oui. Le forfait gratuit reste pour toujours : les échéances d&#x27;aujourd&#x27;hui et de la semaine, la liste de vos examens, le fichier et l&#x27;abonnement de calendrier, et une mise à jour par jour. Chaque nouvelle installation a aussi toutes les fonctions Pro gratuites pendant 14 jours, sans carte, et l&#x27;essai ne devient jamais payant tout seul. Pro coûte 6,99 $ par mois, ou 39 $ une seule fois pour une année scolaire (8 mois, sans renouvellement). Le paiement affiche la devise et les taxes avant que vous payiez.</p></details><details open><summary>Faut-il un compte?</summary><p>Non, aucun compte chez nous. Vous utilisez seulement votre propre compte d&#x27;établissement.</p></details><details open><summary>L&#x27;application est-elle en français?</summary><p>En partie. Les menus sont en français, mais certaines nouveautés sont encore en anglais.</p></details>
+
 </main>
+<footer>
+  <p>Contact : <a href="mailto:schoolsecretary.official@gmail.com">schoolsecretary.official@gmail.com</a> · Instagram <a href="https://www.instagram.com/schoolsecretary.platform/" rel="noopener">@schoolsecretary.platform</a></p>
+  <nav aria-label="Pied de page"><p><a href="./" hreflang="en">Accueil (en anglais)</a> · <a href="planificateur-etudiant.html">En français</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="conditions.html">Conditions d'utilisation</a></p></nav>
+</footer>
+<script>
+var RELEASES = "https://github.com/schoolsecretary/school-secretary/releases/latest/download/";
+var LAPTOP = "https://schoolsecretary.github.io/get?from=laptop";
+var DL = "https://ss-pro-keys.schoolsecretary.workers.dev/dl/";
+var STORE = "";
+var W = {"share": "Télécharger School Secretary sur mon ordinateur", "copyFail": "La copie n'a pas fonctionné. Le lien est affiché à la place.", "copied": "Lien copié", "copiedSay": "Lien copié.", "unzip": "Décompressez-le, ouvrez le dossier SchoolSecretary et double-cliquez sur SchoolSecretary.", "labels": {"windows": "Windows", "mac": "Mac (M1, macOS 13 ou plus récent)", "linux": "Linux"}, "downloadFor": "Télécharger gratuitement pour ", "other": "Autres ordinateurs", "again": "Télécharger de nouveau", "store": "Obtenir gratuitement dans le Microsoft Store", "storeOther": "Autres façons de télécharger"};
+function srcWord() {
+var src = "direct", m = /[?&]from=([a-z0-9-]{1,24})(&|$)/.exec(location.search || "");
+var host = "";
+try { host = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
+if (host && host !== location.hostname) {
+src = "web";
+var known = ["google", "bing", "duckduckgo", "reddit", "instagram", "tiktok", "youtube", "discord"];
+for (var k = 0; k < known.length; k++) if (host.indexOf(known[k]) >= 0) src = known[k];
+}
+try { if (m) sessionStorage.setItem("ss-from", m[1]); var kept = /^[a-z0-9-]{1,24}$/.exec(sessionStorage.getItem("ss-from") || ""); if (!m && kept) return kept[0]; } catch (e) {}
+return m ? m[1] : src;
+}
+function dlHref(os) {
+var page = "index";
+var name = (String(location.pathname || "/").split("/").pop() || "index").replace(/\.html$/, "");
+if (/^[a-z0-9][a-z0-9-]{0,59}$/.test(name)) page = name;
+return DL + os + "?p=" + page + "&s=" + srcWord();
+}
+(function () {
+var $ = function (id) { return document.getElementById(id); };
+function doors() {
+var has = false, all = document.querySelectorAll("[data-door]"), mine = document.querySelectorAll("[data-mine]");
+try { has = !!localStorage.getItem("ss-list"); } catch (e) {}
+for (var i = 0; i < all.length; i++) {
+if (has) all[i].textContent = "Open my due dates";
+all[i].setAttribute("href", "my-dates.html" + (/\?.*$/.exec(all[i].getAttribute("href")) || [""])[0]);
+}
+for (var j = 0; j < mine.length; j++) mine[j].hidden = !has;
+}
+doors();
+if (typeof window !== "undefined" && window.addEventListener) window.addEventListener("pageshow", doors);
+var hide = function (ids) { for (var h = 0; h < ids.length; h++) { var e = $(ids[h]); if (e) e.hidden = true; } };
+var links = document.querySelectorAll("[data-zip]");
+for (var i = 0; i < links.length; i++) {
+var zip = links[i].getAttribute("data-zip"), z = /^SchoolSecretary-(windows|mac|linux)\.zip$/.exec(zip);
+links[i].href = z ? dlHref(z[1]) : RELEASES + zip;
+}
+
+var left = $("shot-left");
+if (left) {
+var rows = document.querySelectorAll(".shot .row");
+var count = function () {
+var n = document.querySelectorAll('.shot [data-tonight] .row[aria-pressed="false"]').length;
+left.textContent = n ? n + " due" : "All done";
+};
+for (var r = 0; r < rows.length; r++) rows[r].onclick = function () {
+var on = this.getAttribute("aria-pressed") !== "true";
+this.setAttribute("aria-pressed", on ? "true" : "false");
+var t = this.querySelector(".tick");
+t.classList.remove("pulse");
+void t.offsetWidth;
+if (on) t.classList.add("pulse");
+count();
+};
+}
+
+var cta = $("cta");
+if (!cta) return;
+var ua = navigator.userAgent || "";
+var phone = /Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+var cros = /CrOS/.test(ua);
+if (!phone && !cros && /Linux|X11/i.test(ua) && typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches && !matchMedia("(any-pointer: fine)").matches) phone = true;
+var os = phone || cros ? "" : /Windows/i.test(ua) ? "windows" : /Macintosh|Mac OS X/i.test(ua) ? "mac" : /Linux|X11/i.test(ua) ? "linux" : "";
+if (phone || cros) {
+cta.hidden = true;
+hide(phone ? ["other", "share", "qr-card", "os-pick", "first-open-wrap"] : ["other", "os-pick", "first-open-wrap"]);
+$(cros ? "cros" : "phone").hidden = false;
+if (cros && W.sendCros) $("send").textContent = W.sendCros;
+var tool = $("phone-tool");
+if (!tool && ($("laptop") || $("all-h"))) {
+$("send").className = "ghost wide";
+if (phone) { $("send").textContent = "Send it to my laptop"; $("phone").textContent = "The full app runs on a laptop."; }
+}
+if (tool) {
+tool.hidden = false;
+$("send").className = "ghost wide";
+if (phone) { $("send").textContent = "Send it to my laptop"; $("phone").textContent = "The full app runs on a laptop."; }
+var from = /[?&]from=[a-z0-9-]{1,24}(?=&|$)/.exec(location.search || "");
+if (from) $("tool").href += "?" + from[0].slice(1);
+}
+$("phone-more").hidden = false;
+var send = $("send");
+var mail = $("mail");
+var fc = "";
+try {
+var fm = /[?&]f=([^&#]*)/.exec(location.search);
+fc = fm ? decodeURIComponent(fm[1]).replace(/[^A-Za-z0-9]/g, "").toUpperCase().replace(/^REF(?=.{8}$)/, "") : "";
+if (!/^[A-HJ-NP-Z2-9]{8}$/.test(fc)) fc = sessionStorage.getItem("ss-friend-code") || "";
+} catch (e) {}
+var sent = LAPTOP, word = srcWord();
+if (word !== "direct" && word !== "web") LAPTOP = LAPTOP.replace("from=laptop", "from=" + word);
+if (/^[A-HJ-NP-Z2-9]{8}$/.test(fc)) LAPTOP += (LAPTOP.indexOf("?") < 0 ? "?" : "&") + "f=" + fc;
+if (mail) mail.href = mail.href.replace(encodeURIComponent(sent), encodeURIComponent(LAPTOP));
+send.hidden = false;
+send.onclick = function () {
+var both = withDates();
+if (navigator.share) {
+navigator.share(both ? { title: "School Secretary", text: both } : { title: "School Secretary", text: W.share, url: LAPTOP }).catch(function (e) { if (e && e.name !== "AbortError") location.href = mailTo(); });
+} else {
+location.href = mailTo();
+}
+};
+var withDates = function () {
+var d = "";
+try { d = W.dates && typeof window !== "undefined" && window.ssDates ? window.ssDates() : ""; } catch (e) {}
+return d ? W.share + ": " + LAPTOP + "\n\n" + W.dates + " " + d : "";
+};
+var plainMail = mail && mail.href;
+var mailTo = function () { var both = withDates(); return both ? "mailto:?subject=" + encodeURIComponent(W.subject) + "&body=" + encodeURIComponent(both) : plainMail; };
+if (mail) mail.onclick = function () { mail.href = mailTo(); };
+var c = $("copy"), said = $("copy-said");
+var say = function (t) { if (said) said.textContent = t; };
+var showLink = function () { c.textContent = LAPTOP; say(W.copyFail); };
+c.onclick = function () {
+if (!navigator.clipboard) { showLink(); return; }
+navigator.clipboard.writeText(LAPTOP).then(function () { c.textContent = W.copied; say(W.copiedSay); }, showLink);
+};
+return;
+}
+
+if (/Safari\//.test(ua) && !/Chrome|Chromium|CriOS|FxiOS|Firefox|Edg|OPR/.test(ua)) {
+hide(["mac-unzip"]);
+var sa = $("mac-safari");
+if (sa) sa.hidden = false;
+}
+var next = $("next"), wrap = $("first-open-wrap"), cards = { windows: $("windows-steps"), mac: $("mac-steps"), linux: $("linux-steps"), store: $("store-steps") };
+var shown = "", pressed = 0;
+function open(which) {
+if (shown === which) return;
+var steps = $("next-steps");
+while (steps.firstChild) steps.removeChild(steps.firstChild);
+var card = cards[which];
+if (card) {
+card.hidden = false;
+steps.appendChild(card);
+} else {
+var p = document.createElement("p");
+p.textContent = W.unzip;
+steps.appendChild(p);
+}
+$("next-why").hidden = !card || which === "linux" || which === "store";
+if (wrap) wrap.hidden = true;
+shown = which;
+if (next.hidden) {
+next.hidden = false;
+next.classList.add("in");
+$("next-h").focus();
+}
+}
+function again(e) {
+if (Date.now() - pressed < 3000) {
+if (e && e.preventDefault) e.preventDefault();
+return true;
+}
+pressed = Date.now();
+return false;
+}
+var picks = document.querySelectorAll("[data-os]");
+for (var k = 0; k < picks.length; k++) picks[k].addEventListener("click", function (e) {
+if (!again(e)) open(this.getAttribute("data-os"));
+});
+if (!os) return; // not sure which computer: the three buttons stay
+var pick = $("os-pick");
+pick.hidden = true;
+var label = W.labels[os];
+var way = os === "windows" && STORE ? "store" : os;
+cta.href = way === "store" ? STORE : dlHref(os);
+cta.textContent = way === "store" ? W.store : W.downloadFor + label;
+var more = document.createElement("button");
+more.type = "button";
+more.className = "linkbtn";
+more.textContent = way === "store" ? W.storeOther : W.other;
+more.onclick = function () {
+pick.hidden = false;
+more.hidden = true;
+var first = pick.querySelector ? pick.querySelector("a") : null;
+if (first && first.focus) first.focus();
+};
+$("retry").onclick = more.onclick; // Didn't start? The three buttons, on this same page.
+var other = $("other");
+other.appendChild(document.createTextNode(" "));
+other.appendChild(more);
+for (var c2 in cards) if (c2 !== way && cards[c2]) cards[c2].hidden = true;
+cta.addEventListener("click", function (e) {
+if (again(e)) return;
+open(way);
+if (way === "store") return;
+cta.classList.add("cta-done");
+cta.textContent = W.again;
+});
+if (os !== "mac") return;
+function intel() {
+if (pressed) return;
+cta.hidden = true;
+$("intel").hidden = false;
+if (wrap) wrap.hidden = true;
+}
+try {
+var gl = document.createElement("canvas").getContext("webgl");
+if (gl) {
+var info = gl.getExtension("WEBGL_debug_renderer_info");
+var gpu = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || "");
+var lose = gl.getExtension("WEBGL_lose_context");
+if (lose) lose.loseContext();
+if (/Intel|AMD|Radeon|NVIDIA|GeForce/i.test(gpu)) intel();
+}
+} catch (e) {}
+try {
+var uad = navigator.userAgentData;
+if (uad && uad.getHighEntropyValues) uad.getHighEntropyValues(["architecture"]).then(function (v) {
+if (v && v.architecture === "x86") intel();
+}, function () {});
+} catch (e) {}
+})();
+</script>
 </body>
 </html>
